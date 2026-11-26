@@ -1,0 +1,3450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Safe Core Occupational Health | Digital Form Kotak P3K</title>
+<meta name="theme-color" content="#0f472f">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<meta name="description" content="Safe Core Occupational Health: platform digital pengelolaan kotak P3K — penggunaan, inspeksi, isi ulang, dan dashboard record.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 56%27%3E%3Cpath d=%27M24 3 43 10v18c0 12-8 21-19 25C13 49 5 40 5 28V10z%27 fill=%27%230f8f5f%27/%3E%3Cpath d=%27M21 11h6v6h6v6h-6v6h-6v-6h-6v-6h6z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<style>
+:root{
+ --green:#145c3d;--green2:#e8f3ee;--ink:#1e293b;--muted:#64748b;--line:#cbd5e1;
+ --bg:#f4f7f5;--red:#b91c1c;--red2:#fef2f2;--amber:#b45309;--amber2:#fffbeb;
+ --blue:#1d4ed8;--blue2:#eff6ff;--slate2:#f1f5f9
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+header{background:linear-gradient(135deg,#0f472f,#1c734d);color:#fff;padding:22px 24px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.wrap{max-width:1180px;margin:auto}
+header h1{margin:0;font-size:24px;letter-spacing:.2px}
+header p{margin:6px 0 0;opacity:.92;font-size:14px}
+main{padding:20px 24px 60px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:bold;font-size:14px;transition:.15s}
+.tab:hover{border-color:var(--green)}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.panel h2{margin:0 0 4px;font-size:20px;color:var(--green)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.5}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-weight:bold;font-size:13px;color:#334155}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(20,92,61,.12)}
+textarea{min-height:76px;resize:vertical}
+
+.table-wrap{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;font-size:13px;text-align:left;vertical-align:middle}
+th{background:var(--green2);color:var(--green);font-weight:bold;position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafdfb}
+td.num,th.num{text-align:center;width:46px}
+
+.status-group{display:inline-flex;gap:5px}
+.st-btn{border:1px solid var(--line);background:#fff;padding:4px 9px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:12px;min-width:34px;transition:.12s}
+.st-btn.v.on{background:var(--green);color:#fff;border-color:var(--green)}
+.st-btn.x.on{background:var(--red);color:#fff;border-color:var(--red)}
+.st-btn.na.on{background:#475569;color:#fff;border-color:#475569}
+.row-note{padding:6px 8px;font-size:12.5px;border-radius:6px}
+
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:12.5px}
+.legend span{background:var(--slate2);padding:5px 10px;border-radius:6px;border:1px solid var(--line)}
+
+.sig-box{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fcfdfc}
+.sig-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.sig-head span{font-weight:bold;font-size:13px;color:#334155}
+canvas.sig-canvas{width:100%;height:150px;border:1px dashed #94a3b8;border-radius:8px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+canvas.sig-canvas-sm{width:100%;height:125px;border:1px dashed #94a3b8;border-radius:8px;background:#fff;touch-action:none;cursor:crosshair;display:block}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button.btn{border:none;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:bold;cursor:pointer;transition:.15s}
+button.btn.sm{padding:6px 10px;font-size:12px;border-radius:6px}
+.primary{background:var(--green);color:#fff}.primary:hover{background:#0f472f}
+.blue{background:var(--blue);color:#fff}.blue:hover{background:#1e40af}
+.danger{background:var(--red);color:#fff}.danger:hover{background:#991b1b}
+.outline{background:#fff;color:var(--ink);border:1px solid var(--line)}.outline:hover{background:var(--slate2)}
+
+.note{background:var(--amber2);border:1px solid #fcd34d;color:#78350f;padding:11px 14px;border-radius:8px;font-size:13px;margin-top:14px}
+.info-box{background:var(--blue2);border:1px solid #bfdbfe;color:#1e3a8a;padding:12px 14px;border-radius:9px;font-size:13px;margin-top:14px}
+.success-box{background:var(--green2);border:1px solid #a7f3d0;color:#065f46;padding:12px 14px;border-radius:9px;font-size:13px;margin-top:14px}
+
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:bold}
+.badge-v{background:var(--green2);color:var(--green)}
+.badge-x{background:var(--red2);color:var(--red)}
+.badge-na{background:var(--slate2);color:#475569}
+.badge-u{background:var(--blue2);color:var(--blue)}
+
+/* Dashboard Styles */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.kpi-card{border:1px solid var(--line);border-radius:11px;padding:16px;background:#fafcfb;display:flex;flex-direction:column;gap:6px}
+.kpi-card .kpi-label{font-size:12px;font-weight:bold;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.kpi-card .kpi-val{font-size:28px;font-weight:bold;color:var(--ink);line-height:1.1}
+.kpi-card .kpi-sub{font-size:12px;color:var(--muted)}
+.kpi-card.good{background:var(--green2);border-color:#b7e4c7}.kpi-card.good .kpi-val{color:var(--green)}
+.kpi-card.bad{background:var(--red2);border-color:#fecaca}.kpi-card.bad .kpi-val{color:var(--red)}
+.kpi-card.na{background:var(--slate2);border-color:#cbd5e1}.kpi-card.na .kpi-val{color:#475569}
+.kpi-card.info{background:var(--blue2);border-color:#bfdbfe}.kpi-card.info .kpi-val{color:var(--blue)}
+.kpi-card.warn{background:var(--amber2);border-color:#fde68a}.kpi-card.warn .kpi-val{color:var(--amber)}
+
+.chart-box{border:1px solid var(--line);border-radius:11px;padding:18px;margin-bottom:20px;background:#fff}
+.chart-title{font-size:14px;font-weight:bold;color:var(--ink);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bar-label{width:140px;font-size:13px;font-weight:bold;color:#334155;flex-shrink:0}
+.bar-track{flex:1;height:24px;background:#f1f5f9;border-radius:999px;overflow:hidden;display:flex;border:1px solid #e2e8f0}
+.bar-seg-v{background:var(--green);height:100%;transition:width .3s}
+.bar-seg-x{background:var(--red);height:100%;transition:width .3s}
+.bar-seg-na{background:#94a3b8;height:100%;transition:width .3s}
+.bar-val{min-width:110px;text-align:right;font-size:12.5px;font-weight:bold;color:#334155}
+
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--line)}
+.search-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1;min-width:240px}
+.search-group input,.search-group select{max-width:250px}
+
+.section-divider{margin-top:28px;padding-top:22px;border-top:2px dashed var(--line)}
+.action-cell{display:flex;gap:6px;flex-wrap:wrap}
+
+.status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:bold}
+.pill-pending{background:var(--amber2);color:var(--amber);border:1px solid #fcd34d}
+.pill-approved{background:var(--green2);color:var(--green);border:1px solid #a7f3d0}
+
+/* Password Lock Gate Styles */
+.lock-gate{border:1px solid var(--line);border-radius:12px;padding:32px 24px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);text-align:center;max-width:480px;margin:18px auto;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.lock-icon{width:56px;height:56px;border-radius:50%;background:var(--green2);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;border:2px solid #b7e4c7}
+.lock-gate h3{margin:0 0 6px;font-size:19px;color:var(--ink)}
+.lock-gate p{margin:0 0 18px;font-size:13.5px;color:var(--muted)}
+.lock-form{display:flex;flex-direction:column;gap:12px;text-align:left}
+.lock-error{background:var(--red2);border:1px solid #fecaca;color:var(--red);padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:bold}
+.auth-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:var(--green2);border:1px solid #b7e4c7;padding:10px 14px;border-radius:10px;margin-bottom:16px;font-size:13px}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:999}
+.modal{background:#fff;border-radius:12px;max-width:860px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal-sm{max-width:520px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px;gap:10px}
+.modal-header h3{margin:0;font-size:18px;color:var(--green)}
+.detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;background:#f8fafc;padding:14px;border-radius:9px;border:1px solid var(--line);margin-bottom:16px;font-size:13px}
+.detail-meta div span{color:var(--muted);display:block;font-size:11.5px}
+
+.hidden{display:none!important}
+
+/* Official Print Sheet Styles */
+#officialPrintSheet{display:none}
+.tbp-sheet{width:100%;max-width:780px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff}
+.tbp-header-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbp-header-table td{border:1px solid #000;padding:4px 6px;vertical-align:middle;color:#000}
+.tbp-logo-box{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px}
+.tbp-meta-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:-1px}
+.tbp-meta-table td{border:1px solid #000;padding:2px 6px;font-size:10px;line-height:1.25;color:#000}
+.tbp-meta-lbl{width:15%;font-weight:normal}
+.tbp-meta-col{width:10%;text-align:center}
+.tbp-meta-val{width:25%;text-align:center}
+.tbp-info{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;margin-bottom:8px}
+.tbp-info td{border:1px solid #000;padding:5px 8px;font-size:11px;color:#000}
+.tbp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbp-table th,.tbp-table td{border:1px solid #000;padding:3.5px 6px;font-size:11px;color:#000}
+.tbp-table th{font-weight:bold;text-align:center;background:#fff;font-size:11.5px;padding:6px 4px}
+.tbp-table td.c{text-align:center}
+.tbp-note-box{border:1px solid #000;border-top:none;padding:6px 8px;font-size:10.5px;min-height:46px;color:#000}
+.tbp-legend{margin-top:6px;font-size:10.5px;line-height:1.35;color:#000}
+.tbp-sign-wrap{display:flex;justify-content:space-between;align-items:flex-start;margin-top:16px;padding:0 18px;font-size:11px;color:#000}
+.tbp-sign-col{text-align:center;min-width:170px}
+.tbp-sign-space{height:58px}
+.tbp-refill-header{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbp-refill-header td{border:1px solid #000;padding:4px 8px;vertical-align:middle;color:#000}
+.tbp-refill-sign-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}
+.tbp-refill-sign-table th,.tbp-refill-sign-table td{border:1px solid #000;padding:4px 8px;text-align:center;color:#000;font-size:11px}
+.tbp-refill-sign-table th{font-weight:bold;background:#fff}
+.tbp-refill-sign-table td{height:95px;vertical-align:bottom}
+.refill-sig-preview{text-align:center;font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+
+@media(max-width:960px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.legend-grid{grid-template-columns:1fr}.detail-meta{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr}}
+@media(max-width:650px){header h1{font-size:20px}.grid,.grid-3{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}.signature{gap:10px}.kpi-grid{grid-template-columns:1fr}}
+
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body{background:#fff!important;color:#000!important;padding:0!important;margin:0!important}
+ header,main,.modal-backdrop,.no-print{display:none!important}
+ #officialPrintSheet{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+ .tbp-sheet{max-width:none!important;width:100%!important;page-break-after:auto}
+}
+
+/* ===== Safe Core branding & UX ===== */
+.cloud-chip{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-logo{flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.brand-name{margin:0;font-size:26px;font-weight:800;letter-spacing:.3px;line-height:1.1}
+.brand-name span{font-weight:400;opacity:.9}
+.brand-tag{margin:5px 0 0;opacity:.92;font-size:13.5px}
+.app-footer{max-width:1180px;margin:0 auto;padding:18px 24px 36px;text-align:center;font-size:12px;color:var(--muted)}
+.toast-wrap{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:2000;width:min(92vw,420px);pointer-events:none}
+.toast{background:#0f472f;color:#fff;padding:12px 16px;border-radius:10px;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:auto}
+.toast.show{opacity:1;transform:none}
+.toast.warn{background:#b45309}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.tab[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+@media(max-width:650px){.brand-name{font-size:21px}.brand-logo{width:38px;height:45px}}
+
+/* ===== Fase 3 ===== */
+.p3-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.p3-card h3{margin:0 0 10px;color:var(--green);font-size:16px}
+.p3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.p3-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eef2f6;font-size:13.5px}
+.p3-row:last-child{border-bottom:0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}.badge.bad{background:#fee2e2;color:#991b1b}
+.p3-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.box-banner{background:var(--green2);border:1px solid var(--green);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.box-banner .btn{margin:0}
+
+/* ===== SAFE CORE THEME v2 — tampilan modern ===== */
+:root{--green:#0b6b4a;--green2:#e3f5ec;--bg:#eef5f2;--line:#d3e1da;--ink:#10231b;--muted:#5a6f66;--shadow:0 8px 28px rgba(10,61,46,.09)}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,Arial,sans-serif;background:radial-gradient(900px 380px at 85% -120px,#cdeedd,transparent),var(--bg);-webkit-font-smoothing:antialiased}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#062f23 0%,#0b6b4a 58%,#14a674 100%);padding:calc(26px + env(safe-area-inset-top,0px)) 24px 74px;box-shadow:none}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+header::before{width:380px;height:380px;right:-90px;top:-170px}
+header::after{width:240px;height:240px;right:200px;bottom:-150px}
+header .wrap{position:relative;z-index:1}
+.brand{gap:18px}.brand-logo{width:58px;height:68px}
+.brand-name{font-size:32px;font-weight:800;letter-spacing:.2px}
+.brand-name span{font-weight:500;opacity:.92}
+.brand-tag{margin-top:8px;font-size:14px;opacity:.9}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hero-chips span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;backdrop-filter:blur(4px)}
+.cloud-chip{align-self:flex-start;font-weight:600}
+main{padding:0 24px 70px;margin-top:-46px;position:relative;z-index:2}
+.tabs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:7px;gap:6px;box-shadow:var(--shadow);margin-bottom:20px}
+.tab{flex:1;min-width:140px;border:0;background:transparent;border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:#3b5248;font-family:inherit}
+.tab i{font-style:normal;font-size:18px}.tab .short{display:none}
+.tab:hover{background:var(--green2);border:0}
+.tab.active,.tab[aria-selected="true"]{background:linear-gradient(135deg,#0b6b4a,#14a674);color:#fff;box-shadow:0 6px 16px rgba(11,107,74,.32);border:0}
+.panel{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:28px 26px 26px;box-shadow:var(--shadow)}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#34d399,#0b6b4a)}
+.panel h2{font-size:23px;font-weight:800;margin-bottom:6px;color:#0a4d36}
+.sub{font-size:13.5px}
+label{font-size:12.5px;font-weight:700;color:#2f463c;letter-spacing:.2px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fbfdfc;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#a9c7b9}
+input:focus,select:focus,textarea:focus{border-color:#14a674;box-shadow:0 0 0 4px rgba(20,166,116,.15);background:#fff}
+.table-wrap{border-radius:14px;border:1px solid var(--line)}
+th{background:#e9f6ef;color:#0a4d36;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+tbody tr:nth-child(even) td{background:#fafdfb}
+tr:hover td{background:#f0faf5!important}
+.st-btn{min-width:40px;padding:6px 10px;border-radius:9px;border:1.5px solid var(--line);font-family:inherit}
+.st-btn.v.on{background:linear-gradient(135deg,#0b6b4a,#14a674);border-color:#0b6b4a}
+.st-btn.x.on{background:linear-gradient(135deg,#b91c1c,#ef4444);border-color:#b91c1c}
+button.btn{border-radius:12px;padding:11px 18px;font-family:inherit;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.08);transition:transform .12s,box-shadow .12s,filter .12s}
+button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,23,42,.14)}
+button.btn:active{transform:none}
+.primary{background:linear-gradient(135deg,#0b6b4a,#14a674)}.primary:hover{background:linear-gradient(135deg,#095c40,#0f9468)}
+.blue{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.danger{background:linear-gradient(135deg,#b91c1c,#ef4444)}
+.sig-box{border-radius:14px;background:linear-gradient(180deg,#fcfefd,#f5faf7)}
+canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc4b2}
+.note,.info-box,.success-box{border-radius:12px}
+.kpi-grid{gap:14px}
+.kpi-card{border-radius:16px;padding:18px;box-shadow:0 3px 12px rgba(15,23,42,.05);border-top:4px solid #cbd5e1}
+.kpi-card.good{border-top-color:#14a674}.kpi-card.bad{border-top-color:#ef4444}.kpi-card.warn{border-top-color:#f59e0b}.kpi-card.info{border-top-color:#3b82f6}.kpi-card.na{border-top-color:#64748b}
+.kpi-card .kpi-val{font-size:32px;font-weight:800}
+.chart-box,.p3-card{border-radius:16px;box-shadow:0 3px 12px rgba(15,23,42,.05)}
+.p3-card h3{font-weight:800}
+.badge{font-weight:700}
+.box-banner{border-radius:14px;background:linear-gradient(135deg,#e3f5ec,#f3fbf7);box-shadow:0 3px 10px rgba(11,107,74,.1)}
+.toast{border-radius:14px;background:#0a3d2c}
+.app-footer{padding-top:8px}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ header{padding:calc(18px + env(safe-area-inset-top,0px)) 16px 64px}
+ .brand{flex-wrap:nowrap!important;gap:12px}.brand-name{font-size:21px}.brand-logo{width:42px;height:50px}.brand-tag{font-size:12px;margin-top:5px}
+ .hero-chips{display:none}.cloud-chip{margin-left:0;order:3}
+ header{padding-bottom:56px}
+ main{padding:0 12px 100px;margin-top:-38px}
+ .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:20px 20px 0 0;border-width:1px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;z-index:900;flex-wrap:nowrap;box-shadow:0 -8px 26px rgba(10,61,46,.16)}
+ .tab{min-width:0;flex-direction:column;gap:1px;padding:7px 2px;font-size:11px;border-radius:12px}
+ .tab i{font-size:19px}.tab .full{display:none}.tab .short{display:inline}
+ .panel{padding:22px 16px 20px;border-radius:18px}
+ .panel h2{font-size:20px}
+ .grid,.grid-3{grid-template-columns:1fr}
+ .st-btn{min-width:44px;padding:9px 11px}
+ .toast-wrap{bottom:92px}
+ .box-banner{margin-top:4px}
+}
+@media print{header,.tabs,.app-footer{display:none!important}main{margin:0;padding:0}}
+
+/* ===== Wellness ===== */
+.wl-prev{max-width:180px;max-height:140px;border-radius:12px;border:1px solid var(--line);margin-top:8px;object-fit:cover}
+.wl-h{margin:18px 0 8px;font-size:14.5px;color:var(--green);font-weight:800}
+.wl-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.wl-kpi div{background:var(--green2);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted)}
+.wl-kpi b{display:block;font-size:22px;color:var(--green);font-weight:800}
+.wl-cat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(180deg,#fff,#f6fbf8)}
+.wl-cat h5{margin:0 0 8px;font-size:13px;color:#0a4d36}
+.wl-win{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px;border-bottom:1px dashed #e1ece6}
+.wl-win:last-child{border-bottom:0}
+.wl-win.first{font-weight:800;font-size:14.5px}
+.wl-thumb{width:54px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer;border:1px solid var(--line)}
+.wl-status{margin:2px 0 10px;font-size:13px;color:var(--muted)}
+.wl-ov{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:3000;display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.wl-ov img{max-width:100%;max-height:100%;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap brand" style="flex-wrap:wrap">
+  <svg class="brand-logo" viewBox="0 0 48 56" width="46" height="54" role="img" aria-label="Logo Safe Core"><defs><linearGradient id="scg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f8f5f"/></linearGradient></defs><path d="M24 3 43 10v18c0 12-8 21-19 25C13 49 5 40 5 28V10z" fill="url(#scg)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="11" width="6" height="18" rx="1.5" fill="#fff"/><rect x="15" y="17" width="18" height="6" rx="1.5" fill="#fff"/><polyline points="12,38 19,38 22,33 26,43 29,38 36,38" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div>
+   <h1 class="brand-name">SAFE CORE <span>Occupational Health</span></h1>
+   <div class="hero-chips"><span>🏢 Multi-perusahaan</span><span>✍️ Tanda tangan digital</span><span>📱 QR Code</span><span>☁️ Siap cloud</span></div>
+   <p class="brand-tag">Digital Form Kotak P3K • Penggunaan, Inspeksi, Isi Ulang &amp; Dashboard Record</p>
+  </div>
+  <button type="button" id="cloudChip" class="cloud-chip" onclick="switchTab('dashboard')" title="Status sinkronisasi"></button>
+ </div>
+</header>
+
+<main class="wrap">
+ <nav class="tabs no-print" role="tablist" aria-label="Menu utama">
+  <button type="button" role="tab" aria-selected="true" class="tab active" data-tab="wellness"><i aria-hidden="true">🏃</i><span class="full">Wellness Program</span><span class="short">Wellness</span></button>
+  <button type="button" role="tab" aria-selected="false" class="tab" data-tab="usage"><i aria-hidden="true">📝</i><span class="full">Lembar Penggunaan</span><span class="short">Penggunaan</span></button>
+  <button type="button" role="tab" aria-selected="false" class="tab" data-tab="inspection"><i aria-hidden="true">✅</i><span class="full">Checklist Inspeksi</span><span class="short">Inspeksi</span></button>
+  <button type="button" role="tab" aria-selected="false" class="tab" data-tab="refill"><i aria-hidden="true">📦</i><span class="full">Permintaan Isi Ulang P3K</span><span class="short">Isi Ulang</span></button>
+  <button type="button" role="tab" aria-selected="false" class="tab" data-tab="dashboard"><i aria-hidden="true">📊</i><span class="full">Dashboard Record</span><span class="short">Dashboard</span></button>
+ </nav>
+
+
+ <!-- TAB 01: WELLNESS PROGRAM (TERBUKA BEBAS) -->
+ <section id="wellness" class="tab-content">
+  <div class="panel">
+   <h2>WELLNESS PROGRAM</h2>
+   <p class="sub">Program jalan cepat karyawan. Daftar sebagai peserta di awal bulan, kirim laporan aktivitas, dan pemenang tiap kategori diumumkan setelah akhir bulan.</p>
+   <div id="wlRegBanner"></div>
+   <h3 class="wl-h">1. Pendaftaran Peserta</h3>
+   <div class="grid">
+    <div class="field"><label for="wlRegCompany">Perusahaan *</label><select id="wlRegCompany"></select></div>
+    <div class="field"><label for="wlRegNik">No Induk Karyawan *</label><input id="wlRegNik" type="text" autocomplete="off" placeholder="Contoh: 12345"></div>
+    <div class="field"><label for="wlRegName">Nama Karyawan *</label><input id="wlRegName" type="text" placeholder="Nama lengkap"></div>
+    <div class="field"><label for="wlRegPhone">No HP *</label><input id="wlRegPhone" type="tel" placeholder="08xxxxxxxxxx"></div>
+    <div class="field"><label for="wlRegGender">Jenis Kelamin *</label><select id="wlRegGender"><option value="">— Pilih —</option><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+    <div class="field"><label for="wlRegDob">Tanggal Lahir * <span style="font-weight:400;color:var(--muted)">(untuk kategori usia)</span></label><input id="wlRegDob" type="date"></div>
+   </div>
+   <div class="actions"><button type="button" id="wlRegBtn" class="btn primary" onclick="registerWellness()">Daftar Sebagai Peserta</button></div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+   <h2>2. LAPORAN AKTIVITAS JALAN CEPAT</h2>
+   <p class="sub">Khusus peserta yang sudah terdaftar pada bulan aktivitas. Total jarak dijumlahkan otomatis per <b>No Induk Karyawan</b>.</p>
+   <div class="grid">
+    <div class="field"><label for="wlCompany">Perusahaan *</label><select id="wlCompany" onchange="wlPrefill()"></select></div>
+    <div class="field"><label for="wlNik">No Induk Karyawan *</label><input id="wlNik" type="text" autocomplete="off" placeholder="Contoh: 12345" onblur="wlPrefill()"><div id="wlNikHint" style="font-size:12px;margin-top:4px"></div></div>
+    <div class="field"><label for="wlName">Nama Karyawan *</label><input id="wlName" type="text" placeholder="Nama lengkap"></div>
+    <div class="field"><label for="wlPhone">No HP *</label><input id="wlPhone" type="tel" placeholder="08xxxxxxxxxx"></div>
+    <div class="field"><label for="wlDate">Tanggal Aktivitas *</label><input id="wlDate" type="date" onchange="wlPrefill()"></div>
+    <div class="field"></div>
+    <div class="field"><label for="wlDur">Durasi Jalan Cepat (menit) *</label><input id="wlDur" type="text" inputmode="decimal" placeholder="Contoh: 45"></div>
+    <div class="field"><label for="wlDist">Jarak Tempuh Jalan Cepat (km) *</label><input id="wlDist" type="text" inputmode="decimal" placeholder="Contoh: 5,2"></div>
+    <div class="field"><label for="wlStrava">Dokumentasi Screenshot Strava *</label><input id="wlStrava" type="file" accept="image/*" onchange="wlPickImage('strava',this)"><img id="wlStravaPrev" class="wl-prev" alt="Pratinjau screenshot Strava" style="display:none"></div>
+    <div class="field"><label for="wlSelfie">Foto Selfie *</label><input id="wlSelfie" type="file" accept="image/*" onchange="wlPickImage('selfie',this)"><img id="wlSelfiePrev" class="wl-prev" alt="Pratinjau foto selfie" style="display:none"></div>
+   </div>
+   <div class="info-box">Satu karyawan boleh mengirim laporan berkali-kali. Gunakan <b>No Induk Karyawan</b> yang sama dengan saat mendaftar. Foto dikompres otomatis.</div>
+   <div class="actions"><button type="button" class="btn primary" onclick="saveWellness()">Kirim Laporan Aktivitas</button><button type="button" class="btn outline" onclick="wlResetForm(true)">Kosongkan Form</button></div>
+  </div>
+ </section>
+
+ <!-- TAB 01: LEMBAR PENGGUNAAN PER 1 ORANG (TERBUKA BEBAS) -->
+ <section id="usage" class="tab-content hidden">
+  <div class="panel">
+   <h2>LEMBAR PENGGUNAAN KOTAK P3K</h2>
+   <p class="sub">Form penggunaan obat/perlengkapan P3K untuk 1 orang per pengisian • TBP-FR-OH-04.08-01</p>
+   <div class="grid">
+    <div class="field"><label for="uLoc">Lokasi Kotak P3K</label><input id="uLoc" placeholder="Contoh: Workshop / Office / Area kerja"></div>
+    <div class="field"><label for="uPic">PIC</label><input id="uPic" placeholder="Nama PIC Penanggung Jawab"></div>
+    <div class="field"><label for="uDt">Hari / Tanggal / Jam</label><input id="uDt" type="datetime-local"></div>
+    <div class="field"><label for="uName">Nama Pengguna</label><input id="uName" placeholder="Nama lengkap karyawan/tamu"></div>
+    <div class="field"><label for="uDept">Pekerjaan / Bagian</label><input id="uDept" placeholder="Jabatan atau departemen"></div>
+    <div class="field"><label for="uItem">Jenis Obat / Perlengkapan yang Digunakan</label><input id="uItem" placeholder="Contoh: Plester cepat, Kasa steril, Antiseptik"></div>
+    <div class="field"><label for="uQty">Jumlah / Satuan</label><input id="uQty" placeholder="Contoh: 2 lembar / 1 pcs"></div>
+    <div class="field full"><label for="uPurpose">Keperluan / Keluhan</label><textarea id="uPurpose" placeholder="Jelaskan luka, keluhan, atau keperluan penggunaan P3K..."></textarea></div>
+   </div>
+
+   <div class="grid" style="margin-top:16px">
+    <div class="sig-box full" style="grid-column:1/-1">
+     <div class="sig-head">
+      <span>Tanda Tangan Pengguna</span>
+      <button type="button" class="btn sm outline" onclick="clearSig('sigCanvas')">Hapus TTD</button>
+     </div>
+     <canvas id="sigCanvas" class="sig-canvas" width="700" height="150"></canvas>
+    </div>
+   </div>
+
+   <div class="actions no-print">
+    <button type="button" class="btn primary" onclick="saveUsageRecord()">Simpan ke Record Dashboard</button>
+    <button type="button" class="btn danger" onclick="clearUsage()">Bersihkan Form</button>
+    <button type="button" class="btn outline" onclick="exportUsageCSV()">Ekspor CSV Penggunaan</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- TAB 02: CHECKLIST INSPEKSI KOTAK P3K (TERBUKA BEBAS) -->
+ <section id="inspection" class="tab-content hidden">
+  <div class="panel">
+   <h2 id="inspTitle">CHECKLIST INSPEKSI KOTAK P3K</h2>
+   <p class="sub" id="inspSub">PT Trimegah Bangun Persada Tbk • Dokumen: TBP-FR-OH-04.08-02</p>
+   <div class="grid">
+    <div class="field"><label for="companySelect">Perusahaan (Entitas Form)</label><select id="companySelect" onchange="syncCompanyFormUI();saveDraftSilent()"><option value="PT TBP">PT TBP — PT Trimegah Bangun Persada Tbk (TBP-FR-OH-04.08-02)</option><option value="PT GPS">PT GPS — PT Gane Permai Sentosa (GPS-FR-OH-04.08-02)</option></select></div>
+    <div class="field"><label for="loc">Lokasi Kotak P3K</label><input id="loc" placeholder="Contoh: Kantor / Workshop / Pos Security" oninput="saveDraftSilent()"></div>
+    <div class="field"><label for="period">Periode Pemeriksaan</label><input id="period" placeholder="Contoh: November 2026" oninput="saveDraftSilent()"></div>
+    <div class="field"><label for="inspDate">Tanggal Pemeriksaan</label><input id="inspDate" type="date" onchange="saveDraftSilent()"></div>
+    <div class="field"><label id="inspectorLabel" for="inspector">Nama Pemeriksa / PIC First Aider</label><input id="inspector" placeholder="Nama lengkap pemeriksa" oninput="saveDraftSilent()"></div>
+    <div class="field"><label for="paramedic">Nama Paramedic / Peninjau</label><input id="paramedic" placeholder="Nama paramedic / peninjau" oninput="saveDraftSilent()"></div>
+   </div>
+
+   <div class="legend">
+    <span><b>V</b> = Ada / Baik</span>
+    <span><b>X</b> = Rusak / Kadaluarsa / Kurang</span>
+    <span><b>N/A</b> = Tidak ada / Tidak berlaku</span>
+   </div>
+
+   <div class="table-wrap">
+    <table id="inspTable">
+     <thead>
+      <tr>
+       <th class="num">No</th>
+       <th id="itemColHeader">Nama Item / Jenis Barang</th>
+       <th style="width:150px">Jumlah / Satuan</th>
+       <th style="width:155px">Kondisi (V / X / N/A)</th>
+       <th>Keterangan</th>
+      </tr>
+     </thead>
+     <tbody id="inspBody"></tbody>
+    </table>
+   </div>
+
+   <div class="field" style="margin-top:16px">
+    <label for="inspNotes">Catatan Tambahan Pemeriksaan</label>
+    <textarea id="inspNotes" placeholder="Catatan kondisi kotak P3K, tindak lanjut penggantian item X/N/A, dll..." oninput="saveDraftSilent()"></textarea>
+   </div>
+
+   <div class="grid" style="margin-top:16px">
+    <div class="sig-box full" style="grid-column:1/-1">
+     <div class="sig-head">
+      <span id="inspectorSigLabel">Tanda Tangan Pemeriksa / PIC First Aider</span>
+      <button type="button" class="btn sm outline" onclick="clearSig('inspSigCanvas')">Hapus TTD</button>
+     </div>
+     <canvas id="inspSigCanvas" class="sig-canvas" width="700" height="150"></canvas>
+    </div>
+   </div>
+
+   <div class="info-box no-print">
+    <strong>Alur Notifikasi &amp; Persetujuan Paramedic:</strong> Saat inspeksi disimpan ke Dashboard Record, sistem mencatat status tanda tangan pemeriksa dan menyiapkan notifikasi persetujuan untuk Paramedic (<b data-cfg="paramedicEmail"></b>). <em>Catatan: pengiriman email otomatis belum aktif pada versi ini; Paramedic perlu membuka Dashboard Record.</em> Paramedic dapat membuka Dashboard Record, meninjau detail checklist, lalu membubuhkan tanda tangan persetujuan pada record tersebut.
+   </div>
+
+   <div class="actions no-print">
+    <button type="button" class="btn primary" onclick="saveInspectionRecord()">Simpan ke Record Dashboard</button>
+    <button type="button" class="btn" onclick="saveInspectionDraft()">Simpan Draft Form</button>
+    <button type="button" class="btn outline" onclick="printCurrentForm()">Cetak Form Resmi (TBP)</button>
+    <button type="button" class="btn outline" onclick="downloadCurrentFormHTML()">Download Form (HTML/Word)</button>
+    <button type="button" class="btn blue" onclick="sendInspectionToRefillTab()">➡ Buat Permintaan Isi Ulang dari Hasil Ini</button>
+    <button type="button" class="btn danger" onclick="resetInspection()">Reset kondisi</button>
+   </div>
+   <div class="grid" style="margin-top:18px"></div>
+  </div>
+ </section>
+
+ <!-- TAB 03: PERMINTAAN ISI ULANG KOTAK P3K (TBP-FR-OH-04.08-03 / GPS-FR-OH-04.08-03) -->
+ <section id="refill" class="tab-content hidden">
+  <div class="panel">
+   <h2>PERMINTAAN ISI ULANG KOTAK P3K</h2>
+   <p class="sub" id="refillDocSub">FORMULIR/FORM &nbsp;&nbsp; | &nbsp;&nbsp; Perusahaan: <b>PT TBP</b> &nbsp;&nbsp; | &nbsp;&nbsp; No. Dokumen: <b>TBP-FR-OH-04.08-03</b> &nbsp;&nbsp; | &nbsp;&nbsp; Tanggal Efektif: 18 Desember 2022 &nbsp;&nbsp; | &nbsp;&nbsp; Revisi: 0.0 &nbsp;&nbsp; | &nbsp;&nbsp; Halaman: 1 dari 1</p>
+
+   <div class="grid-3">
+    <div class="field"><label for="rCompany">Perusahaan (Entitas Form)</label><select id="rCompany" onchange="syncRefillCompanyUI();saveRefillDraftSilent()"><option value="PT TBP">PT TBP (No. Dok: TBP-FR-OH-04.08-03)</option><option value="PT GPS">PT GPS — PT Gane Permai Sentosa (No. Dok: GPS-FR-OH-04.08-03)</option></select></div>
+    <div class="field"><label for="rLocation">Lokasi Kotak P3K</label><input id="rLocation" placeholder="Contoh: Workshop / Office / Area kerja" oninput="saveRefillDraftSilent()"></div>
+    <div class="field"><label for="rPic">PIC</label><input id="rPic" placeholder="Nama PIC Penanggung Jawab" oninput="saveRefillDraftSilent()"></div>
+    <div class="field"><label for="rPeriod">Periode Isi Kotak P3K</label><input id="rPeriod" placeholder="Contoh: November 2026" oninput="saveRefillDraftSilent()"></div>
+    <div class="field"><label for="rSite">Site (Lokasi Penandatanganan)</label><input id="rSite" value="Site Loji" placeholder="Contoh: Site Loji" oninput="updateRefillSignPreview();saveRefillDraftSilent()"></div>
+    <div class="field"><label for="rDate">Tanggal Permintaan</label><input id="rDate" type="date" onchange="updateRefillSignPreview();saveRefillDraftSilent()"></div>
+   </div>
+
+   <div class="actions no-print" style="margin-top:16px">
+    <button type="button" class="btn blue" onclick="autoLoadMissingFromInspection()">⚡ Muat Item Rusak/Kosong (X &amp; N/A) dari Inspeksi</button>
+    <button type="button" class="btn outline" onclick="addRefillRow();saveRefillDraftSilent()">+ Tambah Baris</button>
+   </div>
+
+   <datalist id="p3kItemOptions"></datalist>
+   <div class="table-wrap">
+    <table id="refillTable" style="min-width:640px">
+     <thead>
+      <tr>
+       <th class="num" style="width:42px">No</th>
+       <th>Nama Barang</th>
+       <th style="width:170px">Satuan</th>
+       <th style="width:140px">Jumlah</th>
+       <th class="no-print" style="width:70px;text-align:center">Aksi</th>
+      </tr>
+     </thead>
+     <tbody id="refillBody"></tbody>
+    </table>
+   </div>
+   <p class="note">Pilih nama barang dari daftar standar 24 item P3K (satuan dan jumlah standar terisi otomatis) atau ketik manual. Default 10 baris bernomor 1–10 sesuai formulir standar <i>TBP-FR-OH-04.08-03</i>.</p>
+
+   <div class="actions no-print">
+    <button type="button" class="btn primary" onclick="saveRefillRecord()">Simpan ke Record Dashboard</button>
+    <button type="button" class="btn" onclick="saveRefillDraft()">Simpan Draft Form</button>
+    <button type="button" class="btn outline" onclick="printCurrentRefillForm()">🖨 Cetak Form Resmi</button>
+    <button type="button" class="btn outline" onclick="downloadCurrentRefillFormHTML()">⬇ Download Form (HTML/Word)</button>
+    <button type="button" class="btn danger" onclick="resetRefillForm()">Reset Form</button>
+   </div>
+
+   <div style="text-align:right;margin-top:18px;font-size:13px;color:var(--ink)">
+    <strong id="rSignPlacePreview">Site Loji</strong>, <span id="rSignDatePreview">…………………</span>
+   </div>
+
+   <div class="grid-3" style="margin-top:10px">
+    <div>
+     <div class="sig-box">
+      <div class="sig-head">
+       <span>Diserahkan Oleh (Wajib)</span>
+       <button type="button" class="btn sm outline" onclick="clearRefillSig('handed')">Hapus TTD</button>
+      </div>
+      <canvas id="rHandedSigCanvas" class="sig-canvas-sm" style="height:125px" width="420" height="125"></canvas>
+      <div class="refill-sig-preview" id="rHandedNameLabel">Nama yang menyerahkan</div>
+     </div>
+     <div class="field" style="margin-top:8px">
+      <label for="rHandedBy">Nama Diserahkan Oleh</label>
+      <input id="rHandedBy" placeholder="Nama lengkap yang menyerahkan" oninput="updateRefillSignNames();saveRefillDraftSilent()">
+     </div>
+    </div>
+
+    <div>
+     <div class="sig-box">
+      <div class="sig-head">
+       <span>Diterima Oleh</span>
+       <button type="button" class="btn sm outline" onclick="clearRefillSig('received')">Hapus TTD</button>
+      </div>
+      <canvas id="rReceivedSigCanvas" class="sig-canvas-sm" style="height:125px" width="420" height="125"></canvas>
+      <div class="refill-sig-preview" id="rReceivedNameLabel">Nama penerima (opsional)</div>
+     </div>
+     <div class="field" style="margin-top:8px">
+      <label for="rReceivedBy">Nama Diterima Oleh</label>
+      <input id="rReceivedBy" placeholder="Nama lengkap penerima (opsional)" oninput="updateRefillSignNames();saveRefillDraftSilent()">
+     </div>
+    </div>
+
+    <div>
+     <div class="sig-box">
+      <div class="sig-head">
+       <span>Disetujui Oleh</span>
+       <button type="button" class="btn sm outline" onclick="clearRefillSig('approved')">Hapus TTD</button>
+      </div>
+      <canvas id="rApprovedSigCanvas" class="sig-canvas-sm" style="height:125px" width="420" height="125"></canvas>
+      <div class="refill-sig-preview" id="rApprovedNameLabel">Nama penyetuju (opsional)</div>
+     </div>
+     <div class="field" style="margin-top:8px">
+      <label for="rApprovedBy">Nama Disetujui Oleh</label>
+      <input id="rApprovedBy" placeholder="Nama lengkap penyetuju (opsional)" oninput="updateRefillSignNames();saveRefillDraftSilent()">
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- TAB 04: DASHBOARD RECORD INSPEKSI, PERMINTAAN ISI ULANG & PENGGUNAAN (PEMBATASAN KHUSUS DASHBOARD) -->
+ <section id="dashboard" class="tab-content hidden">
+  <div class="panel">
+   <h2>DASHBOARD RECORD INSPEKSI, PERMINTAAN ISI ULANG &amp; PENGGUNAAN P3K</h2>
+   <p class="sub">Rekapitulasi hasil pemeriksaan, permintaan isi ulang, dan pemakaian kotak P3K seluruh area kerja • Data tersimpan pada browser</p>
+
+   <!-- GERBANG PASSWORD KHUSUS TAB DASHBOARD -->
+   <div id="dashboardLockGate" class="lock-gate no-print">
+    <div class="lock-icon">🔒</div>
+    <h3>Dashboard Record Terkunci (Akses Terbatas)</h3>
+    <p>Tab <strong>01 · Lembar Penggunaan</strong>, <strong>02 · Checklist Inspeksi</strong>, dan <strong>03 · Permintaan Isi Ulang P3K</strong> dapat diakses langsung tanpa password. Masukkan password khusus Dashboard untuk melihat dan mengelola record.</p>
+    <form class="lock-form" onsubmit="unlockDashboard(event)">
+     <div class="field">
+      <label for="dashPasswordInput">Password Dashboard</label>
+      <input id="dashPasswordInput" type="password" placeholder="Masukkan password dashboard..." autocomplete="current-password" required>
+     </div>
+     <div id="dashLockError" class="lock-error hidden"></div>
+     <button type="submit" class="btn primary" style="width:100%">Buka Dashboard Record</button>
+     <p style="font-size:11.5px;color:var(--muted);margin:0;text-align:center">Proteksi sementara berbasis perangkat. Login pengguna berbasis server hadir di pengembangan berikutnya.</p>
+     <button type="button" id="dashResetBtn" class="btn sm outline" style="margin:0 auto" onclick="resetDashPassword()">Lupa password? Kembalikan ke bawaan</button>
+    </form>
+   </div>
+
+   <!-- KONTEN DASHBOARD SETELAH TERBUKA -->
+   <div id="dashboardProtectedContent" class="hidden">
+    <div class="auth-toolbar no-print">
+     <div>
+      <span class="badge badge-v">🔓 Akses Dashboard Aktif</span>
+      <span style="margin-left:8px;color:#065f46">Pengguna terotorisasi: <b data-cfg="paramedicEmail"></b></span>
+     </div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn sm outline" onclick="openChangePasswordModal()">🔑 Ganti Password</button>
+      <button type="button" class="btn sm danger" onclick="lockDashboard()">🔒 Kunci Dashboard</button>
+     </div>
+    </div>
+
+    <!-- 1. KPI Ringkasan -->
+    <div class="kpi-grid">
+     <div class="kpi-card">
+      <span class="kpi-label">Total Inspeksi</span>
+      <span class="kpi-val" id="kpiTotalInsp">0</span>
+      <span class="kpi-sub">Record checklist tersimpan</span>
+     </div>
+     <div class="kpi-card good">
+      <span class="kpi-label">Kondisi Baik (V)</span>
+      <span class="kpi-val" id="kpiGood">0</span>
+      <span class="kpi-sub" id="kpiGoodPct">0% dari total item</span>
+     </div>
+     <div class="kpi-card bad">
+      <span class="kpi-label">Kondisi Rusak (X)</span>
+      <span class="kpi-val" id="kpiBad">0</span>
+      <span class="kpi-sub" id="kpiBadPct">Perlu penggantian segera</span>
+     </div>
+     <div class="kpi-card warn">
+      <span class="kpi-label">Permintaan Isi Ulang</span>
+      <span class="kpi-val" id="kpiRefill">0</span>
+      <span class="kpi-sub">Form permintaan isi ulang</span>
+     </div>
+     <div class="kpi-card info">
+      <span class="kpi-label">Total Penggunaan</span>
+      <span class="kpi-val" id="kpiUsage">0</span>
+      <span class="kpi-sub">Record penggunaan individu</span>
+     </div>
+    </div>
+
+    <!-- 2. Grafik Hasil Inspeksi -->
+    <div class="chart-box">
+     <div class="chart-title">
+      <span>Visualisasi Hasil Pemeriksaan Kotak P3K (V / X / N/A)</span>
+      <span style="font-size:12px;font-weight:normal;color:var(--muted)" id="chartSummaryText">Belum ada data inspeksi</span>
+     </div>
+     <div class="bar-row">
+      <div class="bar-label">Proporsi Total</div>
+      <div class="bar-track" id="overallStackedBar">
+       <div class="bar-seg-v" style="width:0%"></div>
+       <div class="bar-seg-x" style="width:0%"></div>
+       <div class="bar-seg-na" style="width:0%"></div>
+      </div>
+      <div class="bar-val" id="overallStackedLabel">V: 0 | X: 0 | N/A: 0</div>
+     </div>
+     <div id="perLocationBars"></div>
+    </div>
+
+    <!-- FASE 3: Pengingat, Grafik, Master Kotak -->
+    <div class="p3-grid no-print">
+     <div class="p3-card"><h3>🔔 Pengingat &amp; Tindak Lanjut</h3><div id="p3Reminders"></div></div>
+     <div class="p3-card"><h3>📈 Tren 6 Bulan</h3>
+      <div style="font-size:12px;color:var(--muted)">Penggunaan obat/perlengkapan per bulan</div><div id="p3ChartUsage"></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">Temuan item bermasalah (X) per bulan</div><div id="p3ChartX"></div>
+     </div>
+    </div>
+    <div class="p3-card no-print"><h3>📦 Master Kotak P3K &amp; QR Code</h3>
+     <div class="p3-form">
+      <input id="bxName" placeholder="Nama kotak (mis. P3K-01)" aria-label="Nama kotak">
+      <select id="bxCompany" aria-label="Perusahaan"></select>
+      <input id="bxLoc" placeholder="Lokasi (mis. Workshop)" aria-label="Lokasi">
+      <input id="bxInt" type="number" min="1" placeholder="Interval inspeksi (hari)" aria-label="Interval inspeksi">
+      <button type="button" class="btn primary" onclick="addBox()">+ Tambah Kotak</button>
+      <button type="button" class="btn" onclick="seedDemoData()" title="Isi contoh kotak & record untuk mencoba">Muat Data Contoh</button>
+     </div>
+     <div id="p3Boxes"></div>
+    </div>
+
+    <!-- WELLNESS: Rekap bulanan & Pemenang -->
+    <div class="p3-card no-print" id="wlDash">
+     <h3>🏃 Wellness Program — Rekap Bulanan &amp; Pemenang</h3>
+     <div class="p3-form">
+      <div class="field"><label for="wlMonth">Bulan</label><input id="wlMonth" type="month" onchange="renderWellnessDashboard()"></div>
+      <div class="field"><label for="wlFilterCompany">Perusahaan</label><select id="wlFilterCompany" onchange="renderWellnessDashboard()"></select></div>
+      <div class="field"><label>&nbsp;</label><button type="button" class="btn" onclick="wlExportCSV()">⬇ Ekspor Klasemen (CSV)</button></div>
+     </div>
+     <div id="wlStatus" class="wl-status"></div>
+     <div id="wlKpi" class="wl-kpi"></div>
+     <h4 class="wl-h" id="wlWinTitle"></h4>
+     <div id="wlWinners" class="p3-grid"></div>
+     <h4 class="wl-h">📋 Klasemen Total Jarak per Karyawan</h4>
+     <div class="table-wrap"><table style="min-width:720px"><thead><tr><th class="num">#</th><th>No Induk</th><th>Nama</th><th>L/P</th><th>Usia</th><th>Kategori</th><th>Total Jarak</th><th>Total Durasi</th><th>Aktivitas</th></tr></thead><tbody id="wlBoard"></tbody></table></div>
+     <h4 class="wl-h">🗓 Riwayat Pemenang Bulanan (bulan yang sudah selesai)</h4>
+     <div class="table-wrap"><table style="min-width:720px"><thead><tr><th>Bulan</th><th>Pria 40+</th><th>Pria 30–39</th><th>Pria &lt;30</th><th>Wanita 30+</th><th>Wanita &lt;30</th></tr></thead><tbody id="wlHistory"></tbody></table></div>
+     <h4 class="wl-h">👥 Peserta Terdaftar</h4>
+     <div class="table-wrap"><table style="min-width:640px"><thead><tr><th>No Induk</th><th>Nama</th><th>L/P</th><th>Usia</th><th>Kategori</th><th>Tgl daftar</th><th></th></tr></thead><tbody id="wlRegList"></tbody></table></div>
+     <h4 class="wl-h">🗂 Record Laporan</h4>
+     <div class="table-wrap"><table style="min-width:720px"><thead><tr><th>Tanggal</th><th>No Induk</th><th>Nama</th><th>Jarak</th><th>Durasi</th><th>Strava</th><th>Selfie</th><th></th></tr></thead><tbody id="wlRecords"></tbody></table></div>
+    </div>
+
+    <!-- 3. Filter & Aksi Record Inspeksi -->
+    <div class="filter-bar no-print">
+     <div class="search-group">
+      <input id="searchInsp" placeholder="Cari lokasi, pemeriksa, atau periode..." oninput="renderDashboard()">
+      <input id="filterDate" type="date" onchange="renderDashboard()" title="Filter tanggal pemeriksaan">
+      <select id="filterPeriod" onchange="renderDashboard()" title="Filter periode">
+       <option value="">Semua Periode</option>
+      </select>
+      <button type="button" class="btn outline" onclick="resetInspFilters()">Reset</button>
+     </div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn primary" onclick="exportAllInspectionsCSV()">Ekspor CSV Semua Inspeksi</button>
+      <button type="button" class="btn danger" onclick="clearAllInspections()">Hapus Semua Inspeksi</button>
+     </div>
+    </div>
+
+    <!-- 4. Tabel Record Inspeksi -->
+    <div class="table-wrap">
+     <table id="recordsTable">
+      <thead>
+       <tr>
+        <th class="num">No</th>
+        <th>Tanggal &amp; Periode</th>
+        <th>Lokasi Kotak P3K</th>
+        <th>Nama Pemeriksa</th>
+        <th>Hasil Pemeriksaan</th>
+        <th>Status TTD &amp; Notifikasi Email</th>
+        <th class="no-print" style="width:320px">Aksi Form Area</th>
+       </tr>
+      </thead>
+      <tbody id="recordsBody"></tbody>
+     </table>
+    </div>
+
+    <!-- RIWAYAT PERMINTAAN ISI ULANG KOTAK P3K DI DASHBOARD -->
+    <div class="section-divider">
+     <h3 style="margin:0 0 6px;font-size:16px">Riwayat Permintaan Isi Ulang Kotak P3K (TBP-FR-OH-04.08-03 / GPS-FR-OH-04.08-03)</h3>
+     <div class="filter-bar no-print">
+      <div class="search-group">
+       <input id="searchRefill" placeholder="Cari permintaan berdasarkan lokasi, PIC, periode, atau nama barang..." oninput="renderRefillDashboard()">
+       <button type="button" class="btn outline" onclick="$('searchRefill').value='';renderRefillDashboard()">Reset</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+       <button type="button" class="btn primary" onclick="exportRefillRecordsCSV()">Ekspor CSV Permintaan Isi Ulang</button>
+       <button type="button" class="btn danger" onclick="clearAllRefillRecords()">Hapus Semua Permintaan</button>
+      </div>
+     </div>
+
+     <div class="table-wrap">
+      <table id="refillRecordsTable">
+       <thead>
+        <tr>
+         <th class="num">No</th>
+         <th>Tanggal &amp; Periode</th>
+         <th>Lokasi Kotak P3K</th>
+         <th>PIC</th>
+         <th>Item Diminta</th>
+         <th>Status Tanda Tangan</th>
+         <th class="no-print" style="width:290px">Aksi Form</th>
+        </tr>
+       </thead>
+       <tbody id="refillRecordsBody"></tbody>
+      </table>
+     </div>
+    </div>
+
+    <!-- RIWAYAT PENGGUNAAN PER INDIVIDU DI DASHBOARD -->
+    <div class="section-divider">
+     <h3 style="margin:0 0 6px;font-size:16px">Riwayat Lembar Penggunaan Kotak P3K (Per 1 Orang)</h3>
+     <div class="filter-bar no-print">
+      <div class="search-group">
+       <input id="searchUsage" placeholder="Cari nama pengguna, bagian, lokasi, atau item..." oninput="renderUsageDashboard()">
+       <button type="button" class="btn outline" onclick="$('searchUsage').value='';renderUsageDashboard()">Reset</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+       <button type="button" class="btn primary" onclick="exportUsageCSV()">Ekspor CSV Penggunaan</button>
+       <button type="button" class="btn danger" onclick="clearAllUsageRecords()">Hapus Semua Penggunaan</button>
+      </div>
+     </div>
+
+     <div class="table-wrap">
+      <table id="usageRecordsTable">
+       <thead>
+        <tr>
+         <th class="num">No</th>
+         <th>Hari / Tanggal / Jam</th>
+         <th>Lokasi &amp; PIC</th>
+         <th>Nama &amp; Bagian</th>
+         <th>Item &amp; Jumlah</th>
+         <th>Keperluan / Keluhan</th>
+         <th>TTD</th>
+         <th class="no-print" style="width:90px">Aksi</th>
+        </tr>
+       </thead>
+       <tbody id="usageRecordsBody"></tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="app-footer">© <span id="yr"></span> <b data-cfg="name"></b> • v<span data-cfg="version"></span> • <span id="footNote">Data tersimpan di perangkat ini (browser)</span>
+ <details id="cloudCfg" style="max-width:520px;margin:12px auto 0;text-align:left;font-size:12.5px">
+  <summary style="cursor:pointer;text-align:center">⚙ Pengaturan Database Cloud (Supabase)</summary>
+  <div style="display:grid;gap:8px;margin-top:10px">
+   <input id="cfgUrl" placeholder="Project URL, mis. https://abcd1234.supabase.co" aria-label="Project URL">
+   <input id="cfgKey" placeholder="anon public key (eyJ...)" aria-label="Anon key">
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" onclick="saveCloudCfg()">Simpan &amp; Hubungkan</button><button type="button" class="btn" onclick="clearCloudCfg()">Putuskan (mode lokal)</button></div>
+   <div id="cfgState" style="color:var(--muted)"></div>
+  </div>
+ </details>
+</footer>
+
+<!-- Lembar Cetak Resmi Format Formulir Standar -->
+<div id="officialPrintSheet"></div>
+
+<!-- Modal Detail Record -->
+<div id="detailModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <div class="modal-header">
+   <h3 id="modalTitle">Detail Record</h3>
+   <button type="button" class="btn sm outline" onclick="closeModal()">Tutup ✕</button>
+  </div>
+  <div id="modalContent"></div>
+  <div class="actions" style="justify-content:flex-end">
+   <button type="button" class="btn primary" id="btnPrintFromModal" style="display:none">🖨 Cetak Form Resmi</button>
+   <button type="button" class="btn blue" id="btnDownloadFromModal" style="display:none">⬇ Download Form (HTML/Word)</button>
+   <button type="button" class="btn outline" id="btnLoadToForm">Muat ke Form</button>
+   <button type="button" class="btn primary" onclick="closeModal()">Selesai</button>
+  </div>
+ </div>
+</div>
+
+<!-- Modal Tanda Tangan Paramedic -->
+<div id="paramedicModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeParamedicModal()">
+ <div class="modal modal-sm">
+  <div class="modal-header">
+   <h3>Tanda Tangan Persetujuan Paramedic</h3>
+   <button type="button" class="btn sm outline" onclick="closeParamedicModal()">Tutup ✕</button>
+  </div>
+  <div id="paramedicTargetInfo" class="info-box" style="margin-top:0;margin-bottom:14px"></div>
+  <form onsubmit="submitParamedicApproval(event)">
+   <div class="field" style="margin-bottom:12px">
+    <label for="paramedicSignerName">Nama Paramedic Penyetuju</label>
+    <input id="paramedicSignerName" placeholder="Masukkan nama lengkap Paramedic" required>
+   </div>
+   <div class="field" style="margin-bottom:12px">
+    <label for="paramedicApprovalNote">Catatan Persetujuan Paramedic (Opsional)</label>
+    <input id="paramedicApprovalNote" placeholder="Contoh: Diperiksa dan disetujui">
+   </div>
+   <div class="sig-box">
+    <div class="sig-head">
+     <span>Tanda Tangan Paramedic</span>
+     <button type="button" class="btn sm outline" onclick="clearSig('paramedicSigCanvas')">Hapus TTD</button>
+    </div>
+    <canvas id="paramedicSigCanvas" class="sig-canvas-sm" width="440" height="130"></canvas>
+   </div>
+   <div class="actions" style="justify-content:flex-end">
+    <button type="button" class="btn outline" onclick="closeParamedicModal()">Batal</button>
+    <button type="submit" class="btn primary">Simpan Tanda Tangan Paramedic</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<!-- Modal Ganti Password Dashboard -->
+<div id="changePassModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeChangePassModal()">
+ <div class="modal modal-sm">
+  <div class="modal-header">
+   <h3>Ganti Password Dashboard</h3>
+   <button type="button" class="btn sm outline" onclick="closeChangePassModal()">Tutup ✕</button>
+  </div>
+  <form onsubmit="submitPasswordChange(event)">
+   <div class="field" style="margin-bottom:12px">
+    <label for="oldDashPass">Password Saat Ini</label>
+    <input id="oldDashPass" type="password" required>
+   </div>
+   <div class="field" style="margin-bottom:12px">
+    <label for="newDashPass">Password Baru (Minimal 6 karakter)</label>
+    <input id="newDashPass" type="password" minlength="6" required>
+   </div>
+   <div class="field" style="margin-bottom:12px">
+    <label for="confirmDashPass">Konfirmasi Password Baru</label>
+    <input id="confirmDashPass" type="password" minlength="6" required>
+   </div>
+   <div id="changePassError" class="lock-error hidden" style="margin-bottom:10px"></div>
+   <div class="actions" style="justify-content:flex-end">
+    <button type="button" class="btn outline" onclick="closeChangePassModal()">Batal</button>
+    <button type="submit" class="btn primary">Simpan Password Baru</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<script>
+(function(){
+ const wrap=document.createElement("div");wrap.className="toast-wrap";wrap.setAttribute("role","status");wrap.setAttribute("aria-live","polite");
+ document.addEventListener("DOMContentLoaded",()=>document.body.appendChild(wrap));
+ window.showToast=function(msg,warn){
+  const t=document.createElement("div");t.className="toast"+(warn?" warn":"");t.textContent=msg;
+  (wrap.isConnected?wrap:document.body.appendChild(wrap)).appendChild(t);
+  requestAnimationFrame(()=>t.classList.add("show"));
+  setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.remove(),300)},4200);
+ };
+ window.alert=function(m){const s=String(m);showToast(s,/mohon|belum|tidak|salah|gagal/i.test(s))};
+})();
+const items = [
+ [1,"Kasa Steril Terbungkus","16 Lembar"],
+ [2,"Perban (Pembalut) Lebar 5 cm","2 Gulung"],
+ [3,"Perban (Pembalut) Lebar 10 cm","2 Gulung"],
+ [4,"Plester Lebar 1,25 cm","2 Gulung"],
+ [5,"Plester Cepat","10 Lembar"],
+ [6,"Kapas Pembalut 250 gr","1 Roll"],
+ [7,"Kain Segitiga / Mittela","2 Lembar"],
+ [8,"Gunting","1 Buah"],
+ [9,"Peniti","12 Buah"],
+ [10,"Sarung Tangan Sekali Pakai (Pasangan)","2 Pasang"],
+ [11,"Sarung Tangan Sekali Pakai (Pasangan)","2 Pasang"],
+ [12,"Masker","2 Buah"],
+ [13,"Pinset","1 Buah"],
+ [14,"Lampu Senter","1 Buah"],
+ [15,"Gelas Untuk Cuci Mata","1 Buah"],
+ [16,"Kantong Plastik Bersih","1 Pak"],
+ [17,"Aquades (100 ml Larutan Saline)","1 Botol"],
+ [18,"Povidon Iodin (60 ml)","1 Botol"],
+ [19,"Alkohol 70%","1 Botol"],
+ [20,"Buku Panduan P3K di Tempat Kerja","1 Buku"],
+ [21,"Buku Catatan","1 Buku"],
+ [22,"Daftar Isi Kotak P3K","1 Lembar"],
+ [23,"Kasa Steril Terbungkus","20 Lembar"],
+ [24,"Perban (Pembalut) Lebar 5 cm","4 Gulung"]
+];
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(str){
+ return String(str ?? "").replace(/[&<>"']/g, m => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[m]));
+}
+
+function formatDateID(dateStr){
+ if(!dateStr)return "-";
+ const d = new Date(dateStr + (dateStr.length === 10 ? "T00:00:00" : ""));
+ if(isNaN(d.getTime()))return dateStr;
+ return d.toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
+}
+
+function formatDateFormalID(dateStr){
+ if(!dateStr)return "";
+ const d = new Date(dateStr + (dateStr.length === 10 ? "T00:00:00" : ""));
+ if(isNaN(d.getTime()))return dateStr;
+ return d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+}
+
+/* ==========================================================================
+   KONFIGURASI TERPUSAT (Fase 1) — nantinya dipindah ke database/admin panel
+   ========================================================================== */
+const APP_CONFIG = {
+ name: "Safe Core Occupational Health",
+ version: "1.7.0",
+ inspectionIntervalDays: 30, // jadwal inspeksi default per kotak (bisa diubah per kotak)
+ paramedicEmail: "fatiquemanajementbp@gmail.com",
+ cloud: (function(){ try{ const c = JSON.parse(localStorage.getItem("sc_cloud_cfg") || "null"); if(c && c.url && c.anonKey) return c; }catch(e){} return { url: "", anonKey: "" }; })() // isi dengan Project URL & anon key Supabase untuk mengaktifkan mode cloud (lihat PANDUAN_FASE2.md)
+};
+const COMPANY_PROFILES = {
+ TBP: {code:"PT TBP", fullName:"PT Trimegah Bangun Persada Tbk", docNoInspection:"TBP-FR-OH-04.08-02", docNoRefill:"TBP-FR-OH-04.08-03"},
+ GPS: {code:"PT GPS", fullName:"PT. GANE PERMAI SENTOSA", docNoInspection:"GPS-FR-OH-04.08-02", docNoRefill:"GPS-FR-OH-04.08-03"}
+ // Perusahaan baru: tambahkan profil di sini (Fase 2: dikelola via admin)
+};
+let PARAMEDIC_NOTIFICATION_EMAIL = APP_CONFIG.paramedicEmail;
+
+function createBrandLogoSVG(variant){
+ if(variant === "GPS"){
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 68" width="142" height="54" role="img" aria-label="Logo PT GPS">
+   <path d="M26 8 L46 20 L46 44 L26 56 L6 44 L6 20 Z" fill="#1e3a8a"/>
+   <path d="M26 15 L40 23 L40 41 L26 49 L12 41 L12 23 Z" fill="#ffffff"/>
+   <path d="M26 20 L35 25 L26 31 L17 25 Z" fill="#0284c7"/>
+   <path d="M16 28 L25 34 L25 44 L16 39 Z" fill="#1e3a8a"/>
+   <path d="M36 28 L27 34 L27 44 L36 39 Z" fill="#0369a1"/>
+   <text x="54" y="31" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="900" fill="#1e3a8a" letter-spacing="0.5">PT. GPS</text>
+   <text x="54" y="44" font-family="Arial,Helvetica,sans-serif" font-size="6.8" font-weight="700" fill="#334155">PT. GANE PERMAI SENTOSA</text>
+   <text x="54" y="53" font-family="Arial,Helvetica,sans-serif" font-size="6.2" font-weight="700" fill="#0284c7">HARITA NICKEL</text>
+  </svg>`;
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 68" width="142" height="54" role="img" aria-label="Logo PT TBP">
+  <polygon points="10,18 23,11 36,18 23,25" fill="#78be20"/>
+  <polygon points="9,21 22,28 22,45 9,38" fill="#0077c8"/>
+  <polygon points="24,28 37,21 37,38 24,45" fill="#004f9f"/>
+  <text x="45" y="29" font-family="Arial,Helvetica,sans-serif" font-size="16.5" font-weight="900" fill="#003366" letter-spacing="0.3">PT. TBP</text>
+  <text x="45" y="40" font-family="Arial,Helvetica,sans-serif" font-size="5.6" font-weight="700" fill="#003366">PT. TRIMEGAH BANGUN PERSADA Tbk</text>
+  <text x="45" y="50" font-family="Arial,Helvetica,sans-serif" font-size="6.2" font-weight="700" fill="#0077c8">HARITA NICKEL</text>
+ </svg>`;
+}
+
+function svgToDataURL(svgMarkup){
+ return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
+}
+
+const TBP_FORM_LOGO_DATA_URL = svgToDataURL(createBrandLogoSVG("TBP"));
+const GPS_FORM_LOGO_DATA_URL = svgToDataURL(createBrandLogoSVG("GPS"));
+
+/* ==========================================================================
+   PASSWORD PROTECTION KHUSUS TAB DASHBOARD (SHA-256)
+   ========================================================================== */
+const DASH_PASS_HASH_KEY = "p3k_dashboard_pass_hash_v1";
+const DASH_AUTH_SESSION_KEY = "p3k_dashboard_unlocked_session_v1";
+const DEFAULT_DASH_PASS_HASH = "4fc018530fd4b0e9386a9842d4638676c651101fe8d1ac9663b8db83ed3e5193";
+// Hash lama (versi sebelumnya) yang mungkin masih tersimpan di browser -> otomatis dimigrasi ke hash bawaan yang benar
+const LEGACY_DEFAULT_DASH_PASS_HASH = "825a722a1b578eb80903ba86b420b5663bd0d9b8c79fe4a428b795fb567109e0";
+// Hash cadangan untuk browser tanpa crypto.subtle (halaman non-HTTPS)
+const DEFAULT_DASH_PASS_FALLBACK_HASH = "000c49b5aa616385";
+
+async function sha256Hex(text){
+ if(window.crypto && window.crypto.subtle){
+  const buf = new TextEncoder().encode(String(text));
+  const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(hashBuf)].map(b => b.toString(16).padStart(2, "0")).join("");
+ }
+ let h1 = 0xdeadbeef ^ text.length, h2 = 0x41c6ce57 ^ text.length;
+ for(let i = 0; i < text.length; i++){
+  const ch = text.charCodeAt(i);
+  h1 = Math.imul(h1 ^ ch, 2654435761);
+  h2 = Math.imul(h2 ^ ch, 1597334677);
+ }
+ h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+ h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+ return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, "0");
+}
+
+function getStoredDashboardHash(){
+ const saved = localStorage.getItem(DASH_PASS_HASH_KEY);
+ if(saved && saved.trim()){
+  const h = saved.trim();
+  if(h === LEGACY_DEFAULT_DASH_PASS_HASH){ localStorage.setItem(DASH_PASS_HASH_KEY, DEFAULT_DASH_PASS_HASH); return DEFAULT_DASH_PASS_HASH; }
+  return h;
+ }
+ localStorage.setItem(DASH_PASS_HASH_KEY, DEFAULT_DASH_PASS_HASH);
+ return DEFAULT_DASH_PASS_HASH;
+}
+
+function isDashboardAuthorized(){
+ return sessionStorage.getItem(DASH_AUTH_SESSION_KEY) === "granted";
+}
+
+function syncDashboardGateUI(){
+ const unlocked = isDashboardAuthorized();
+ const gate = $("dashboardLockGate");
+ const content = $("dashboardProtectedContent");
+ if(gate)gate.classList.toggle("hidden", unlocked);
+ if(content)content.classList.toggle("hidden", !unlocked);
+}
+
+async function unlockDashboard(e){
+ if(e)e.preventDefault();
+ if(CLOUD.enabled)return cloudUnlock();
+ const input = $("dashPasswordInput");
+ const errBox = $("dashLockError");
+ const plain = input ? input.value : "";
+ if(!plain){
+  if(errBox){errBox.textContent = "Silakan masukkan password dashboard.";errBox.classList.remove("hidden");}
+  return;
+ }
+ const enteredHash = await sha256Hex(plain);
+ const storedHash = getStoredDashboardHash();
+ if(enteredHash === storedHash || (storedHash === DEFAULT_DASH_PASS_HASH && enteredHash === DEFAULT_DASH_PASS_FALLBACK_HASH)){
+  sessionStorage.setItem(DASH_AUTH_SESSION_KEY, "granted");
+  if(input)input.value = "";
+  if(errBox)errBox.classList.add("hidden");
+  syncDashboardGateUI();
+  renderDashboard();
+ }else{
+  if(errBox){
+   errBox.textContent = "Password salah! Silakan coba kembali.";
+   errBox.classList.remove("hidden");
+  }
+  if(input){input.select();input.focus();}
+ }
+}
+
+function resetDashPassword(){
+ if(!confirm("Kembalikan password Dashboard ke password bawaan (P3K@2026)? Data record Anda tidak akan terhapus."))return;
+ localStorage.setItem(DASH_PASS_HASH_KEY, DEFAULT_DASH_PASS_HASH);
+ const e = $("dashLockError"); if(e)e.classList.add("hidden");
+ alert("Password Dashboard dikembalikan ke bawaan: P3K@2026. Silakan masuk, lalu ganti password lewat menu Ganti Password.");
+}
+function lockDashboard(){
+ if(CLOUD.enabled)CLOUD.logout();
+ sessionStorage.removeItem(DASH_AUTH_SESSION_KEY);
+ const input = $("dashPasswordInput");
+ const errBox = $("dashLockError");
+ if(input)input.value = "";
+ if(errBox)errBox.classList.add("hidden");
+ syncDashboardGateUI();
+}
+
+function openChangePasswordModal(){
+ $("oldDashPass").value = "";
+ $("newDashPass").value = "";
+ $("confirmDashPass").value = "";
+ $("changePassError").classList.add("hidden");
+ $("changePassModal").classList.remove("hidden");
+ setTimeout(() => $("oldDashPass").focus(), 50);
+}
+
+function closeChangePassModal(){
+ $("changePassModal").classList.add("hidden");
+}
+
+async function submitPasswordChange(e){
+ e.preventDefault();
+ const oldPass = $("oldDashPass").value;
+ const newPass = $("newDashPass").value;
+ const confPass = $("confirmDashPass").value;
+ const errEl = $("changePassError");
+
+ const oldHash = await sha256Hex(oldPass);
+ const storedHash = getStoredDashboardHash();
+ const validOld = (oldHash === storedHash);
+
+ if(!validOld){
+  errEl.textContent = "Password saat ini tidak sesuai.";
+  errEl.classList.remove("hidden");
+  return;
+ }
+ if(newPass.length < 6){
+  errEl.textContent = "Password baru minimal 6 karakter.";
+  errEl.classList.remove("hidden");
+  return;
+ }
+ if(newPass !== confPass){
+  errEl.textContent = "Konfirmasi password baru tidak cocok.";
+  errEl.classList.remove("hidden");
+  return;
+ }
+
+ const newHash = await sha256Hex(newPass);
+ localStorage.setItem(DASH_PASS_HASH_KEY, newHash);
+ closeChangePassModal();
+ alert("Password Dashboard berhasil diperbarui.");
+}
+
+/* ==========================================================================
+   PENGATURAN PERUSAHAAN (PT TBP & PT GPS)
+   ========================================================================== */
+function getCompanySpec(companyName){
+ const isGPS = String(companyName || "").toUpperCase().includes("GPS");
+ if(isGPS){
+  return {
+   code: "PT GPS",
+   fullName: COMPANY_PROFILES.GPS.fullName,
+   brandSub: "HARITA NICKEL",
+   docNo: COMPANY_PROFILES.GPS.docNoInspection,
+   effectiveDate: "18 Desember 2022",
+   revision: "0.0",
+   page: "1 dari 1",
+   itemHeader: "Jenis Obat / Perlengkapan",
+   inspectorLabel: "Nama PIC First Aider",
+   inspectorSigLabel: "Tanda Tangan PIC First Aider",
+   printBtnText: "Cetak Form Resmi (GPS)",
+   logoSVG: createBrandLogoSVG("GPS"),
+   logoImgSrc: GPS_FORM_LOGO_DATA_URL
+  };
+ }
+ return {
+  code: "PT TBP",
+  fullName: COMPANY_PROFILES.TBP.fullName,
+  brandSub: "HARITA NICKEL",
+  docNo: COMPANY_PROFILES.TBP.docNoInspection,
+  effectiveDate: "18 Desember 2022",
+  revision: "0.0",
+  page: "1 dari 1",
+  itemHeader: "Nama Item / Jenis Barang",
+  inspectorLabel: "Nama Pemeriksa / PIC First Aider",
+  inspectorSigLabel: "Tanda Tangan Pemeriksa / PIC First Aider",
+  printBtnText: "Cetak Form Resmi (TBP)",
+  logoSVG: createBrandLogoSVG("TBP"),
+  logoImgSrc: TBP_FORM_LOGO_DATA_URL
+ };
+}
+
+function syncCompanyFormUI(){
+ const sel = $("companySelect");
+ const spec = getCompanySpec(sel ? sel.value : "PT TBP");
+ if($("inspTitle"))$("inspTitle").textContent = `CHECKLIST INSPEKSI KOTAK P3K (${spec.code})`;
+ if($("inspSub"))$("inspSub").textContent = `${spec.fullName} • Dokumen: ${spec.docNo}`;
+ if($("itemColHeader"))$("itemColHeader").textContent = spec.itemHeader;
+ if($("inspectorLabel"))$("inspectorLabel").textContent = spec.inspectorLabel;
+ if($("inspectorSigLabel"))$("inspectorSigLabel").textContent = spec.inspectorSigLabel;
+ const printBtn = document.querySelector('#inspection button[onclick="printCurrentForm()"]');
+ if(printBtn)printBtn.textContent = spec.printBtnText;
+}
+
+function syncInspectionLabels(){
+ const tbody = $("inspBody");
+ if(!tbody)return;
+ [...tbody.rows].forEach((tr, idx) => {
+  const itemDef = items[idx];
+  if(!itemDef)return;
+  const nameCell = tr.cells[1];
+  const unitCell = tr.cells[2];
+  if(nameCell)nameCell.textContent = itemDef[1];
+  if(unitCell)unitCell.textContent = itemDef[2];
+ });
+}
+
+/* ==========================================================================
+   TANDA TANGAN DIGITAL (PENGGUNA, PEMERIKSA & PARAMEDIC)
+   ========================================================================== */
+const sigPads = {
+ sigCanvas: { drawing:false, signed:false, lastPt:null },
+ inspSigCanvas: { drawing:false, signed:false, lastPt:null },
+ paramedicSigCanvas: { drawing:false, signed:false, lastPt:null }
+};
+
+function attachCanvasEvents(canvasId){
+ const canvas = $(canvasId);
+ if(!canvas)return;
+ const ctx = canvas.getContext("2d");
+ ctx.lineWidth = 2.4;
+ ctx.lineCap = "round";
+ ctx.lineJoin = "round";
+ ctx.strokeStyle = "#0f172a";
+ const pad = sigPads[canvasId];
+
+ function getPos(e){
+  const rect = canvas.getBoundingClientRect();
+  return {
+   x: (e.clientX - rect.left) * (canvas.width / rect.width),
+   y: (e.clientY - rect.top) * (canvas.height / rect.height)
+  };
+ }
+
+ canvas.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  pad.drawing = true;
+  pad.lastPt = getPos(e);
+ });
+ canvas.addEventListener("pointermove", e => {
+  if(!pad.drawing)return;
+  e.preventDefault();
+  const pt = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(pad.lastPt.x, pad.lastPt.y);
+  ctx.lineTo(pt.x, pt.y);
+  ctx.stroke();
+  pad.lastPt = pt;
+  pad.signed = true;
+ });
+ function finishStroke(e){
+  if(!pad.drawing)return;
+  pad.drawing = false;
+  pad.lastPt = null;
+  if(e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)){
+   canvas.releasePointerCapture(e.pointerId);
+  }
+ }
+ canvas.addEventListener("pointerup", finishStroke);
+ canvas.addEventListener("pointercancel", finishStroke);
+}
+
+function initSignaturePad(){ attachCanvasEvents("sigCanvas"); }
+function initInspectorSignaturePad(){ attachCanvasEvents("inspSigCanvas"); attachCanvasEvents("paramedicSigCanvas"); }
+
+function clearSig(canvasId){
+ const c = $(canvasId);
+ if(!c)return;
+ c.getContext("2d").clearRect(0, 0, c.width, c.height);
+ if(sigPads[canvasId]){
+  sigPads[canvasId].signed = false;
+  sigPads[canvasId].lastPt = null;
+ }
+}
+
+function getSigDataURL(canvasId){
+ const c = $(canvasId);
+ if(!c || !sigPads[canvasId] || !sigPads[canvasId].signed)return "";
+ return c.toDataURL("image/png");
+}
+
+function loadSigToCanvas(canvasId, dataUrl){
+ clearSig(canvasId);
+ if(!dataUrl)return;
+ const c = $(canvasId);
+ if(!c)return;
+ const img = new Image();
+ img.onload = () => {
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  if(sigPads[canvasId])sigPads[canvasId].signed = true;
+ };
+ img.src = dataUrl;
+}
+
+/* ==========================================================================
+   TAB 01: LEMBAR PENGGUNAAN PER 1 ORANG
+   ========================================================================== */
+function setDefaultDateTime(){
+ const now = new Date();
+ const localISO = new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ if($("uDt") && !$("uDt").value)$("uDt").value = localISO;
+ if($("inspDate") && !$("inspDate").value)$("inspDate").value = now.toISOString().slice(0,10);
+ if($("rDate") && !$("rDate").value)$("rDate").value = now.toISOString().slice(0,10);
+}
+
+function getUsageRecords(){
+ try{
+  const raw = JSON.parse(localStorage.getItem("p3k_usage_records") || "[]");
+  return Array.isArray(raw) ? raw : [];
+ }catch(e){return [];}
+}
+
+function setUsageRecords(arr){
+ const prev = getUsageRecords();
+ localStorage.setItem("p3k_usage_records", JSON.stringify(arr));
+ CLOUD.sync("usage", prev, arr);
+}
+
+function saveUsageRecord(){
+ const loc = $("uLoc").value.trim();
+ const pic = $("uPic").value.trim();
+ const dt = $("uDt").value;
+ const name = $("uName").value.trim();
+ const dept = $("uDept").value.trim();
+ const item = $("uItem").value.trim();
+ const qty = $("uQty").value.trim();
+ const purpose = $("uPurpose").value.trim();
+ const sig = getSigDataURL("sigCanvas");
+
+ if(!loc){alert("Mohon isi Lokasi Kotak P3K.");$("uLoc").focus();return;}
+ if(!name){alert("Mohon isi Nama Pengguna.");$("uName").focus();return;}
+ if(!item){alert("Mohon isi Jenis Obat / Perlengkapan yang digunakan.");$("uItem").focus();return;}
+ if(!sig){alert("Mohon bubuhkan Tanda Tangan Pengguna pada area tanda tangan.");return;}
+
+ const records = getUsageRecords();
+ records.unshift({
+  id: "USG-" + Date.now(),
+  createdAt: new Date().toISOString(),
+  loc, pic, dt, name, dept, item, qty, purpose,
+  signature: sig
+ });
+ setUsageRecords(records);
+ if(isDashboardAuthorized())renderUsageDashboard();
+ alert("Lembar penggunaan P3K berhasil disimpan ke Record Dashboard.");
+ clearUsage(true);
+}
+
+function clearUsage(skipConfirm){
+ if(!skipConfirm && !confirm("Bersihkan seluruh isian dan tanda tangan Lembar Penggunaan?"))return;
+ $("uLoc").value = "";
+ $("uPic").value = "";
+ $("uName").value = "";
+ $("uDept").value = "";
+ $("uItem").value = "";
+ $("uQty").value = "";
+ $("uPurpose").value = "";
+ clearSig("sigCanvas");
+ setDefaultDateTime();
+}
+
+function deleteUsageRecord(id){
+ if(!confirm("Hapus record penggunaan ini?"))return;
+ setUsageRecords(getUsageRecords().filter(r => r.id !== id));
+ renderUsageDashboard();
+}
+
+function clearAllUsageRecords(){
+ if(!getUsageRecords().length)return;
+ if(confirm("Hapus seluruh record penggunaan kotak P3K?")){
+  localStorage.removeItem("p3k_usage_records");
+  renderUsageDashboard();
+ }
+}
+
+function renderUsageDashboard(){
+ const all = getUsageRecords();
+ if($("kpiUsage"))$("kpiUsage").textContent = all.length;
+ const tbody = $("usageRecordsBody");
+ if(!tbody)return;
+
+ const q = ($("searchUsage") ? $("searchUsage").value : "").trim().toLowerCase();
+ const filtered = all.filter(r => {
+  if(!q)return true;
+  return (r.name || "").toLowerCase().includes(q)
+   || (r.dept || "").toLowerCase().includes(q)
+   || (r.loc || "").toLowerCase().includes(q)
+   || (r.pic || "").toLowerCase().includes(q)
+   || (r.item || "").toLowerCase().includes(q)
+   || (r.purpose || "").toLowerCase().includes(q);
+ });
+
+ tbody.innerHTML = "";
+ if(!filtered.length){
+  tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--muted)">${all.length === 0 ? "Belum ada data penggunaan kotak P3K." : "Tidak ada data penggunaan yang sesuai pencarian."}</td></tr>`;
+  return;
+ }
+
+ filtered.forEach((r, i) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+   <td class="num">${i + 1}</td>
+   <td>${escapeHTML((r.dt || "").replace("T", " ") || "-")}</td>
+   <td><strong>${escapeHTML(r.loc || "-")}</strong><br><span style="font-size:11px;color:var(--muted)">PIC: ${escapeHTML(r.pic || "-")}</span></td>
+   <td><strong>${escapeHTML(r.name || "-")}</strong><br><span style="font-size:11px;color:var(--muted)">${escapeHTML(r.dept || "-")}</span></td>
+   <td><strong>${escapeHTML(r.item || "-")}</strong><br><span style="font-size:11px;color:var(--muted)">${escapeHTML(r.qty || "-")}</span></td>
+   <td>${escapeHTML(r.purpose || "-")}</td>
+   <td>${r.signature ? `<img src="${r.signature}" alt="TTD" style="height:34px;max-width:75px;border:1px solid var(--line);border-radius:4px;background:#fff">` : `<span class="badge badge-na">-</span>`}</td>
+   <td class="no-print"><button type="button" class="btn sm danger" onclick="deleteUsageRecord('${r.id}')">Hapus</button></td>
+  `;
+  tbody.appendChild(tr);
+ });
+}
+
+/* ==========================================================================
+   TAB 02: CHECKLIST INSPEKSI KOTAK P3K
+   ========================================================================== */
+function buildInspection(){
+ const tb = $("inspBody");
+ if(!tb)return;
+ tb.innerHTML = "";
+ items.forEach(([no, name, unit]) => {
+  const tr = document.createElement("tr");
+  tr.dataset.no = no;
+  tr.dataset.item = name;
+  tr.dataset.unit = unit;
+  tr.innerHTML = `<td class="num">${no}</td>
+   <td>${escapeHTML(name)}</td>
+   <td>${escapeHTML(unit)}</td>
+   <td><div class="status-group" role="group" aria-label="Kondisi ${escapeHTML(name)}">
+    <button type="button" class="st-btn v" data-v="V">V</button>
+    <button type="button" class="st-btn x" data-v="X">X</button>
+    <button type="button" class="st-btn na" data-v="N/A">N/A</button>
+   </div></td>
+   <td><input class="row-note" placeholder="Keterangan (opsional)"></td>`;
+  tr.querySelectorAll(".st-btn").forEach(b => b.addEventListener("click", () => {
+   const already = b.classList.contains("on");
+   tr.querySelectorAll(".st-btn").forEach(x => x.classList.remove("on"));
+   if(!already)b.classList.add("on");
+   saveDraftSilent();
+  }));
+  tr.querySelector(".row-note").addEventListener("input", saveDraftSilent);
+  tb.appendChild(tr);
+ });
+}
+
+function getFormMeta(){
+ const rows = [...$("inspBody").rows].map(tr => {
+  const active = tr.querySelector(".st-btn.on");
+  return {
+   no: Number(tr.dataset.no),
+   item: tr.dataset.item,
+   unit: tr.dataset.unit,
+   status: active ? active.dataset.v : "",
+   note: tr.querySelector(".row-note").value.trim()
+  };
+ });
+ const vCount = rows.filter(r => r.status === "V").length;
+ const xCount = rows.filter(r => r.status === "X").length;
+ const naCount = rows.filter(r => r.status === "N/A").length;
+ const emptyCount = rows.filter(r => !r.status).length;
+
+ return {
+  company: ($("companySelect") ? $("companySelect").value : "PT TBP") || "PT TBP",
+  location: $("loc").value.trim(),
+  period: $("period").value.trim(),
+  date: $("inspDate").value,
+  inspector: $("inspector").value.trim(),
+  paramedic: $("paramedic").value.trim(),
+  notes: $("inspNotes").value.trim(),
+  inspectorSignature: getSigDataURL("inspSigCanvas"),
+  rows,
+  summary: { v: vCount, x: xCount, na: naCount, empty: emptyCount, total: rows.length }
+ };
+}
+
+function saveDraftSilent(){
+ try{
+  const meta = getFormMeta();
+  const d = { ...meta, inspectorSignature: "" };
+  localStorage.setItem("p3k_insp_draft", JSON.stringify(d));
+ }catch(e){}
+}
+
+function saveInspectionDraft(){
+ const meta = getFormMeta();
+ const d = { ...meta, inspectorSignature: "" };
+ localStorage.setItem("p3k_insp_draft", JSON.stringify(d));
+ alert("Draft Checklist Inspeksi tersimpan pada browser ini.");
+}
+
+function loadInspection(){
+ try{
+  const d = JSON.parse(localStorage.getItem("p3k_insp_draft") || "null");
+  if(!d)return;
+  if($("companySelect") && d.company)$("companySelect").value = d.company;
+  syncCompanyFormUI();
+  $("loc").value = d.location || "";
+  $("period").value = d.period || "";
+  if(d.date)$("inspDate").value = d.date;
+  $("inspector").value = d.inspector || "";
+  $("paramedic").value = d.paramedic || "";
+  $("inspNotes").value = d.notes || "";
+  if(Array.isArray(d.rows)){
+   [...$("inspBody").rows].forEach((tr, idx) => {
+    const r = d.rows[idx];
+    if(!r)return;
+    tr.querySelectorAll(".st-btn").forEach(b => b.classList.toggle("on", b.dataset.v === r.status));
+    tr.querySelector(".row-note").value = r.note || "";
+   });
+  }
+  if(d.inspectorSignature)loadSigToCanvas("inspSigCanvas", d.inspectorSignature);
+ }catch(e){}
+}
+
+function resetInspection(){
+ if(!confirm("Reset seluruh status V/X/N/A, catatan, dan tanda tangan pemeriksa pada checklist?"))return;
+ [...$("inspBody").rows].forEach(tr => {
+  tr.querySelectorAll(".st-btn").forEach(b => b.classList.remove("on"));
+  tr.querySelector(".row-note").value = "";
+ });
+ $("inspNotes").value = "";
+ clearSig("inspSigCanvas");
+ saveDraftSilent();
+}
+
+function getInspectionRecords(){
+ try{
+  const raw = JSON.parse(localStorage.getItem("p3k_insp_records") || "[]");
+  return Array.isArray(raw) ? raw : [];
+ }catch(e){return [];}
+}
+
+function setInspectionRecords(arr){
+ const prev = getInspectionRecords();
+ localStorage.setItem("p3k_insp_records", JSON.stringify(arr));
+ CLOUD.sync("insp", prev, arr);
+}
+
+function saveInspectionRecord(){
+ const meta = getFormMeta();
+ if(!meta.location){alert("Mohon isi Lokasi Kotak P3K terlebih dahulu.");$("loc").focus();return;}
+ if(!meta.date){alert("Mohon isi Tanggal Pemeriksaan terlebih dahulu.");$("inspDate").focus();return;}
+ if(!meta.inspector){alert("Mohon isi Nama Pemeriksa / PIC First Aider terlebih dahulu.");$("inspector").focus();return;}
+ if(!meta.inspectorSignature){alert("Mohon bubuhkan Tanda Tangan Pemeriksa / PIC First Aider terlebih dahulu.");return;}
+
+ const records = getInspectionRecords();
+ const newRec = {
+  id: "INSP-" + Date.now(),
+  createdAt: new Date().toISOString(),
+  ...meta,
+  notification: {
+   targetEmail: PARAMEDIC_NOTIFICATION_EMAIL,
+   sentAt: new Date().toISOString(),
+   status: "Menunggu persetujuan Paramedic"
+  },
+  paramedicApproval: null
+ };
+ records.unshift(newRec);
+ setInspectionRecords(records);
+ if(CLOUD.enabled)CLOUD.notify(newRec.id).then(ok => showToast(ok ? "Notifikasi email terkirim ke Paramedic." : "Email ke Paramedic belum terkirim; mohon informasikan secara manual.", !ok));
+ localStorage.setItem("p3k_insp_draft", JSON.stringify(meta));
+ if(isDashboardAuthorized())renderDashboard();
+ if(confirm(`${CLOUD.enabled ? "Checklist Inspeksi tersimpan ke cloud dan notifikasi email sedang dikirim ke Paramedic." : "Checklist Inspeksi tersimpan ke Record Dashboard dan menunggu persetujuan Paramedic. (Email otomatis belum aktif; mohon informasikan " + PARAMEDIC_NOTIFICATION_EMAIL + ".)"} Buka Dashboard Record sekarang?`)){
+  switchTab("dashboard");
+ }
+}
+
+/* ==========================================================================
+   CETAK & DOWNLOAD FORMULIR RESMI INSPEKSI (A4 PORTRAIT)
+   ========================================================================== */
+function generateOfficialFormHTML(rec){
+ const spec = getCompanySpec(rec.company || "PT TBP");
+ const isGPS = spec.code === "PT GPS";
+ const rows = rec.rows || items.map(([no, item, unit]) => ({no, item, unit, status:"", note:""}));
+
+ const tableRowsHTML = rows.map(r => {
+  const st = (r.status || "").toUpperCase();
+  const vMark = st === "V" ? "V" : "";
+  const xMark = st === "X" ? "X" : "";
+  const naMark = (st === "N/A" || st === "NA") ? "N/A" : "";
+  return `<tr>
+   <td class="c">${escapeHTML(r.no)}</td>
+   <td>${escapeHTML(r.item)}</td>
+   <td class="c">${escapeHTML(r.unit)}</td>
+   <td class="c">${vMark}</td>
+   <td class="c">${xMark}</td>
+   <td class="c">${naMark}</td>
+   <td>${escapeHTML(r.note || "")}</td>
+  </tr>`;
+ }).join("");
+
+ const inspectorSignImg = rec.inspectorSignature
+  ? `<img src="${rec.inspectorSignature}" alt="TTD Pemeriksa" style="max-height:54px;max-width:140px;display:block;margin:0 auto;">`
+  : `<div class="tbp-sign-space"></div>`;
+
+ const paramedicSignImg = (rec.paramedicApproval && rec.paramedicApproval.signature)
+  ? `<img src="${rec.paramedicApproval.signature}" alt="TTD Paramedic" style="max-height:54px;max-width:140px;display:block;margin:0 auto;">`
+  : `<div class="tbp-sign-space"></div>`;
+
+ const paramedicNamePrinted = (rec.paramedicApproval && rec.paramedicApproval.signerName)
+  ? rec.paramedicApproval.signerName
+  : (rec.paramedic || "");
+
+ const legendHTML = isGPS
+  ? `<div class="tbp-legend">
+     <div><b>Ket:</b></div>
+     <div><b>V</b> = Ada/baik</div>
+     <div><b>X</b> = Rusak/kadaluarsa/kurang</div>
+     <div><b>N/A</b> = Tidak ada/tidak berlaku</div>
+    </div>`
+  : `<div class="tbp-legend">
+     <div><b>Keterangan:</b></div>
+     <div><b>V</b> = Ada / Baik</div>
+     <div><b>X</b> = Rusak / Kadaluarsa / Kurang</div>
+     <div><b>N/A</b> = Tidak ada / Tidak berlaku</div>
+    </div>`;
+
+ return `<div class="tbp-sheet">
+  <table class="tbp-header-table">
+   <tr>
+    <td rowspan="2" style="width:24%;text-align:center;">
+     <div class="tbp-logo-box">${spec.logoSVG}</div>
+    </td>
+    <td style="width:76%;text-align:center;font-weight:bold;font-size:12.5px;padding:5px 8px;">FORMULIR/ <span style="font-style:italic;font-weight:normal;">FORM</span></td>
+   </tr>
+   <tr>
+    <td style="text-align:center;font-weight:bold;font-size:13px;padding:6px 8px;">CHECKLIST INSPEKSI KOTAK P3K</td>
+   </tr>
+  </table>
+  <table class="tbp-meta-table">
+   <tr>
+    <td class="tbp-meta-lbl">No. Dokumen</td>
+    <td class="tbp-meta-col">:</td>
+    <td class="tbp-meta-val">${escapeHTML(spec.docNo)}</td>
+    <td class="tbp-meta-lbl">Tanggal Efektif</td>
+    <td class="tbp-meta-col">:</td>
+    <td class="tbp-meta-val">${escapeHTML(spec.effectiveDate)}</td>
+   </tr>
+   <tr>
+    <td class="tbp-meta-lbl">Revisi</td>
+    <td class="tbp-meta-col">:</td>
+    <td class="tbp-meta-val">${escapeHTML(spec.revision)}</td>
+    <td class="tbp-meta-lbl">Halaman</td>
+    <td class="tbp-meta-col">:</td>
+    <td class="tbp-meta-val">${escapeHTML(spec.page)}</td>
+   </tr>
+  </table>
+
+  <table class="tbp-info">
+   <tr>
+    <td style="width:24%;">Lokasi Kotak P3K</td>
+    <td style="width:76%;">${escapeHTML(rec.location || "")}</td>
+   </tr>
+   <tr>
+    <td>Periode Pemeriksaan</td>
+    <td>${escapeHTML(rec.period || "")}</td>
+   </tr>
+   <tr>
+    <td>Tanggal Pemeriksaan</td>
+    <td>${escapeHTML(formatDateFormalID(rec.date))}</td>
+   </tr>
+   <tr>
+    <td>${escapeHTML(spec.inspectorLabel)}</td>
+    <td>${escapeHTML(rec.inspector || "")}</td>
+   </tr>
+  </table>
+
+  <table class="tbp-table">
+   <thead>
+    <tr>
+     <th rowspan="2" style="width:6%">No.</th>
+     <th rowspan="2" style="width:34%">${escapeHTML(spec.itemHeader)}</th>
+     <th rowspan="2" style="width:15%">Jumlah / Satuan</th>
+     <th colspan="3" style="width:18%">Kondisi</th>
+     <th rowspan="2" style="width:27%">Keterangan</th>
+    </tr>
+    <tr>
+     <th style="width:6%">V</th>
+     <th style="width:6%">X</th>
+     <th style="width:6%">N/A</th>
+    </tr>
+   </thead>
+   <tbody>${tableRowsHTML}</tbody>
+  </table>
+
+  <div class="tbp-note-box">
+   <b>Catatan :</b> ${escapeHTML(rec.notes || "")}
+  </div>
+
+  ${legendHTML}
+
+  <div class="tbp-sign-wrap">
+   <div class="tbp-sign-col">
+    <div>Diperiksa Oleh,</div>
+    <div style="margin-top:6px;">${inspectorSignImg}</div>
+    <div style="margin-top:4px;">( ${escapeHTML(rec.inspector || "......................")} )</div>
+   </div>
+   <div class="tbp-sign-col">
+    <div>Diperiksa Oleh,</div>
+    <div style="margin-top:6px;">${paramedicSignImg}</div>
+    <div style="margin-top:4px;">( ${escapeHTML(paramedicNamePrinted || "......................")} )</div>
+   </div>
+  </div>
+ </div>`;
+}
+
+function triggerOfficialPrint(rec){
+ const container = $("officialPrintSheet");
+ container.innerHTML = generateOfficialFormHTML(rec);
+ const afterPrint = () => {
+  container.innerHTML = "";
+  window.removeEventListener("afterprint", afterPrint);
+ };
+ window.addEventListener("afterprint", afterPrint);
+ setTimeout(() => window.print(), 100);
+}
+
+function buildStandaloneDownloadFile(rec){
+ const spec = getCompanySpec(rec.company || "PT TBP");
+ const bodyHTML = generateOfficialFormHTML(rec);
+ const titleLoc = (rec.location || "Area").replace(/[^a-zA-Z0-9_-]+/g, "_");
+ const titleDate = (rec.date || new Date().toISOString().slice(0,10));
+ const fullDoc = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Checklist Inspeksi Kotak P3K - ${escapeHTML(rec.location || "")} (${escapeHTML(titleDate)})</title>
+<style>
+@page{size:A4 portrait;margin:10mm}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#000}
+.toolbar{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;background:#145c3d;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px}
+.toolbar button{background:#fff;color:#145c3d;border:0;padding:7px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
+.sheet-card{max-width:810px;margin:0 auto;background:#fff;padding:18px;border:1px solid #cbd5e1;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tbp-sheet{width:100%;max-width:780px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff}
+.tbp-header-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbp-header-table td{border:1px solid #000;padding:4px 6px;vertical-align:middle;color:#000}
+.tbp-logo-box{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px}
+.tbp-meta-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:-1px}
+.tbp-meta-table td{border:1px solid #000;padding:2px 6px;font-size:10px;line-height:1.25;color:#000}
+.tbp-meta-lbl{width:15%;font-weight:normal}
+.tbp-meta-col{width:10%;text-align:center}
+.tbp-meta-val{width:25%;text-align:center}
+.tbp-info{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;margin-bottom:8px}
+.tbp-info td{border:1px solid #000;padding:5px 8px;font-size:11px;color:#000}
+.tbp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbp-table th,.tbp-table td{border:1px solid #000;padding:3.5px 6px;font-size:11px;color:#000}
+.tbp-table th{font-weight:bold;text-align:center;background:#fff;font-size:11.5px;padding:6px 4px}
+.tbp-table td.c{text-align:center}
+.tbp-note-box{border:1px solid #000;border-top:none;padding:6px 8px;font-size:10.5px;min-height:46px;color:#000}
+.tbp-legend{margin-top:6px;font-size:10.5px;line-height:1.35;color:#000}
+.tbp-sign-wrap{display:flex;justify-content:space-between;align-items:flex-start;margin-top:16px;padding:0 18px;font-size:11px;color:#000}
+.tbp-sign-col{text-align:center;min-width:170px}
+.tbp-sign-space{height:58px}
+@media print{
+ body{background:#fff;padding:0}
+ .toolbar{display:none!important}
+ .sheet-card{border:0;box-shadow:none;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+ <span><strong>${escapeHTML(spec.docNo)}</strong> • Checklist Inspeksi Kotak P3K — Lokasi: <strong>${escapeHTML(rec.location || "-")}</strong></span>
+ <button onclick="window.print()">🖨 Cetak Form / Simpan PDF</button>
+</div>
+<div class="sheet-card">
+ ${bodyHTML}
+</div>
+</body>
+</html>`;
+
+ const blob = new Blob(["\uFEFF" + fullDoc], {type:"text/html;charset=utf-8"});
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = `Checklist_Inspeksi_P3K_${titleLoc}_${titleDate}.html`;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function printCurrentForm(){ triggerOfficialPrint(getFormMeta()); }
+function downloadCurrentFormHTML(){ buildStandaloneDownloadFile(getFormMeta()); }
+function printRecordById(id){ const rec = getInspectionRecords().find(r => r.id === id); if(rec)triggerOfficialPrint(rec); }
+function downloadRecordById(id){ const rec = getInspectionRecords().find(r => r.id === id); if(rec)buildStandaloneDownloadFile(rec); }
+
+/* ==========================================================================
+   MODAL TANDA TANGAN PARAMEDIC
+   ========================================================================== */
+let activeParamedicRecordId = null;
+
+function openParamedicModal(id){
+ const rec = getInspectionRecords().find(r => r.id === id);
+ if(!rec)return;
+ activeParamedicRecordId = id;
+ $("paramedicTargetInfo").innerHTML = `
+  <div><strong>Lokasi:</strong> ${escapeHTML(rec.location || "-")} (${escapeHTML(rec.company || "PT TBP")})</div>
+  <div><strong>Tanggal &amp; Periode:</strong> ${escapeHTML(formatDateID(rec.date))} • ${escapeHTML(rec.period || "-")}</div>
+  <div><strong>Pemeriksa:</strong> ${escapeHTML(rec.inspector || "-")}</div>
+  <div><strong>Notifikasi Email:</strong> ${escapeHTML(PARAMEDIC_NOTIFICATION_EMAIL)}</div>
+ `;
+ $("paramedicSignerName").value = (rec.paramedicApproval && rec.paramedicApproval.signerName) || rec.paramedic || "";
+ $("paramedicApprovalNote").value = (rec.paramedicApproval && rec.paramedicApproval.note) || "";
+ loadSigToCanvas("paramedicSigCanvas", (rec.paramedicApproval && rec.paramedicApproval.signature) || "");
+ $("paramedicModal").classList.remove("hidden");
+}
+
+function closeParamedicModal(){
+ activeParamedicRecordId = null;
+ $("paramedicModal").classList.add("hidden");
+}
+
+function submitParamedicApproval(e){
+ e.preventDefault();
+ if(!activeParamedicRecordId)return;
+ const signerName = $("paramedicSignerName").value.trim();
+ const note = $("paramedicApprovalNote").value.trim();
+ const sig = getSigDataURL("paramedicSigCanvas");
+ if(!signerName){alert("Mohon isi Nama Paramedic Penyetuju.");return;}
+ if(!sig){alert("Mohon bubuhkan Tanda Tangan Paramedic terlebih dahulu.");return;}
+
+ const records = getInspectionRecords();
+ const idx = records.findIndex(r => r.id === activeParamedicRecordId);
+ if(idx === -1)return;
+
+ records[idx].paramedic = signerName;
+ records[idx].paramedicApproval = {
+  signerName,
+  note,
+  signature: sig,
+  approvedAt: new Date().toISOString()
+ };
+ setInspectionRecords(records);
+ closeParamedicModal();
+ renderDashboard();
+ alert("Tanda tangan persetujuan Paramedic berhasil disimpan pada record inspeksi.");
+}
+
+/* ==========================================================================
+   RENDER DASHBOARD INSPEKSI, GRAFIK & DETAIL
+   ========================================================================== */
+function getFilteredInspectionRecords(){
+ const all = getInspectionRecords();
+ const q = ($("searchInsp") ? $("searchInsp").value : "").trim().toLowerCase();
+ const fDate = $("filterDate") ? $("filterDate").value : "";
+ const fPeriod = $("filterPeriod") ? $("filterPeriod").value : "";
+
+ return all.filter(rec => {
+  if(fDate && rec.date !== fDate)return false;
+  if(fPeriod && (rec.period || "") !== fPeriod)return false;
+  if(q){
+   const hay = `${rec.location || ""} ${rec.inspector || ""} ${rec.period || ""} ${rec.company || ""}`.toLowerCase();
+   if(!hay.includes(q))return false;
+  }
+  return true;
+ });
+}
+
+function refreshPeriodFilterOptions(){
+ const sel = $("filterPeriod");
+ if(!sel)return;
+ const prev = sel.value;
+ const periods = [...new Set(getInspectionRecords().map(r => (r.period || "").trim()).filter(Boolean))];
+ sel.innerHTML = `<option value="">Semua Periode</option>` + periods.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join("");
+ if(periods.includes(prev))sel.value = prev;
+}
+
+function resetInspFilters(){
+ if($("searchInsp"))$("searchInsp").value = "";
+ if($("filterDate"))$("filterDate").value = "";
+ if($("filterPeriod"))$("filterPeriod").value = "";
+ renderDashboard();
+}
+
+function renderDashboard(){
+ renderDashboardCore();
+ if(isDashboardAuthorized())renderPhase3();
+}
+function renderDashboardCore(){
+ if(!isDashboardAuthorized()){
+  syncDashboardGateUI();
+  return;
+ }
+ syncDashboardGateUI();
+ refreshPeriodFilterOptions();
+
+ const all = getInspectionRecords();
+ const filtered = getFilteredInspectionRecords();
+
+ let sumV = 0, sumX = 0, sumNA = 0;
+ all.forEach(r => {
+  const s = r.summary || {v:0, x:0, na:0};
+  sumV += Number(s.v || 0);
+  sumX += Number(s.x || 0);
+  sumNA += Number(s.na || 0);
+ });
+ const sumChecked = sumV + sumX + sumNA;
+ const pctV = sumChecked ? Math.round((sumV / sumChecked) * 100) : 0;
+ const pctX = sumChecked ? Math.round((sumX / sumChecked) * 100) : 0;
+
+ if($("kpiTotalInsp"))$("kpiTotalInsp").textContent = all.length;
+ if($("kpiGood"))$("kpiGood").textContent = sumV;
+ if($("kpiGoodPct"))$("kpiGoodPct").textContent = `${pctV}% dari ${sumChecked} item ternilai`;
+ if($("kpiBad"))$("kpiBad").textContent = sumX;
+ if($("kpiBadPct"))$("kpiBadPct").textContent = `${pctX}% perlu penggantian segera`;
+
+ const totalSeg = Math.max(1, sumV + sumX + sumNA);
+ const wV = sumChecked ? (sumV / totalSeg) * 100 : 0;
+ const wX = sumChecked ? (sumX / totalSeg) * 100 : 0;
+ const wNA = sumChecked ? (sumNA / totalSeg) * 100 : 0;
+
+ const barEl = $("overallStackedBar");
+ if(barEl){
+  barEl.children[0].style.width = wV + "%";
+  barEl.children[1].style.width = wX + "%";
+  barEl.children[2].style.width = wNA + "%";
+ }
+ if($("overallStackedLabel"))$("overallStackedLabel").textContent = `V: ${sumV} | X: ${sumX} | N/A: ${sumNA}`;
+ if($("chartSummaryText"))$("chartSummaryText").textContent = all.length ? `${all.length} record inspeksi • ${sumChecked} item diperiksa` : "Belum ada data inspeksi";
+
+ const locMap = {};
+ all.forEach(r => {
+  const key = r.location || "Tanpa Lokasi";
+  if(!locMap[key])locMap[key] = {v:0, x:0, na:0, count:0};
+  locMap[key].v += Number((r.summary && r.summary.v) || 0);
+  locMap[key].x += Number((r.summary && r.summary.x) || 0);
+  locMap[key].na += Number((r.summary && r.summary.na) || 0);
+  locMap[key].count += 1;
+ });
+
+ const perLocEl = $("perLocationBars");
+ if(perLocEl){
+  const locKeys = Object.keys(locMap);
+  perLocEl.innerHTML = locKeys.length ? locKeys.map(locName => {
+   const d = locMap[locName];
+   const tot = Math.max(1, d.v + d.x + d.na);
+   const pv = (d.v / tot) * 100;
+   const px = (d.x / tot) * 100;
+   const pna = (d.na / tot) * 100;
+   return `<div class="bar-row">
+    <div class="bar-label" title="${escapeHTML(locName)}">${escapeHTML(locName)} (${d.count}x)</div>
+    <div class="bar-track">
+     <div class="bar-seg-v" style="width:${pv}%"></div>
+     <div class="bar-seg-x" style="width:${px}%"></div>
+     <div class="bar-seg-na" style="width:${pna}%"></div>
+    </div>
+    <div class="bar-val">V:${d.v} X:${d.x} NA:${d.na}</div>
+   </div>`;
+  }).join("") : "";
+ }
+
+ const tbody = $("recordsBody");
+ if(tbody){
+  tbody.innerHTML = "";
+  if(!filtered.length){
+   tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:22px;color:var(--muted)">${all.length === 0 ? "Belum ada record inspeksi kotak P3K. Isi tab 02 · Checklist Inspeksi lalu klik Simpan ke Record Dashboard." : "Tidak ada record inspeksi yang cocok dengan filter."}</td></tr>`;
+  }else{
+   filtered.forEach((rec, idx) => {
+    const s = rec.summary || {v:0, x:0, na:0};
+    const hasInspSig = !!rec.inspectorSignature;
+    const hasParaSig = !!(rec.paramedicApproval && rec.paramedicApproval.signature);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+     <td class="num">${idx + 1}</td>
+     <td><strong>${escapeHTML(formatDateID(rec.date))}</strong><br><span style="font-size:11px;color:var(--muted)">${escapeHTML(rec.period || "-")}</span></td>
+     <td><strong>${escapeHTML(rec.location)}</strong><br><span class="badge ${String(rec.company || "PT TBP").toUpperCase().includes("GPS") ? "badge-u" : "badge-v"}">${escapeHTML(rec.company || "PT TBP")}</span></td>
+     <td>${escapeHTML(rec.inspector || "-")}</td>
+     <td>
+      <span class="badge badge-v">V: ${s.v}</span>
+      <span class="badge badge-x">X: ${s.x}</span>
+      <span class="badge badge-na">N/A: ${s.na}</span>
+     </td>
+     <td>
+      <div style="margin-bottom:3px">Pemeriksa: ${hasInspSig ? `<span class="badge badge-v">✓ TTD</span>` : `<span class="badge badge-na">Belum</span>`}</div>
+      <div>Paramedic: ${hasParaSig ? `<span class="status-pill pill-approved">✓ Disetujui (${escapeHTML(rec.paramedicApproval.signerName)})</span>` : `<span class="status-pill pill-pending">Menunggu TTD</span>`}</div>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:2px">PIC Paramedic: ${escapeHTML(PARAMEDIC_NOTIFICATION_EMAIL)}</div>
+     </td>
+     <td class="no-print">
+      <div class="action-cell">
+       <button type="button" class="btn sm outline" onclick="viewInspectionDetail('${rec.id}')">Detail</button>
+       <button type="button" class="btn sm blue" onclick="openParamedicModal('${rec.id}')">✍ TTD Paramedic</button>
+       <button type="button" class="btn sm primary" onclick="printRecordById('${rec.id}')">🖨 Cetak Satuan</button>
+       <button type="button" class="btn sm outline" onclick="downloadRecordById('${rec.id}')">⬇ Download Form</button>
+       <button type="button" class="btn sm danger" onclick="deleteInspectionRecord('${rec.id}')">Hapus</button>
+      </div>
+     </td>
+    `;
+    tbody.appendChild(tr);
+   });
+  }
+ }
+
+ renderRefillDashboard();
+ renderUsageDashboard();
+}
+
+function viewInspectionDetail(id){
+ const rec = getInspectionRecords().find(r => r.id === id);
+ if(!rec)return;
+ const s = rec.summary || {v:0, x:0, na:0};
+ const rowsHTML = (rec.rows || []).map(r => {
+  const badgeClass = r.status === "V" ? "badge-v" : r.status === "X" ? "badge-x" : r.status === "N/A" ? "badge-na" : "";
+  return `<tr>
+   <td class="num">${escapeHTML(r.no)}</td>
+   <td>${escapeHTML(r.item)}</td>
+   <td>${escapeHTML(r.unit)}</td>
+   <td>${r.status ? `<span class="badge ${badgeClass}">${escapeHTML(r.status)}</span>` : `<span style="color:var(--muted)">-</span>`}</td>
+   <td>${escapeHTML(r.note || "-")}</td>
+  </tr>`;
+ }).join("");
+
+ const paraSig = rec.paramedicApproval && rec.paramedicApproval.signature;
+ $("modalTitle").textContent = `Detail Checklist Inspeksi — ${rec.location || ""}`;
+ $("modalContent").innerHTML = `
+  <div class="detail-meta">
+   <div><span>Perusahaan &amp; Dokumen</span><strong>${escapeHTML(rec.company || "PT TBP")} (${escapeHTML(getCompanySpec(rec.company).docNo)})</strong></div>
+   <div><span>Lokasi Kotak P3K</span><strong>${escapeHTML(rec.location || "-")}</strong></div>
+   <div><span>Tanggal Pemeriksaan</span><strong>${escapeHTML(formatDateID(rec.date))}</strong></div>
+   <div><span>Periode</span><strong>${escapeHTML(rec.period || "-")}</strong></div>
+   <div><span>Pemeriksa / PIC First Aider</span><strong>${escapeHTML(rec.inspector || "-")}</strong></div>
+   <div><span>Ringkasan Kondisi</span><strong>V: ${s.v} | X: ${s.x} | N/A: ${s.na}</strong></div>
+  </div>
+  <div class="table-wrap" style="margin-top:0;margin-bottom:14px">
+   <table style="min-width:520px">
+    <thead><tr><th class="num">No</th><th>Item</th><th>Jumlah / Satuan</th><th>Kondisi</th><th>Keterangan</th></tr></thead>
+    <tbody>${rowsHTML}</tbody>
+   </table>
+  </div>
+  <div style="margin-bottom:14px;font-size:13px"><strong>Catatan:</strong> ${escapeHTML(rec.notes || "-")}</div>
+  <div class="grid">
+   <div class="sig-box" style="text-align:center">
+    <div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:6px">Tanda Tangan Pemeriksa (${escapeHTML(rec.inspector || "-")})</div>
+    ${rec.inspectorSignature ? `<img src="${rec.inspectorSignature}" alt="TTD Pemeriksa" style="max-height:85px;max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px">` : `<span style="color:var(--muted)">Tidak ada tanda tangan</span>`}
+   </div>
+   <div class="sig-box" style="text-align:center">
+    <div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:6px">Tanda Tangan Paramedic (${escapeHTML((rec.paramedicApproval && rec.paramedicApproval.signerName) || rec.paramedic || "Menunggu")})</div>
+    ${paraSig ? `<img src="${paraSig}" alt="TTD Paramedic" style="max-height:85px;max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:4px">` : `<span style="color:var(--muted)">Belum disetujui Paramedic</span>`}
+   </div>
+  </div>
+ `;
+
+ $("btnPrintFromModal").style.display = "inline-block";
+ $("btnPrintFromModal").onclick = () => { closeModal(); printRecordById(rec.id); };
+ $("btnDownloadFromModal").style.display = "inline-block";
+ $("btnDownloadFromModal").onclick = () => downloadRecordById(rec.id);
+
+ $("btnLoadToForm").textContent = "Muat ke Form Inspeksi";
+ $("btnLoadToForm").onclick = () => {
+  if(confirm("Muat data record inspeksi ini ke tab 02 · Checklist Inspeksi?")){
+   if($("companySelect"))$("companySelect").value = rec.company || "PT TBP";
+   syncCompanyFormUI();
+   $("loc").value = rec.location || "";
+   $("period").value = rec.period || "";
+   $("inspDate").value = rec.date || "";
+   $("inspector").value = rec.inspector || "";
+   $("paramedic").value = rec.paramedic || "";
+   $("inspNotes").value = rec.notes || "";
+   [...$("inspBody").rows].forEach((tr, idx) => {
+    const r = (rec.rows || [])[idx];
+    if(!r)return;
+    tr.querySelectorAll(".st-btn").forEach(b => b.classList.toggle("on", b.dataset.v === r.status));
+    tr.querySelector(".row-note").value = r.note || "";
+   });
+   loadSigToCanvas("inspSigCanvas", rec.inspectorSignature || "");
+   saveDraftSilent();
+   closeModal();
+   switchTab("inspection");
+  }
+ };
+
+ $("detailModal").classList.remove("hidden");
+}
+
+function closeModal(){
+ $("detailModal").classList.add("hidden");
+}
+
+function deleteInspectionRecord(id){
+ if(!confirm("Hapus record inspeksi ini dari dashboard?"))return;
+ setInspectionRecords(getInspectionRecords().filter(r => r.id !== id));
+ renderDashboard();
+}
+
+function clearAllInspections(){
+ if(!getInspectionRecords().length)return;
+ if(confirm("PERINGATAN: Hapus seluruh riwayat inspeksi kotak P3K di browser ini?")){
+  localStorage.removeItem("p3k_insp_records");
+  renderDashboard();
+ }
+}
+
+/* ==========================================================================
+   EKSPOR CSV
+   ========================================================================== */
+function csvDownload(filename, rows){
+ const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+ const blob = new Blob(["\uFEFF" + csv], {type:"text/csv;charset=utf-8;"});
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = filename;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function exportUsageCSV(){
+ const records = getUsageRecords();
+ if(!records.length){alert("Belum ada data penggunaan P3K untuk diekspor.");return;}
+ const today = new Date().toISOString().slice(0,10);
+ csvDownload(`Lembar_Penggunaan_P3K_${today}.csv`, [
+  ["No","Hari/Tanggal/Jam","Lokasi Kotak P3K","PIC","Nama Pengguna","Pekerjaan/Bagian","Jenis Obat/Perlengkapan","Jumlah/Satuan","Keperluan/Keluhan","Status TTD"],
+  ...records.map((r, i) => [
+   i+1, r.dt || "", r.loc || "", r.pic || "", r.name || "", r.dept || "", r.item || "", r.qty || "", r.purpose || "", r.signature ? "Ada TTD" : "Tidak Ada"
+  ])
+ ]);
+}
+
+function exportAllInspectionsCSV(){
+ const records = getInspectionRecords();
+ if(!records.length){alert("Belum ada record inspeksi untuk diekspor.");return;}
+ const today = new Date().toISOString().slice(0,10);
+ const csvRows = [
+  ["REKAPITULASI CHECKLIST INSPEKSI KOTAK P3K"],
+  ["Tanggal Ekspor", today],
+  ["Total Record", records.length],
+  [],
+  ["No","Tanggal Pemeriksaan","Periode","Perusahaan","No. Dokumen","Lokasi Kotak P3K","Nama Pemeriksa","Jumlah V (Baik)","Jumlah X (Rusak)","Jumlah N/A","Status TTD Pemeriksa","Status Persetujuan Paramedic","Catatan"]
+ ];
+ records.forEach((rec, i) => {
+  const s = rec.summary || {v:0, x:0, na:0};
+  const spec = getCompanySpec(rec.company);
+  const paraStatus = (rec.paramedicApproval && rec.paramedicApproval.signerName)
+   ? `Disetujui oleh ${rec.paramedicApproval.signerName}`
+   : "Menunggu TTD Paramedic";
+  csvRows.push([
+   i+1, rec.date || "", rec.period || "", rec.company || "PT TBP", spec.docNo,
+   rec.location || "", rec.inspector || "", s.v, s.x, s.na,
+   rec.inspectorSignature ? "Sudah TTD" : "Belum TTD", paraStatus, rec.notes || ""
+  ]);
+ });
+ csvDownload(`Rekap_Inspeksi_Kotak_P3K_${today}.csv`, csvRows);
+}
+
+/* ==========================================================================
+   NAVIGASI TAB
+   ========================================================================== */
+function switchTab(tabId){
+ if(tabId === "dashboard" && !isDashboardAuthorized()){
+  sessionStorage.removeItem(DASH_AUTH_SESSION_KEY);
+ }
+ document.querySelectorAll(".tab").forEach(x => {const on = x.dataset.tab === tabId; x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false");});
+ document.querySelectorAll(".tab-content").forEach(x => x.classList.toggle("hidden", x.id !== tabId));
+ if(tabId === "dashboard"){
+  syncDashboardGateUI();
+  if(isDashboardAuthorized())renderDashboard();
+ }
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+/* ==========================================================================
+   TAB 03: PERMINTAAN ISI ULANG KOTAK P3K (TBP-FR-OH-04.08-03 / GPS-FR-OH-04.08-03)
+   ========================================================================== */
+const refillSigPads = {
+ handed: { canvasId: "rHandedSigCanvas", drawing: false, signed: false, lastPt: null },
+ received: { canvasId: "rReceivedSigCanvas", drawing: false, signed: false, lastPt: null },
+ approved: { canvasId: "rApprovedSigCanvas", drawing: false, signed: false, lastPt: null }
+};
+
+function initRefillSignaturePads(){
+ Object.keys(refillSigPads).forEach(key => {
+  const pad = refillSigPads[key];
+  const canvas = $(pad.canvasId);
+  if(!canvas)return;
+  const ctx = canvas.getContext("2d");
+  ctx.lineWidth = 2.3;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#0f172a";
+
+  function getPos(e){
+   const rect = canvas.getBoundingClientRect();
+   return {
+    x: (e.clientX - rect.left) * (canvas.width / rect.width),
+    y: (e.clientY - rect.top) * (canvas.height / rect.height)
+   };
+  }
+  canvas.addEventListener("pointerdown", e => {
+   e.preventDefault();
+   canvas.setPointerCapture(e.pointerId);
+   pad.drawing = true;
+   pad.lastPt = getPos(e);
+  });
+  canvas.addEventListener("pointermove", e => {
+   if(!pad.drawing)return;
+   e.preventDefault();
+   const pt = getPos(e);
+   ctx.beginPath();
+   ctx.moveTo(pad.lastPt.x, pad.lastPt.y);
+   ctx.lineTo(pt.x, pt.y);
+   ctx.stroke();
+   pad.lastPt = pt;
+   pad.signed = true;
+  });
+  function endDraw(e){
+   if(!pad.drawing)return;
+   pad.drawing = false;
+   pad.lastPt = null;
+   if(e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)){
+    canvas.releasePointerCapture(e.pointerId);
+   }
+  }
+  canvas.addEventListener("pointerup", endDraw);
+  canvas.addEventListener("pointercancel", endDraw);
+ });
+}
+
+function clearRefillSig(key){
+ const pad = refillSigPads[key];
+ if(!pad)return;
+ const canvas = $(pad.canvasId);
+ if(!canvas)return;
+ canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+ pad.signed = false;
+ pad.lastPt = null;
+}
+
+function getRefillSigDataURL(key){
+ const pad = refillSigPads[key];
+ if(!pad || !pad.signed)return "";
+ const canvas = $(pad.canvasId);
+ return canvas ? canvas.toDataURL("image/png") : "";
+}
+
+function loadRefillSigFromDataURL(key, dataUrl){
+ clearRefillSig(key);
+ if(!dataUrl)return;
+ const pad = refillSigPads[key];
+ const canvas = $(pad.canvasId);
+ if(!canvas)return;
+ const img = new Image();
+ img.onload = () => {
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  pad.signed = true;
+ };
+ img.src = dataUrl;
+}
+
+function getRefillCompanySpec(companyName){
+ const isGPS = String(companyName || "").toUpperCase().includes("GPS");
+ if(isGPS){
+  return {
+   code: "PT GPS",
+   docNo: COMPANY_PROFILES.GPS.docNoRefill,
+   effectiveDate: "18 Desember 2022",
+   revision: "0.0",
+   page: "1 dari 1",
+   logoSVG: `<div style="display:flex;align-items:center;justify-content:center;padding:2px;"><img src="${GPS_FORM_LOGO_DATA_URL}" alt="Logo PT GPS" style="max-height:50px;max-width:145px;object-fit:contain;"></div>`
+  };
+ }
+ return {
+  code: "PT TBP",
+  docNo: COMPANY_PROFILES.TBP.docNoRefill,
+  effectiveDate: "18 Desember 2022",
+  revision: "0.0",
+  page: "1 dari 1",
+  logoSVG: `<div style="display:flex;align-items:center;justify-content:center;padding:2px;"><img src="${TBP_FORM_LOGO_DATA_URL}" alt="Logo PT TBP" style="max-height:50px;max-width:145px;object-fit:contain;"></div>`
+ };
+}
+
+function syncRefillCompanyUI(){
+ const spec = getRefillCompanySpec($("rCompany") ? $("rCompany").value : "PT TBP");
+ const subEl = $("refillDocSub");
+ if(subEl){
+  subEl.innerHTML = `FORMULIR/FORM &nbsp;&nbsp; | &nbsp;&nbsp; Perusahaan: <b>${escapeHTML(spec.code)}</b> &nbsp;&nbsp; | &nbsp;&nbsp; No. Dokumen: <b>${escapeHTML(spec.docNo)}</b> &nbsp;&nbsp; | &nbsp;&nbsp; Tanggal Efektif: ${escapeHTML(spec.effectiveDate)} &nbsp;&nbsp; | &nbsp;&nbsp; Revisi: ${escapeHTML(spec.revision)} &nbsp;&nbsp; | &nbsp;&nbsp; Halaman: ${escapeHTML(spec.page)}`;
+ }
+}
+
+function updateRefillSignNames(){
+ const h = ($("rHandedBy") ? $("rHandedBy").value.trim() : "");
+ const r = ($("rReceivedBy") ? $("rReceivedBy").value.trim() : "");
+ const a = ($("rApprovedBy") ? $("rApprovedBy").value.trim() : "");
+ if($("rHandedNameLabel"))$("rHandedNameLabel").textContent = h || "Nama yang menyerahkan";
+ if($("rReceivedNameLabel"))$("rReceivedNameLabel").textContent = r || "Nama penerima (opsional)";
+ if($("rApprovedNameLabel"))$("rApprovedNameLabel").textContent = a || "Nama penyetuju (opsional)";
+}
+
+function updateRefillSignPreview(){
+ const siteVal = ($("rSite") ? $("rSite").value.trim() : "") || "Site Loji";
+ const dateVal = $("rDate") ? $("rDate").value : "";
+ if($("rSignPlacePreview"))$("rSignPlacePreview").textContent = siteVal;
+ if($("rSignDatePreview")){
+  $("rSignDatePreview").textContent = dateVal ? formatDateFormalID(dateVal) : "…………………";
+ }
+}
+
+function populateRefillDatalist(){
+ const dl = $("p3kItemOptions");
+ if(!dl)return;
+ dl.innerHTML = items.map(it => `<option value="${escapeHTML(it[1])}">Standar: ${escapeHTML(it[2])}</option>`).join("");
+}
+
+function onRefillItemNameInput(inputEl){
+ const val = inputEl.value.trim().toLowerCase();
+ if(!val)return;
+ const match = items.find(it => it[1].toLowerCase() === val);
+ if(match){
+  const tr = inputEl.closest("tr");
+  if(!tr)return;
+  const unitInput = tr.querySelector(".r-unit");
+  const qtyInput = tr.querySelector(".r-qty");
+  if(unitInput && !unitInput.value.trim()){
+   const unitParts = match[2].split(" ");
+   unitInput.value = unitParts.length > 1 ? unitParts.slice(1).join(" ") : match[2];
+   if(qtyInput && !qtyInput.value.trim() && !isNaN(Number(unitParts[0]))){
+    qtyInput.value = unitParts[0];
+   }
+  }
+ }
+}
+
+function renumberRefillRows(){
+ const tbody = $("refillBody");
+ if(!tbody)return;
+ [...tbody.rows].forEach((tr, idx) => {
+  const numCell = tr.querySelector(".num");
+  if(numCell)numCell.textContent = idx + 1;
+ });
+}
+
+function addRefillRow(data = {}){
+ const tbody = $("refillBody");
+ if(!tbody)return;
+ const idx = tbody.rows.length + 1;
+ const tr = document.createElement("tr");
+ tr.innerHTML = `
+  <td class="num">${idx}</td>
+  <td><input class="r-name" list="p3kItemOptions" placeholder="Pilih atau ketik nama barang P3K..." value="${escapeHTML(data.name || "")}" oninput="onRefillItemNameInput(this);saveRefillDraftSilent()"></td>
+  <td><input class="r-unit" placeholder="Lembar / Pcs / Botol" value="${escapeHTML(data.unit || "")}" oninput="saveRefillDraftSilent()"></td>
+  <td><input class="r-qty" placeholder="Contoh: 5" value="${escapeHTML(data.qty || "")}" oninput="saveRefillDraftSilent()"></td>
+  <td class="no-print" style="text-align:center">
+   <button type="button" class="btn sm danger" onclick="removeRefillRow(this)" title="Hapus/Bersihkan baris">✕</button>
+  </td>
+ `;
+ tbody.appendChild(tr);
+}
+
+function removeRefillRow(btn){
+ const tbody = $("refillBody");
+ if(!tbody)return;
+ const tr = btn.closest("tr");
+ if(tr)tr.remove();
+ if(tbody.rows.length < 10){
+  while(tbody.rows.length < 10)addRefillRow();
+ }
+ renumberRefillRows();
+ saveRefillDraftSilent();
+}
+
+function buildRefillRows(initialRows){
+ const tbody = $("refillBody");
+ if(!tbody)return;
+ tbody.innerHTML = "";
+ const rowsToBuild = Array.isArray(initialRows) && initialRows.length ? initialRows : [];
+ rowsToBuild.forEach(r => addRefillRow(r));
+ while(tbody.rows.length < 10){
+  addRefillRow();
+ }
+ renumberRefillRows();
+}
+
+function getRefillFormMeta(){
+ const allRows = [...$("refillBody").rows].map((tr, idx) => ({
+  no: idx + 1,
+  name: tr.querySelector(".r-name").value.trim(),
+  unit: tr.querySelector(".r-unit").value.trim(),
+  qty: tr.querySelector(".r-qty").value.trim()
+ }));
+ return {
+  company: ($("rCompany") ? $("rCompany").value : "PT TBP") || "PT TBP",
+  location: $("rLocation").value.trim(),
+  pic: $("rPic").value.trim(),
+  period: $("rPeriod").value.trim(),
+  site: ($("rSite").value.trim()) || "Site Loji",
+  date: $("rDate").value,
+  handedBy: $("rHandedBy").value.trim(),
+  receivedBy: $("rReceivedBy").value.trim(),
+  approvedBy: $("rApprovedBy").value.trim(),
+  handedSignature: getRefillSigDataURL("handed"),
+  receivedSignature: getRefillSigDataURL("received"),
+  approvedSignature: getRefillSigDataURL("approved"),
+  rows: allRows
+ };
+}
+
+function saveRefillDraftSilent(){
+ try{
+  const meta = getRefillFormMeta();
+  const draftToSave = { ...meta, handedSignature: "", receivedSignature: "", approvedSignature: "" };
+  localStorage.setItem("p3k_refill_draft", JSON.stringify(draftToSave));
+ }catch(e){}
+}
+
+function saveRefillDraft(){
+ const meta = getRefillFormMeta();
+ const draftToSave = { ...meta, handedSignature: "", receivedSignature: "", approvedSignature: "" };
+ localStorage.setItem("p3k_refill_draft", JSON.stringify(draftToSave));
+ alert("Draft formulir Permintaan Isi Ulang Kotak P3K tersimpan pada browser ini.");
+}
+
+function loadRefillDraft(){
+ try{
+  const d = JSON.parse(localStorage.getItem("p3k_refill_draft") || "null");
+  if(!d){
+   buildRefillRows();
+   if(!$("rDate").value)$("rDate").value = new Date().toISOString().slice(0, 10);
+   updateRefillSignPreview();
+   updateRefillSignNames();
+   return;
+  }
+  if($("rCompany") && d.company)$("rCompany").value = d.company;
+  $("rLocation").value = d.location || "";
+  $("rPic").value = d.pic || "";
+  $("rPeriod").value = d.period || "";
+  $("rSite").value = d.site || "Site Loji";
+  $("rDate").value = d.date || new Date().toISOString().slice(0, 10);
+  $("rHandedBy").value = d.handedBy || "";
+  $("rReceivedBy").value = d.receivedBy || "";
+  $("rApprovedBy").value = d.approvedBy || "";
+  syncRefillCompanyUI();
+  updateRefillSignPreview();
+  updateRefillSignNames();
+  buildRefillRows(d.rows || []);
+ }catch(e){
+  buildRefillRows();
+ }
+}
+
+function resetRefillForm(){
+ if(!confirm("Kosongkan semua isian dan tanda tangan pada Form Permintaan Isi Ulang Kotak P3K?"))return;
+ $("rLocation").value = "";
+ $("rPic").value = "";
+ $("rPeriod").value = "";
+ $("rSite").value = "Site Loji";
+ $("rDate").value = new Date().toISOString().slice(0, 10);
+ $("rHandedBy").value = "";
+ $("rReceivedBy").value = "";
+ $("rApprovedBy").value = "";
+ clearRefillSig("handed");
+ clearRefillSig("received");
+ clearRefillSig("approved");
+ buildRefillRows();
+ updateRefillSignPreview();
+ updateRefillSignNames();
+ localStorage.removeItem("p3k_refill_draft");
+}
+
+function populateRefillFromInspectionMeta(meta, silent){
+ const missingRows = (meta.rows || []).filter(r => r.status === "X" || r.status === "N/A");
+ if(!missingRows.length){
+  if(!silent)alert("Tidak ada item berstatus X (Rusak) atau N/A (Tidak ada) pada Checklist Inspeksi.");
+  return false;
+ }
+ if($("rCompany") && meta.company)$("rCompany").value = meta.company;
+ if(meta.location)$("rLocation").value = meta.location;
+ if(meta.inspector)$("rPic").value = meta.inspector;
+ if(meta.period)$("rPeriod").value = meta.period;
+ if(!$("rDate").value)$("rDate").value = meta.date || new Date().toISOString().slice(0, 10);
+ if(meta.inspector && !$("rHandedBy").value)$("rHandedBy").value = meta.inspector;
+ if(meta.paramedic && !$("rApprovedBy").value)$("rApprovedBy").value = meta.paramedic;
+
+ const mappedItems = missingRows.map(r => {
+  const parts = String(r.unit || "").trim().split(" ");
+  const defaultQty = parts.length > 1 && !isNaN(Number(parts[0])) ? parts[0] : "1";
+  const defaultUnit = parts.length > 1 && !isNaN(Number(parts[0])) ? parts.slice(1).join(" ") : (r.unit || "Pcs");
+  return {
+   name: r.item,
+   unit: defaultUnit,
+   qty: defaultQty
+  };
+ });
+
+ syncRefillCompanyUI();
+ updateRefillSignPreview();
+ updateRefillSignNames();
+ buildRefillRows(mappedItems);
+ saveRefillDraftSilent();
+ return true;
+}
+
+function autoLoadMissingFromInspection(){
+ const currentMeta = getFormMeta();
+ const ok = populateRefillFromInspectionMeta(currentMeta, false);
+ if(ok){
+  alert("Berhasil memuat item berstatus X (Rusak) dan N/A (Tidak ada) dari Checklist Inspeksi ke tabel Permintaan Isi Ulang.");
+ }
+}
+
+function sendInspectionToRefillTab(){
+ const currentMeta = getFormMeta();
+ const ok = populateRefillFromInspectionMeta(currentMeta, false);
+ if(ok){
+  switchTab("refill");
+ }
+}
+
+function getRefillRecords(){
+ try{
+  const raw = JSON.parse(localStorage.getItem("p3k_refill_records") || "[]");
+  return Array.isArray(raw) ? raw : [];
+ }catch(e){
+  return [];
+ }
+}
+
+function setRefillRecords(arr){
+ const prev = getRefillRecords();
+ localStorage.setItem("p3k_refill_records", JSON.stringify(arr));
+ CLOUD.sync("refill", prev, arr);
+}
+
+function saveRefillRecord(){
+ const meta = getRefillFormMeta();
+ const filledRows = meta.rows.filter(r => r.name || r.unit || r.qty);
+
+ if(!meta.location){alert("Mohon isi Lokasi Kotak P3K terlebih dahulu.");$("rLocation").focus();return;}
+ if(!meta.pic){alert("Mohon isi nama PIC terlebih dahulu.");$("rPic").focus();return;}
+ if(!meta.date){alert("Mohon isi Tanggal Permintaan terlebih dahulu.");$("rDate").focus();return;}
+ if(!filledRows.length){alert("Mohon isi minimal 1 item barang yang diminta pada tabel.");return;}
+ if(!meta.handedBy){alert("Mohon isi nama pada kolom Diserahkan Oleh.");$("rHandedBy").focus();return;}
+ if(!meta.handedSignature){alert("Mohon bubuhkan tanda tangan pada kolom Diserahkan Oleh.");return;}
+
+ const records = getRefillRecords();
+ const newRec = {
+  id: "RFL-" + Date.now(),
+  createdAt: new Date().toISOString(),
+  ...meta,
+  itemsCount: filledRows.length
+ };
+ records.unshift(newRec);
+ setRefillRecords(records);
+ localStorage.setItem("p3k_refill_draft", JSON.stringify(meta));
+ if(isDashboardAuthorized())renderRefillDashboard();
+ if(confirm("Permintaan Isi Ulang Kotak P3K berhasil disimpan ke Record Dashboard! Buka Dashboard sekarang?")){
+  switchTab("dashboard");
+ }
+}
+
+function generateOfficialRefillFormHTML(rec){
+ const spec = getRefillCompanySpec(rec.company || "PT TBP");
+ const rawRows = rec.rows || [];
+ const totalRows = Math.max(10, rawRows.length);
+ const displayRows = [];
+ for(let i = 0; i < totalRows; i++){
+  const r = rawRows[i] || {};
+  displayRows.push({
+   no: (i + 1) + ".",
+   name: r.name || "",
+   unit: r.unit || "",
+   qty: r.qty || ""
+  });
+ }
+
+ const tableRowsHTML = displayRows.map(r => `
+  <tr>
+   <td style="text-align:left;padding-left:8px;height:25px;">${escapeHTML(r.no)}</td>
+   <td>${escapeHTML(r.name)}</td>
+   <td class="c">${escapeHTML(r.unit)}</td>
+   <td class="c">${escapeHTML(r.qty)}</td>
+  </tr>
+ `).join("");
+
+ const siteLabel = (rec.site || "Site Loji").trim();
+ const formattedDate = rec.date ? formatDateFormalID(rec.date) : "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 202..";
+
+ return `
+  <div class="tbp-sheet">
+   <table class="tbp-refill-header">
+    <tr>
+     <td rowspan="4" style="width:24%;text-align:center;padding:6px;">${spec.logoSVG}</td>
+     <td colspan="4" style="text-align:center;font-size:13px;font-weight:bold;padding:5px 8px;">FORMULIR/ <span style="font-style:italic;font-weight:normal;">FORM</span></td>
+    </tr>
+    <tr>
+     <td colspan="4" style="text-align:center;font-size:14px;font-weight:bold;padding:6px 8px;">PERMINTAAN ISI ULANG KOTAK P3K</td>
+    </tr>
+    <tr>
+     <td style="width:19%;text-align:center;font-size:10.5px;padding:3px 4px;">No. Dokumen</td>
+     <td style="width:23%;text-align:center;font-size:10.5px;padding:3px 4px;">Tanggal Efektif</td>
+     <td style="width:16%;text-align:center;font-size:10.5px;padding:3px 4px;">Revisi</td>
+     <td style="width:18%;text-align:center;font-size:10.5px;padding:3px 4px;">Halaman</td>
+    </tr>
+    <tr>
+     <td style="text-align:center;font-size:10.5px;padding:3px 4px;">${escapeHTML(spec.docNo)}</td>
+     <td style="text-align:center;font-size:10.5px;padding:3px 4px;">${escapeHTML(spec.effectiveDate)}</td>
+     <td style="text-align:center;font-size:10.5px;padding:3px 4px;">${escapeHTML(spec.revision)}</td>
+     <td style="text-align:center;font-size:10.5px;padding:3px 4px;">${escapeHTML(spec.page)}</td>
+    </tr>
+   </table>
+
+   <table class="tbp-info" style="margin-top:14px;margin-bottom:16px;">
+    <tr>
+     <td style="width:28%;">Lokasi Kotak P3K</td>
+     <td style="width:72%;">${escapeHTML(rec.location || "")}</td>
+    </tr>
+    <tr>
+     <td>PIC</td>
+     <td>${escapeHTML(rec.pic || "")}</td>
+    </tr>
+    <tr>
+     <td>Periode Isi Kotak P3K</td>
+     <td>${escapeHTML(rec.period || "")}</td>
+    </tr>
+   </table>
+
+   <table class="tbp-table">
+    <thead>
+     <tr>
+      <th style="width:7%">No.</th>
+      <th style="width:57%">Nama Barang</th>
+      <th style="width:18%">Satuan</th>
+      <th style="width:18%">Jumlah</th>
+     </tr>
+    </thead>
+    <tbody>
+     ${tableRowsHTML}
+    </tbody>
+   </table>
+
+   <div style="text-align:right;margin-top:34px;margin-bottom:4px;padding-right:18px;font-size:11.5px;color:#000;">
+    ${escapeHTML(siteLabel)}, ${formattedDate}
+   </div>
+
+   <table class="tbp-refill-sign-table">
+    <thead>
+     <tr>
+      <th style="width:33.33%">Diserahkan Oleh</th>
+      <th style="width:33.33%">Diterima Oleh</th>
+      <th style="width:33.34%">Disetujui Oleh</th>
+     </tr>
+    </thead>
+    <tbody>
+     <tr>
+      <td>
+       <div style="height:66px;display:flex;align-items:center;justify-content:center;">
+        ${rec.handedSignature ? `<img src="${rec.handedSignature}" alt="TTD Diserahkan" style="max-height:62px;max-width:150px;">` : ""}
+       </div>
+       <div style="font-weight:bold;font-size:10.5px;">${escapeHTML(rec.handedBy || "")}</div>
+      </td>
+      <td>
+       <div style="height:66px;display:flex;align-items:center;justify-content:center;">
+        ${rec.receivedSignature ? `<img src="${rec.receivedSignature}" alt="TTD Diterima" style="max-height:62px;max-width:150px;">` : ""}
+       </div>
+       <div style="font-weight:bold;font-size:10.5px;">${escapeHTML(rec.receivedBy || "")}</div>
+      </td>
+      <td>
+       <div style="height:66px;display:flex;align-items:center;justify-content:center;">
+        ${rec.approvedSignature ? `<img src="${rec.approvedSignature}" alt="TTD Disetujui" style="max-height:62px;max-width:150px;">` : ""}
+       </div>
+       <div style="font-weight:bold;font-size:10.5px;">${escapeHTML(rec.approvedBy || "")}</div>
+      </td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+ `;
+}
+
+function triggerOfficialRefillPrint(rec){
+ const container = $("officialPrintSheet");
+ container.innerHTML = generateOfficialRefillFormHTML(rec);
+ const afterPrint = () => {
+  container.innerHTML = "";
+  window.removeEventListener("afterprint", afterPrint);
+ };
+ window.addEventListener("afterprint", afterPrint);
+ setTimeout(() => window.print(), 100);
+}
+
+function buildStandaloneRefillDownloadFile(rec){
+ const spec = getRefillCompanySpec(rec.company || "PT TBP");
+ const bodyHTML = generateOfficialRefillFormHTML(rec);
+ const titleLoc = (rec.location || "Area").replace(/[^a-zA-Z0-9_-]+/g, "_");
+ const titleDate = (rec.date || new Date().toISOString().slice(0, 10));
+ const fullDoc = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Permintaan Isi Ulang Kotak P3K - ${escapeHTML(rec.location || "")} (${escapeHTML(titleDate)})</title>
+<style>
+@page{size:A4 portrait;margin:10mm}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#000}
+.toolbar{max-width:780px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;background:#145c3d;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px}
+.toolbar button{background:#fff;color:#145c3d;border:0;padding:7px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
+.sheet-card{max-width:810px;margin:0 auto;background:#fff;padding:18px;border:1px solid #cbd5e1;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.tbp-sheet{width:100%;max-width:780px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff}
+.tbp-refill-header{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbp-refill-header td{border:1px solid #000;padding:4px 8px;vertical-align:middle;color:#000}
+.tbp-info{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:8px;margin-bottom:8px}
+.tbp-info td{border:1px solid #000;padding:5px 8px;font-size:11px;color:#000}
+.tbp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbp-table th,.tbp-table td{border:1px solid #000;padding:3.5px 6px;font-size:11px;color:#000}
+.tbp-table th{font-weight:bold;text-align:center;background:#fff;font-size:11.5px;padding:6px 4px}
+.tbp-table td.c{text-align:center}
+.tbp-refill-sign-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:4px}
+.tbp-refill-sign-table th,.tbp-refill-sign-table td{border:1px solid #000;padding:4px 8px;text-align:center;color:#000;font-size:11px}
+.tbp-refill-sign-table th{font-weight:bold;background:#fff}
+.tbp-refill-sign-table td{height:95px;vertical-align:bottom}
+@media print{
+ body{background:#fff;padding:0}
+ .toolbar{display:none!important}
+ .sheet-card{border:0;box-shadow:none;padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+ <span><strong>${escapeHTML(spec.docNo)}</strong> • Form Permintaan Isi Ulang Kotak P3K — Lokasi: <strong>${escapeHTML(rec.location || "-")}</strong></span>
+ <button onclick="window.print()">🖨 Cetak Form / Simpan PDF</button>
+</div>
+<div class="sheet-card">
+ ${bodyHTML}
+</div>
+</body>
+</html>`;
+
+ const blob = new Blob(["\uFEFF" + fullDoc], { type: "text/html;charset=utf-8" });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = `Form_Permintaan_Isi_Ulang_P3K_${titleLoc}_${titleDate}.html`;
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function printCurrentRefillForm(){
+ triggerOfficialRefillPrint(getRefillFormMeta());
+}
+
+function downloadCurrentRefillFormHTML(){
+ buildStandaloneRefillDownloadFile(getRefillFormMeta());
+}
+
+function printRefillById(id){
+ const rec = getRefillRecords().find(r => r.id === id);
+ if(!rec)return;
+ triggerOfficialRefillPrint(rec);
+}
+
+function downloadRefillById(id){
+ const rec = getRefillRecords().find(r => r.id === id);
+ if(!rec)return;
+ buildStandaloneRefillDownloadFile(rec);
+}
+
+function renderRefillDashboard(){
+ const all = getRefillRecords();
+ if($("kpiRefill"))$("kpiRefill").textContent = all.length;
+ const tbody = $("refillRecordsBody");
+ if(!tbody)return;
+
+ const q = ($("searchRefill") ? $("searchRefill").value : "").trim().toLowerCase();
+ const filtered = all.filter(rec => {
+  if(!q)return true;
+  const itemsText = (rec.rows || []).map(r => r.name || "").join(" ").toLowerCase();
+  return (rec.location || "").toLowerCase().includes(q)
+   || (rec.pic || "").toLowerCase().includes(q)
+   || (rec.period || "").toLowerCase().includes(q)
+   || itemsText.includes(q);
+ });
+
+ tbody.innerHTML = "";
+ if(!filtered.length){
+  tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:22px;color:var(--muted)">${all.length === 0 ? "Belum ada record permintaan isi ulang kotak P3K. Isi tab 03 · Permintaan Isi Ulang P3K lalu klik Simpan ke Record Dashboard." : "Tidak ada record permintaan isi ulang yang cocok dengan pencarian."}</td></tr>`;
+  return;
+ }
+
+ filtered.forEach((rec, idx) => {
+  const activeItems = (rec.rows || []).filter(r => r.name);
+  const previewNames = activeItems.slice(0, 3).map(r => `${r.name}${r.qty ? " (" + r.qty + " " + (r.unit || "") + ")" : ""}`).join(", ");
+  const extraCount = activeItems.length > 3 ? ` +${activeItems.length - 3} item lainnya` : "";
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+   <td class="num">${idx + 1}</td>
+   <td><strong>${escapeHTML(formatDateID(rec.date))}</strong><br><span style="font-size:11px;color:var(--muted)">${escapeHTML(rec.period || "Periode tidak diisi")}</span></td>
+   <td><strong>${escapeHTML(rec.location)}</strong><br><span class="badge ${String(rec.company || "PT TBP").toUpperCase().includes("GPS") ? "badge-u" : "badge-v"}">${escapeHTML(rec.company || "PT TBP")}</span></td>
+   <td>${escapeHTML(rec.pic || "-")}<br><span style="font-size:11px;color:var(--muted)">${escapeHTML(rec.site || "Site Loji")}</span></td>
+   <td>
+    <span class="badge badge-u">${activeItems.length} Item</span>
+    <div style="font-size:11.5px;color:#334155;margin-top:3px">${escapeHTML(previewNames || "-")}${escapeHTML(extraCount)}</div>
+   </td>
+   <td>
+    <div style="margin-bottom:3px">${rec.handedSignature ? `<span class="status-pill pill-approved">✓ Diserahkan: ${escapeHTML(rec.handedBy || "-")}</span>` : `<span class="status-pill pill-pending">Belum TTD Diserahkan</span>`}</div>
+    <div style="font-size:11px;color:var(--muted)">Diterima: ${escapeHTML(rec.receivedBy || "-")} ${rec.receivedSignature ? "✓" : ""} | Disetujui: ${escapeHTML(rec.approvedBy || "-")} ${rec.approvedSignature ? "✓" : ""}</div>
+   </td>
+   <td class="no-print">
+    <div class="action-cell">
+     <button type="button" class="btn sm outline" onclick="viewRefillDetail('${rec.id}')">Detail</button>
+     <button type="button" class="btn sm primary" onclick="printRefillById('${rec.id}')">🖨 Cetak Satuan</button>
+     <button type="button" class="btn sm blue" onclick="downloadRefillById('${rec.id}')">⬇ Download Form</button>
+     <button type="button" class="btn sm danger" onclick="deleteRefillRecord('${rec.id}')">Hapus</button>
+    </div>
+   </td>
+  `;
+  tbody.appendChild(tr);
+ });
+}
+
+function viewRefillDetail(id){
+ const rec = getRefillRecords().find(r => r.id === id);
+ if(!rec)return;
+ const activeItems = (rec.rows || []).filter(r => r.name || r.unit || r.qty);
+ const rowsHTML = activeItems.map((r, i) => `
+  <tr>
+   <td class="num">${i + 1}</td>
+   <td>${escapeHTML(r.name || "-")}</td>
+   <td>${escapeHTML(r.unit || "-")}</td>
+   <td><strong>${escapeHTML(r.qty || "-")}</strong></td>
+  </tr>
+ `).join("");
+
+ $("modalTitle").textContent = `Detail Permintaan Isi Ulang Kotak P3K — ${rec.location || ""}`;
+ $("modalContent").innerHTML = `
+  <div class="detail-meta">
+   <div><span>Perusahaan &amp; Dokumen</span><strong>${escapeHTML(rec.company || "PT TBP")} (${escapeHTML(getRefillCompanySpec(rec.company).docNo)})</strong></div>
+   <div><span>Lokasi Kotak P3K</span><strong>${escapeHTML(rec.location || "-")}</strong></div>
+   <div><span>PIC</span><strong>${escapeHTML(rec.pic || "-")}</strong></div>
+   <div><span>Periode Isi Kotak P3K</span><strong>${escapeHTML(rec.period || "-")}</strong></div>
+   <div><span>Tanggal &amp; Site</span><strong>${escapeHTML(rec.site || "Site Loji")}, ${escapeHTML(formatDateID(rec.date))}</strong></div>
+   <div><span>Total Item Diminta</span><strong>${activeItems.length} item</strong></div>
+  </div>
+  <div class="table-wrap" style="margin-top:0;margin-bottom:14px">
+   <table style="min-width:480px">
+    <thead><tr><th class="num">No.</th><th>Nama Barang</th><th>Satuan</th><th>Jumlah</th></tr></thead>
+    <tbody>${rowsHTML}</tbody>
+   </table>
+  </div>
+  <div class="grid-3">
+   <div class="sig-box" style="text-align:center">
+    <div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:6px">Diserahkan Oleh</div>
+    ${rec.handedSignature ? `<img src="${rec.handedSignature}" alt="TTD Diserahkan" style="max-height:80px;max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px">` : `<span style="color:var(--muted)">Belum bertanda tangan</span>`}
+    <div style="font-size:12px;font-weight:bold;margin-top:4px">${escapeHTML(rec.handedBy || "-")}</div>
+   </div>
+   <div class="sig-box" style="text-align:center">
+    <div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:6px">Diterima Oleh</div>
+    ${rec.receivedSignature ? `<img src="${rec.receivedSignature}" alt="TTD Diterima" style="max-height:80px;max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px">` : `<span style="color:var(--muted)">Belum bertanda tangan</span>`}
+    <div style="font-size:12px;font-weight:bold;margin-top:4px">${escapeHTML(rec.receivedBy || "-")}</div>
+   </div>
+   <div class="sig-box" style="text-align:center">
+    <div style="font-size:12px;font-weight:bold;color:#475569;margin-bottom:6px">Disetujui Oleh</div>
+    ${rec.approvedSignature ? `<img src="${rec.approvedSignature}" alt="TTD Disetujui" style="max-height:80px;max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px">` : `<span style="color:var(--muted)">Belum bertanda tangan</span>`}
+    <div style="font-size:12px;font-weight:bold;margin-top:4px">${escapeHTML(rec.approvedBy || "-")}</div>
+   </div>
+  </div>
+ `;
+
+ $("btnPrintFromModal").style.display = "inline-block";
+ $("btnPrintFromModal").onclick = () => { closeModal(); printRefillById(rec.id); };
+ $("btnDownloadFromModal").style.display = "inline-block";
+ $("btnDownloadFromModal").onclick = () => downloadRefillById(rec.id);
+
+ $("btnLoadToForm").textContent = "Muat ke Form Permintaan";
+ $("btnLoadToForm").onclick = () => {
+  if(confirm("Muat data permintaan isi ulang ini ke tab 03 · Permintaan Isi Ulang P3K?")){
+   if($("rCompany"))$("rCompany").value = rec.company || "PT TBP";
+   syncRefillCompanyUI();
+   $("rLocation").value = rec.location || "";
+   $("rPic").value = rec.pic || "";
+   $("rPeriod").value = rec.period || "";
+   $("rSite").value = rec.site || "Site Loji";
+   $("rDate").value = rec.date || "";
+   $("rHandedBy").value = rec.handedBy || "";
+   $("rReceivedBy").value = rec.receivedBy || "";
+   $("rApprovedBy").value = rec.approvedBy || "";
+   buildRefillRows(rec.rows || []);
+   loadRefillSigFromDataURL("handed", rec.handedSignature || "");
+   loadRefillSigFromDataURL("received", rec.receivedSignature || "");
+   loadRefillSigFromDataURL("approved", rec.approvedSignature || "");
+   updateRefillSignPreview();
+   updateRefillSignNames();
+   saveRefillDraftSilent();
+   closeModal();
+   switchTab("refill");
+  }
+ };
+
+ $("detailModal").classList.remove("hidden");
+}
+
+function deleteRefillRecord(id){
+ if(!confirm("Hapus record permintaan isi ulang ini dari riwayat dashboard?"))return;
+ setRefillRecords(getRefillRecords().filter(r => r.id !== id));
+ renderRefillDashboard();
+}
+
+function clearAllRefillRecords(){
+ if(!getRefillRecords().length)return;
+ if(confirm("PERINGATAN: Hapus seluruh riwayat permintaan isi ulang kotak P3K di browser ini?")){
+  localStorage.removeItem("p3k_refill_records");
+  renderRefillDashboard();
+ }
+}
+
+function exportRefillRecordsCSV(){
+ const records = getRefillRecords();
+ if(!records.length){alert("Belum ada record permintaan isi ulang untuk diekspor.");return;}
+ const today = new Date().toISOString().slice(0, 10);
+ csvDownload(`Rekap_Permintaan_Isi_Ulang_P3K_${today}.csv`, [
+  ["REKAPITULASI PERMINTAAN ISI ULANG KOTAK P3K (TBP-FR-OH-04.08-03)"],
+  ["Tanggal Ekspor", today],
+  ["Total Permintaan", records.length],
+  [],
+  ["No", "Tanggal Permintaan", "Periode", "Perusahaan", "Lokasi Kotak P3K", "PIC", "Site", "Daftar Item Diminta", "Diserahkan Oleh", "Diterima Oleh", "Disetujui Oleh"],
+  ...records.map((r, i) => {
+   const itemsSummary = (r.rows || [])
+    .filter(it => it.name)
+    .map(it => `${it.name} (${it.qty || "-"} ${it.unit || ""})`)
+    .join("; ");
+   return [
+    i + 1,
+    r.date || "",
+    r.period || "",
+    r.company || "PT TBP",
+    r.location || "",
+    r.pic || "",
+    r.site || "Site Loji",
+    itemsSummary,
+    r.handedBy || "",
+    r.receivedBy || "",
+    r.approvedBy || ""
+   ];
+  })
+ ]);
+}
+
+if($("rSite"))$("rSite").addEventListener("input", updateRefillSignPreview);
+if($("rDate"))$("rDate").addEventListener("change", updateRefillSignPreview);
+
+
+/* ==========================================================================
+   FASE 2 — LAYER CLOUD (Supabase): login berperan, sinkronisasi multi-perusahaan,
+   notifikasi email. Nonaktif otomatis bila APP_CONFIG.cloud kosong (mode lokal).
+   ========================================================================== */
+const CLOUD = (function(){
+ const c = APP_CONFIG.cloud || {};
+ const enabled = !!(c.url && c.anonKey);
+ const KEY = "sc_cloud_session_v1", LAST = "sc_last_company";
+ const TABLES = {usage:"usage_records", insp:"inspection_records", refill:"refill_records", box:"p3k_boxes", well:"wellness_records", wreg:"wellness_registrations"};
+ const LS = {usage:"p3k_usage_records", insp:"p3k_insp_records", refill:"p3k_refill_records", box:"sc_boxes", well:"p3k_wellness_records", wreg:"p3k_wellness_regs"};
+ let sess = null, pending = Promise.resolve();
+ try{ sess = JSON.parse(sessionStorage.getItem(KEY) || "null"); }catch(e){}
+ const save = () => sess ? sessionStorage.setItem(KEY, JSON.stringify(sess)) : sessionStorage.removeItem(KEY);
+ const hdr = x => Object.assign({apikey:c.anonKey, "Content-Type":"application/json", Authorization:"Bearer " + (sess ? sess.access_token : c.anonKey)}, x || {});
+ function chip(t){const el=document.getElementById("cloudChip"); if(!el)return; el.style.display = enabled ? "" : "none"; el.textContent = t || (sess ? "☁ " + (sess.company ? sess.company.code : "") + " • " + roleLabel(sess.role) : "☁ Masuk");}
+ const roleLabel = r => ({super_admin:"Super Admin", company_admin:"Admin", paramedic:"Paramedic", first_aider:"First Aider"}[r] || r);
+ async function refresh(){
+  if(!sess || !sess.refresh_token) return false;
+  const r = await fetch(c.url + "/auth/v1/token?grant_type=refresh_token", {method:"POST", headers:{apikey:c.anonKey,"Content-Type":"application/json"}, body:JSON.stringify({refresh_token:sess.refresh_token})});
+  if(!r.ok) return false;
+  const j = await r.json(); sess.access_token = j.access_token; sess.refresh_token = j.refresh_token; save(); return true;
+ }
+ async function api(path, opts, retried){
+  const r = await fetch(c.url + path, Object.assign({}, opts, {headers: hdr(opts && opts.headers)}));
+  if(r.status === 401 && !retried && await refresh()) return api(path, opts, true);
+  if(r.status === 401){ logout(); throw new Error("Sesi berakhir, silakan masuk kembali."); }
+  if(!r.ok) throw new Error((await r.text()).slice(0, 200));
+  return r;
+ }
+ async function login(email, password){
+  const r = await fetch(c.url + "/auth/v1/token?grant_type=password", {method:"POST", headers:{apikey:c.anonKey,"Content-Type":"application/json"}, body:JSON.stringify({email, password})});
+  if(!r.ok) throw new Error("Email atau password salah.");
+  const j = await r.json();
+  sess = {access_token:j.access_token, refresh_token:j.refresh_token, email:j.user.email, uid:j.user.id};
+  let pr;
+  try{ pr = await (await api("/rest/v1/profiles?id=eq." + j.user.id + "&select=role,company_id,full_name,companies(code,name,paramedic_emails)")).json(); }
+  catch(e){ sess = null; save(); throw e; }
+  if(!pr.length){ sess = null; save(); throw new Error("Akun belum terdaftar pada perusahaan. Hubungi admin."); }
+  const p = pr[0];
+  Object.assign(sess, {role:p.role, company_id:p.company_id, name:p.full_name, company:p.companies}); save();
+  if(p.companies && p.companies.paramedic_emails && p.companies.paramedic_emails.length) PARAMEDIC_NOTIFICATION_EMAIL = p.companies.paramedic_emails.join(", ");
+  // cegah data lokal perusahaan lain bocor ke perusahaan ini
+  const last = localStorage.getItem(LAST);
+  if(last && last !== p.company_id) Object.values(LS).forEach(k => localStorage.removeItem(k));
+  localStorage.setItem(LAST, p.company_id);
+  chip(); return sess;
+ }
+ function logout(){
+  sess = null; save(); sessionStorage.removeItem(DASH_AUTH_SESSION_KEY);
+  chip(); if(typeof syncDashboardGateUI === "function") syncDashboardGateUI();
+ }
+ const canDashboard = () => !!sess && ["super_admin","company_admin","paramedic"].includes(sess.role);
+ async function doSync(kind, prev, next){
+  if(!enabled || !sess || !sess.company_id) return;
+  try{
+   const old = new Map(prev.map(r => [r.id, JSON.stringify(r)]));
+   const changed = next.filter(r => old.get(r.id) !== JSON.stringify(r));
+   const keep = new Set(next.map(r => r.id));
+   const removed = prev.filter(r => !keep.has(r.id)).map(r => r.id);
+   if(changed.length) await api("/rest/v1/" + TABLES[kind] + "?on_conflict=company_id,id", {method:"POST", headers:{Prefer:"resolution=merge-duplicates,return=minimal"}, body:JSON.stringify(changed.map(r => ({id:r.id, company_id:sess.company_id, data:r})))});
+   if(removed.length) await api("/rest/v1/" + TABLES[kind] + "?company_id=eq." + sess.company_id + "&id=in.(" + removed.map(encodeURIComponent).join(",") + ")", {method:"DELETE"});
+   chip("✓ Tersinkron"); setTimeout(() => chip(), 2500);
+  }catch(e){ showToast("Sinkronisasi gagal: " + e.message, true); }
+ }
+ const sync = (kind, prev, next) => { if(!enabled || !sess) return pending; pending = pending.then(() => doSync(kind, prev, next)); return pending; };
+ async function pullAll(){
+  if(!enabled || !sess) return;
+  for(const k of Object.keys(TABLES)){
+   const rows = await (await api("/rest/v1/" + TABLES[k] + "?select=data&order=updated_at.desc&limit=2000")).json();
+   const cloudArr = rows.map(x => x.data);
+   let local = []; try{ local = JSON.parse(localStorage.getItem(LS[k]) || "[]"); }catch(e){}
+   const ids = new Set(cloudArr.map(r => r.id));
+   const localOnly = local.filter(r => !ids.has(r.id));
+   const merged = cloudArr.concat(localOnly).sort((a, b) => a.id < b.id ? 1 : -1);
+   localStorage.setItem(LS[k], JSON.stringify(merged));
+   if(localOnly.length) sync(k, [], localOnly);
+  }
+ }
+ async function notify(recId){
+  if(!enabled || !sess) return false;
+  try{ await pending; await api("/functions/v1/notify-paramedic", {method:"POST", body:JSON.stringify({record_id:recId})}); return true; }
+  catch(e){ return false; }
+ }
+ return {enabled, login, logout, sync, pullAll, notify, canDashboard, chip, roleLabel, get session(){return sess;}};
+})();
+
+async function cloudUnlock(){
+ const em = $("dashEmailInput"), pw = $("dashPasswordInput"), err = $("dashLockError");
+ const fail = m => { err.textContent = m; err.classList.remove("hidden"); };
+ if(!em.value || !pw.value) return fail("Isi email dan password.");
+ try{
+  const s = await CLOUD.login(em.value.trim(), pw.value);
+  pw.value = ""; err.classList.add("hidden");
+  await CLOUD.pullAll();
+  if(!CLOUD.canDashboard()) return fail("Anda masuk sebagai " + CLOUD.roleLabel(s.role) + ". Data Anda tersinkron otomatis; Dashboard hanya untuk Paramedic/Admin.");
+  sessionStorage.setItem(DASH_AUTH_SESSION_KEY, "granted");
+  syncDashboardGateUI(); renderDashboard();
+ }catch(x){ fail(x.message); }
+}
+(function initCloudUI(){
+ CLOUD.chip();
+ if(!CLOUD.enabled) return;
+ const pw = $("dashPasswordInput");
+ if(pw && !$("dashEmailInput")){
+  const f = document.createElement("div");
+  f.innerHTML = '<label for="dashEmailInput" style="font-weight:600;font-size:13px">Email</label><input id="dashEmailInput" type="email" autocomplete="username" placeholder="nama@perusahaan.com" style="width:100%;margin-bottom:10px">';
+  (pw.closest(".field") || pw).parentNode.insertBefore(f, pw.closest(".field") || pw);
+ }
+ const rb = $("dashResetBtn"); if(rb) rb.style.display = "none";
+ const cp = document.querySelector('[onclick="openChangePasswordModal()"]'); if(cp) cp.style.display = "none";
+ const fn = $("footNote"); if(fn) fn.textContent = "Data tersinkron ke cloud perusahaan Anda setelah login";
+ if(CLOUD.session) CLOUD.pullAll().then(() => { if(typeof renderDashboard === "function" && isDashboardAuthorized()) renderDashboard(); }).catch(() => {});
+})();
+
+/* ==========================================================================
+   FASE 3 — Master kotak, QR code, pengingat, grafik tren, PWA
+   ========================================================================== */
+function getBoxes(){ try{ const a = JSON.parse(localStorage.getItem("sc_boxes") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function setBoxes(arr){ const prev = getBoxes(); localStorage.setItem("sc_boxes", JSON.stringify(arr)); CLOUD.sync("box", prev, arr); }
+function addBox(){
+ const name = $("bxName").value.trim(), loc = $("bxLoc").value.trim();
+ if(!name || !loc){ alert("Mohon isi nama kotak dan lokasi."); return; }
+ const interval = Number($("bxInt").value) || APP_CONFIG.inspectionIntervalDays;
+ const arr = getBoxes();
+ arr.unshift({id:"BOX-" + Date.now(), name, loc, company:$("bxCompany").value, interval});
+ setBoxes(arr); $("bxName").value = ""; $("bxLoc").value = ""; $("bxInt").value = "";
+ renderPhase3(); showToast("Kotak P3K ditambahkan.");
+}
+function deleteBox(id){
+ if(!confirm("Hapus kotak ini dari daftar? (Record inspeksi tidak terhapus)"))return;
+ setBoxes(getBoxes().filter(b => b.id !== id)); renderPhase3();
+}
+function boxUrl(b){
+ const q = new URLSearchParams({box:b.id, n:b.name, l:b.loc, c:b.company});
+ return location.href.split("#")[0] + "#" + q.toString();
+}
+function printBoxQR(id){
+ const b = getBoxes().find(x => x.id === id); if(!b)return;
+ if(typeof qrcode === "undefined"){ alert("Pustaka QR belum termuat (diperlukan koneksi internet)."); return; }
+ const qr = qrcode(0, "M"); qr.addData(boxUrl(b)); qr.make();
+ const w = window.open("", "_blank"); if(!w){ alert("Izinkan pop-up untuk mencetak QR."); return; }
+ w.document.write('<!doctype html><meta charset="utf-8"><title>QR ' + escapeHTML(b.name) + '</title><body style="font-family:Arial,sans-serif;text-align:center;padding:24px"><div style="display:inline-block;border:3px solid #145c3d;border-radius:16px;padding:20px;width:300px"><div style="color:#145c3d;font-weight:800;font-size:18px">SAFE CORE</div><div style="font-size:12px;color:#555;margin-bottom:10px">Occupational Health</div>' + qr.createSvgTag(6, 0) + '<h2 style="margin:12px 0 2px">' + escapeHTML(b.name) + '</h2><div>' + escapeHTML(b.loc) + '</div><div style="font-size:12px;color:#555;margin-top:6px">' + escapeHTML(b.company) + '</div><p style="font-size:12px;margin:10px 0 0">Scan untuk mencatat penggunaan, inspeksi, atau permintaan isi ulang P3K</p></div><script>window.onload=()=>setTimeout(()=>print(),300)<\/script>');
+ w.document.close();
+}
+function lastInspectionFor(b){
+ const key = x => String(x || "").trim().toLowerCase();
+ return getInspectionRecords().filter(r => key(r.location) === key(b.loc) && (!r.company || r.company === b.company))
+  .sort((a, c) => String(c.date || c.createdAt) > String(a.date || a.createdAt) ? 1 : -1)[0] || null;
+}
+function boxStatus(b){
+ const last = lastInspectionFor(b);
+ const interval = b.interval || APP_CONFIG.inspectionIntervalDays;
+ if(!last) return {cls:"bad", text:"Belum pernah diinspeksi", days:null, last:null};
+ const days = Math.floor((Date.now() - new Date(last.date || last.createdAt).getTime()) / 86400000);
+ const left = interval - days;
+ if(left < 0) return {cls:"bad", text:"Terlambat " + (-left) + " hari", days, last};
+ if(left <= 7) return {cls:"warn", text:"Jatuh tempo " + left + " hari lagi", days, last};
+ return {cls:"ok", text:"Aman (" + left + " hari lagi)", days, last};
+}
+function monthSeries(records, valueFn){
+ const out = [], now = new Date();
+ for(let i = 5; i >= 0; i--){
+  const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+  out.push({k:d.getFullYear() + "-" + d.getMonth(), label:d.toLocaleDateString("id-ID", {month:"short"}), v:0});
+ }
+ records.forEach(r => { const d = new Date(r.createdAt || r.date); const o = out.find(x => x.k === d.getFullYear() + "-" + d.getMonth()); if(o)o.v += valueFn(r); });
+ return out;
+}
+function barSVG(series, color){
+ const w = 300, h = 100, max = Math.max(1, ...series.map(x => x.v)), bw = w / series.length;
+ return '<svg viewBox="0 0 ' + w + ' ' + (h + 22) + '" width="100%" role="img" aria-label="Grafik batang 6 bulan">' + series.map((x, i) => {
+  const bh = Math.round(x.v / max * h);
+  return '<rect x="' + (i * bw + 8) + '" y="' + (h - bh) + '" width="' + (bw - 16) + '" height="' + bh + '" rx="3" fill="' + color + '"/><text x="' + (i * bw + bw / 2) + '" y="' + (h - bh - 4) + '" text-anchor="middle" font-size="11" fill="currentColor">' + x.v + '</text><text x="' + (i * bw + bw / 2) + '" y="' + (h + 15) + '" text-anchor="middle" font-size="10" fill="currentColor">' + x.label + '</text>';
+ }).join("") + '</svg>';
+}
+function renderPhase3(){
+ if(!$("p3Boxes"))return;
+ const sel = $("bxCompany");
+ if(sel && !sel.options.length) sel.innerHTML = Object.values(COMPANY_PROFILES).map(c => '<option>' + escapeHTML(c.code) + '</option>').join("");
+ const boxes = getBoxes();
+ $("p3Boxes").innerHTML = boxes.length ? boxes.map(b => {
+  const st = boxStatus(b);
+  return '<div class="p3-row"><div><b>' + escapeHTML(b.name) + '</b> • ' + escapeHTML(b.loc) + ' <span style="color:var(--muted)">(' + escapeHTML(b.company) + ')</span><br><span class="badge ' + st.cls + '">' + escapeHTML(st.text) + '</span></div><div><button type="button" class="btn sm" onclick="printBoxQR(\'' + b.id + '\')">Cetak QR</button> <button type="button" class="btn sm danger" onclick="deleteBox(\'' + b.id + '\')">Hapus</button></div></div>';
+ }).join("") : '<div style="color:var(--muted);font-size:13px">Belum ada kotak. Tambahkan kotak P3K lalu cetak QR untuk ditempel pada kotak.</div>';
+
+ const rem = [];
+ boxes.forEach(b => { const st = boxStatus(b); if(st.cls !== "ok") rem.push({cls:st.cls, t:"<b>" + escapeHTML(b.name) + "</b> (" + escapeHTML(b.loc) + "): inspeksi " + escapeHTML(st.text.toLowerCase())}); });
+ boxes.forEach(b => { const l = lastInspectionFor(b); const x = l && l.summary ? Number(l.summary.x || 0) : 0; if(x > 0) rem.push({cls:"warn", t:"<b>" + escapeHTML(b.name) + "</b>: " + x + " item bermasalah (X) pada inspeksi terakhir — periksa &amp; ajukan isi ulang"}); });
+ const waiting = getInspectionRecords().filter(r => !r.paramedicApproval).length;
+ if(waiting) rem.push({cls:"warn", t:waiting + " inspeksi menunggu tanda tangan Paramedic"});
+ $("p3Reminders").innerHTML = rem.length ? rem.map(r => '<div class="p3-row"><span><span class="badge ' + r.cls + '">' + (r.cls === "bad" ? "Penting" : "Perhatian") + '</span> ' + r.t + '</span></div>').join("") : '<span class="badge ok">Semua terkendali</span>';
+
+ $("p3ChartUsage").innerHTML = barSVG(monthSeries(getUsageRecords(), () => 1), "#2f855a");
+ $("p3ChartX").innerHTML = barSVG(monthSeries(getInspectionRecords(), r => Number((r.summary || {}).x || 0)), "#dc2626");
+ renderWellnessDashboard();
+}
+
+function seedDemoData(){
+ if(!confirm("Muat data contoh (3 kotak, beberapa inspeksi & penggunaan) untuk uji coba? Data Anda yang ada tidak dihapus."))return;
+ const sig = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+ const ago = d => new Date(Date.now() - d * 86400000);
+ const trs = [...document.querySelectorAll("#inspBody tr")];
+ const mkRows = (nBad) => trs.map((tr, i) => ({no:Number(tr.dataset.no), item:tr.dataset.item, unit:tr.dataset.unit, status: i < nBad ? "X" : "V", note: i < nBad ? "Perlu isi ulang / kadaluarsa" : ""}));
+ const mkInsp = (days, loc, comp, nBad, insp) => {
+  const rows = mkRows(nBad), d = ago(days);
+  return {id:"INSP-" + (d.getTime() + Math.floor(Math.random()*900)), createdAt:d.toISOString(), company:comp, location:loc, period:d.toLocaleDateString("id-ID",{month:"long",year:"numeric"}), date:d.toISOString().slice(0,10), inspector:insp, paramedic:"Paramedic Demo", notes:"Data contoh", inspectorSignature:sig, rows, summary:{v:rows.length-nBad, x:nBad, na:0, empty:0, total:rows.length}, notification:{targetEmail:PARAMEDIC_NOTIFICATION_EMAIL, sentAt:d.toISOString(), status:"Menunggu persetujuan Paramedic"}, paramedicApproval:null};
+ };
+ const insp = getInspectionRecords();
+ [[150,"Workshop","PT TBP",1,"Budi"],[120,"Workshop","PT TBP",0,"Budi"],[90,"Kantor","PT TBP",2,"Sari"],[60,"Workshop","PT TBP",3,"Budi"],[45,"Workshop","PT TBP",0,"Budi"],[3,"Kantor","PT TBP",3,"Sari"]]
+  .forEach(a => insp.unshift(mkInsp(...a)));
+ setInspectionRecords(insp);
+ const items = ["Plester luka","Kasa steril","Antiseptik (Betadine)","Paracetamol","Perban elastis"];
+ const use = getUsageRecords();
+ [150,125,95,70,40,33,20,10,4].forEach((d, i) => {
+  const dt = ago(d);
+  use.unshift({id:"USG-" + (dt.getTime() + i), createdAt:dt.toISOString(), loc: i % 2 ? "Kantor" : "Workshop", pic:"Budi", dt:dt.toISOString().slice(0,10), name:["Andi","Rina","Joko"][i % 3], dept:"Produksi", item:items[i % items.length], qty:String(1 + i % 3), purpose:"Luka ringan / sakit kepala (contoh)", signature:sig});
+ });
+ setUsageRecords(use);
+ const boxes = getBoxes();
+ [["P3K-01","Workshop","PT TBP"],["P3K-02","Kantor","PT TBP"],["P3K-03","Pos Security","PT GPS"]].forEach((b, i) =>
+  boxes.push({id:"BOX-" + (Date.now() + i), name:b[0], loc:b[1], company:b[2], interval:APP_CONFIG.inspectionIntervalDays}));
+ setBoxes(boxes);
+ wlSeedDemo();
+ renderDashboard(); showToast("Data contoh dimuat. Lihat Pengingat, Grafik, dan Record di bawah.");
+}
+
+function saveCloudCfg(){
+ const url = $("cfgUrl").value.trim().replace(/\/+$/, ""), key = $("cfgKey").value.trim();
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(url)){ alert("Project URL tidak valid. Contoh: https://abcd1234.supabase.co"); return; }
+ if(key.length < 40){ alert("Anon key tidak valid. Salin 'anon public' dari Project Settings > API."); return; }
+ localStorage.setItem("sc_cloud_cfg", JSON.stringify({url, anonKey:key}));
+ location.reload();
+}
+function clearCloudCfg(){ localStorage.removeItem("sc_cloud_cfg"); sessionStorage.removeItem("sc_cloud_session_v1"); location.reload(); }
+(function(){ const st = $("cfgState"); if(!st)return; const c = APP_CONFIG.cloud;
+ st.textContent = (c && c.url) ? "Terhubung ke: " + c.url + " — login lewat tab Dashboard (email + password akun Supabase)." : "Belum terhubung — aplikasi berjalan dalam mode lokal.";
+ if(c && c.url && $("cfgUrl")) $("cfgUrl").value = c.url; })();
+
+/* ==========================================================================
+   WELLNESS PROGRAM — pendaftaran peserta (tutup otomatis tgl 7), laporan jarak,
+   pemenang per kategori setiap akhir bulan
+   ========================================================================== */
+const WELLNESS_REG_CLOSE_DAY = 7;   // pendaftaran ditutup otomatis setelah tanggal ini setiap bulan
+// Kategori pemenang (ubah batas usia di sini bila perlu)
+const WELLNESS_CATEGORIES = [
+ {id:"L40", label:"Pria 40 tahun ke atas",              sex:"L", test:a => a >= 40},
+ {id:"L30", label:"Pria 30–39 tahun",                   sex:"L", test:a => a >= 30 && a < 40},
+ {id:"L20", label:"Pria 20-an ke bawah (di bawah 30)",  sex:"L", test:a => a < 30},
+ {id:"P30", label:"Wanita 30 tahun ke atas",            sex:"P", test:a => a >= 30},
+ {id:"P20", label:"Wanita di bawah 30 tahun",           sex:"P", test:a => a < 30}
+];
+const WL_KEY = "p3k_wellness_records", WLR_KEY = "p3k_wellness_regs";
+const wlImgs = {strava:"", selfie:""};
+const pad2 = n => String(n).padStart(2, "0");
+const wlFmt = d => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+const wlToday = () => wlFmt(new Date());
+const wlMonthKey = d => d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+const wlMonthLabel = m => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo - 1, 1).toLocaleDateString("id-ID", {month:"long", year:"numeric"}); };
+const wlMonthEnd = m => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo, 0, 23, 59, 59, 999); };
+function wlGet(key){ try{ const a = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function wlSet(key, kind, arr){
+ const prev = wlGet(key);
+ try{ localStorage.setItem(key, JSON.stringify(arr)); }
+ catch(e){ alert("Penyimpanan browser penuh. Hapus record lama atau aktifkan database cloud, lalu coba lagi."); return false; }
+ CLOUD.sync(kind, prev, arr); return true;
+}
+const getWellnessRecords = () => wlGet(WL_KEY), setWellnessRecords = a => wlSet(WL_KEY, "well", a);
+const getWellnessRegs = () => wlGet(WLR_KEY), setWellnessRegs = a => wlSet(WLR_KEY, "wreg", a);
+const wlNorm = v => String(v || "").replace(/\s+/g, "").toUpperCase();
+function wlNum(v){ const n = parseFloat(String(v || "").replace(",", ".").replace(/[^0-9.]/g, "")); return isFinite(n) ? n : NaN; }
+function wlAge(dob, ref){
+ if(!dob)return null; const b = new Date(dob), r = ref || new Date(); if(isNaN(b))return null;
+ let a = r.getFullYear() - b.getFullYear(); const m = r.getMonth() - b.getMonth();
+ if(m < 0 || (m === 0 && r.getDate() < b.getDate())) a--; return a;
+}
+const wlCategory = (g, age) => age == null ? null : (WELLNESS_CATEGORIES.find(c => c.sex === g && c.test(age)) || null);
+const wlAdmin = () => typeof isDashboardAuthorized === "function" && isDashboardAuthorized();
+
+/* ---------- Pendaftaran ---------- */
+function wlRegStatus(){
+ const now = new Date(), month = wlMonthKey(now);
+ return {open: now.getDate() <= WELLNESS_REG_CLOSE_DAY, month,
+  closeLabel: WELLNESS_REG_CLOSE_DAY + " " + now.toLocaleDateString("id-ID", {month:"long", year:"numeric"}),
+  nextOpen: new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"})};
+}
+function wlRefreshReg(){
+ const banner = $("wlRegBanner"); if(!banner)return;
+ const st = wlRegStatus(), admin = wlAdmin(), n = getWellnessRegs().filter(g => g.month === st.month).length, lbl = wlMonthLabel(st.month);
+ banner.innerHTML = st.open
+  ? '<div class="info-box"><b>Pendaftaran ' + escapeHTML(lbl) + ' DIBUKA</b> sampai tanggal ' + escapeHTML(st.closeLabel) + ' pukul 23.59 dan ditutup otomatis setelahnya. Peserta terdaftar bulan ini: <b>' + n + '</b>.</div>'
+  : '<div class="note"><b>Pendaftaran ' + escapeHTML(lbl) + ' DITUTUP</b> (batas tanggal ' + WELLNESS_REG_CLOSE_DAY + '). Dibuka kembali ' + escapeHTML(st.nextOpen) + '. Peserta terdaftar bulan ini: <b>' + n + '</b>.' + (admin ? '<br>Mode admin: Anda masih dapat mendaftarkan peserta.' : "") + '</div>';
+ const can = st.open || admin;
+ ["wlRegCompany", "wlRegNik", "wlRegName", "wlRegPhone", "wlRegGender", "wlRegDob", "wlRegBtn"].forEach(id => { const el = $(id); if(el) el.disabled = !can; });
+}
+function registerWellness(){
+ const st = wlRegStatus();
+ if(!st.open && !wlAdmin()){ alert("Pendaftaran bulan ini sudah ditutup (batas tanggal " + WELLNESS_REG_CLOSE_DAY + "). Dibuka kembali " + st.nextOpen + "."); wlRefreshReg(); return; }
+ const need = (id, msg) => { alert(msg); $(id).focus(); };
+ const company = $("wlRegCompany").value, nik = $("wlRegNik").value.trim(), name = $("wlRegName").value.trim(), phone = $("wlRegPhone").value.trim();
+ const gender = $("wlRegGender").value, dob = $("wlRegDob").value;
+ if(!nik) return need("wlRegNik", "Mohon isi No Induk Karyawan.");
+ if(!name) return need("wlRegName", "Mohon isi Nama Karyawan.");
+ if(!phone) return need("wlRegPhone", "Mohon isi No HP.");
+ if(!gender) return need("wlRegGender", "Mohon pilih Jenis Kelamin.");
+ const age = wlAge(dob); if(age == null || age < 16 || age > 80) return need("wlRegDob", "Mohon isi Tanggal Lahir yang valid (usia 16–80 tahun).");
+ const regs = getWellnessRegs();
+ if(regs.some(g => g.month === st.month && g.company === company && g.nikKey === wlNorm(nik))){ alert("No Induk " + nik + " sudah terdaftar sebagai peserta " + wlMonthLabel(st.month) + "."); return; }
+ regs.unshift({id:"REG-" + Date.now(), createdAt:new Date().toISOString(), month:st.month, company, nik, nikKey:wlNorm(nik), name, phone, gender, dob});
+ if(!setWellnessRegs(regs))return;
+ ["wlRegNik", "wlRegName", "wlRegPhone", "wlRegGender", "wlRegDob"].forEach(id => $(id).value = "");
+ $("wlCompany").value = company; $("wlNik").value = nik; $("wlName").value = name; $("wlPhone").value = phone; wlPrefill();
+ wlRefreshReg(); showToast("Pendaftaran berhasil. " + name + " terdaftar sebagai peserta " + wlMonthLabel(st.month) + ".");
+ if(wlAdmin())renderWellnessDashboard();
+}
+
+/* ---------- Laporan aktivitas ---------- */
+function wlCompress(file, maxDim, q){
+ return new Promise((res, rej) => {
+  const fr = new FileReader(); fr.onerror = () => rej(new Error("Gagal membaca file."));
+  fr.onload = () => { const img = new Image(); img.onerror = () => rej(new Error("File bukan gambar yang valid."));
+   img.onload = () => { const sc = Math.min(1, maxDim / Math.max(img.width, img.height)); const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    res(c.toDataURL("image/jpeg", q)); };
+   img.src = fr.result; };
+  fr.readAsDataURL(file);
+ });
+}
+async function wlPickImage(kind, input){
+ const f = input.files && input.files[0]; if(!f)return;
+ try{
+  wlImgs[kind] = await wlCompress(f, kind === "strava" ? 800 : 400, 0.5);
+  const pv = $(kind === "strava" ? "wlStravaPrev" : "wlSelfiePrev"); pv.src = wlImgs[kind]; pv.style.display = "block";
+ }catch(e){ alert(e.message); input.value = ""; wlImgs[kind] = ""; }
+}
+function wlFindReg(company, nik, month){ const k = wlNorm(nik); return getWellnessRegs().find(g => g.month === month && g.company === company && g.nikKey === k) || null; }
+function wlPrefill(){
+ const hint = $("wlNikHint"), nik = $("wlNik").value.trim(); if(!hint)return;
+ const month = ($("wlDate").value || wlToday()).slice(0, 7);
+ if(!nik){ hint.textContent = ""; return; }
+ const g = wlFindReg($("wlCompany").value, nik, month);
+ if(g){
+  if(!$("wlName").value) $("wlName").value = g.name || ""; if(!$("wlPhone").value) $("wlPhone").value = g.phone || "";
+  hint.style.color = "#166534"; hint.textContent = "✓ Terdaftar sebagai peserta " + wlMonthLabel(month) + " (" + g.name + ")";
+ }else{
+  hint.style.color = "#b91c1c"; hint.textContent = "✗ Belum terdaftar sebagai peserta " + wlMonthLabel(month) + ". Daftar dulu di bagian 1 (dibuka tanggal 1–" + WELLNESS_REG_CLOSE_DAY + ").";
+ }
+}
+function wlResetForm(all){
+ ["wlDur", "wlDist", "wlStrava", "wlSelfie"].forEach(id => $(id).value = "");
+ wlImgs.strava = wlImgs.selfie = ""; ["wlStravaPrev", "wlSelfiePrev"].forEach(id => { $(id).src = ""; $(id).style.display = "none"; });
+ $("wlDate").value = wlToday();
+ if(all) ["wlNik", "wlName", "wlPhone"].forEach(id => $(id).value = "");
+ wlPrefill();
+}
+async function saveWellness(){
+ const need = (id, msg) => { alert(msg); $(id).focus(); };
+ const company = $("wlCompany").value, nik = $("wlNik").value.trim(), name = $("wlName").value.trim(), phone = $("wlPhone").value.trim(), date = $("wlDate").value;
+ const dur = wlNum($("wlDur").value), dist = wlNum($("wlDist").value);
+ if(!nik) return need("wlNik", "Mohon isi No Induk Karyawan.");
+ if(!name) return need("wlName", "Mohon isi Nama Karyawan.");
+ if(!phone) return need("wlPhone", "Mohon isi No HP.");
+ if(!date) return need("wlDate", "Mohon isi Tanggal Aktivitas.");
+ if(date > wlToday()) return need("wlDate", "Tanggal aktivitas tidak boleh di masa depan.");
+ const month = date.slice(0, 7), reg = wlFindReg(company, nik, month);
+ if(!reg) return need("wlNik", "No Induk " + nik + " belum terdaftar sebagai peserta " + wlMonthLabel(month) + ". Pendaftaran dibuka setiap tanggal 1–" + WELLNESS_REG_CLOSE_DAY + ".");
+ if(!(dur > 0 && dur <= 600)) return need("wlDur", "Durasi harus berupa angka menit yang valid (1–600).");
+ if(!(dist > 0 && dist <= 100)) return need("wlDist", "Jarak harus berupa angka km yang valid (0,1–100).");
+ if(!wlImgs.strava) return need("wlStrava", "Mohon unggah Dokumentasi Screenshot Strava.");
+ if(!wlImgs.selfie) return need("wlSelfie", "Mohon unggah Foto Selfie.");
+ const rec = {id:"WEL-" + Date.now(), createdAt:new Date().toISOString(), company, nik, nikKey:wlNorm(nik), name, phone, gender:reg.gender, dob:reg.dob, date,
+  durationMin:Math.round(dur * 10) / 10, distanceKm:Math.round(dist * 100) / 100, strava:wlImgs.strava, selfie:wlImgs.selfie};
+ const arr = getWellnessRecords(); arr.unshift(rec);
+ if(!setWellnessRecords(arr))return;
+ const total = arr.filter(r => r.company === company && (r.nikKey || wlNorm(r.nik)) === rec.nikKey && String(r.date).slice(0, 7) === month).reduce((a, r) => a + (Number(r.distanceKm) || 0), 0);
+ wlResetForm(false);
+ showToast("Laporan tersimpan. Total jarak " + name + " bulan ini: " + (Math.round(total * 100) / 100).toLocaleString("id-ID") + " km.");
+ if(wlAdmin())renderWellnessDashboard();
+}
+
+/* ---------- Rekap & pemenang ---------- */
+function wlAggregate(month, company, allRecs, allRegs){
+ const regs = allRegs.filter(g => g.month === month && (!company || g.company === company));
+ const recs = allRecs.filter(r => String(r.date || "").slice(0, 7) === month && (!company || r.company === company));
+ const regMap = new Map(regs.map(g => [g.company + "|" + g.nikKey, g])), useReg = regs.length > 0;
+ const ref = new Date(Math.min(Date.now(), wlMonthEnd(month).getTime())), map = new Map(); let skipped = 0;
+ recs.slice().sort((a, b) => (a.date + a.createdAt) < (b.date + b.createdAt) ? -1 : 1).forEach(r => {
+  const k = r.company + "|" + (r.nikKey || wlNorm(r.nik)), g = regMap.get(k);
+  if(useReg && !g){ skipped++; return; }
+  let p = map.get(k); if(!p){ p = {key:k, km:0, min:0, n:0, conflict:false}; map.set(k, p); }
+  const src = g || r;
+  if(!g && p.gender && (p.gender !== r.gender || p.dob !== r.dob)) p.conflict = true;
+  Object.assign(p, {nik:src.nik, name:src.name, company:r.company, gender:src.gender, dob:src.dob});
+  p.km += Number(r.distanceKm) || 0; p.min += Number(r.durationMin) || 0; p.n++;
+ });
+ const people = [...map.values()].map(p => { p.age = wlAge(p.dob, ref); p.cat = wlCategory(p.gender, p.age); p.km = Math.round(p.km * 100) / 100; return p; })
+  .sort((a, b) => b.km - a.km || a.min - b.min);   // seri: durasi total lebih singkat menang
+ return {regs, recs, people, skipped, useReg, ref};
+}
+const wlKm = n => (Math.round(n * 100) / 100).toLocaleString("id-ID") + " km";
+const wlMin = m => { m = Math.round(m); return m >= 60 ? Math.floor(m / 60) + " j " + (m % 60) + " m" : m + " m"; };
+function renderWellnessDashboard(){
+ if(!$("wlBoard"))return;
+ if(!$("wlMonth").value) $("wlMonth").value = wlMonthKey(new Date());
+ const month = $("wlMonth").value, company = $("wlFilterCompany").value, lbl = wlMonthLabel(month);
+ const ended = Date.now() > wlMonthEnd(month).getTime();
+ const allRecs = getWellnessRecords(), allRegs = getWellnessRegs();
+ const A = wlAggregate(month, company, allRecs, allRegs), people = A.people;
+ $("wlStatus").innerHTML = '<span class="badge ' + (ended ? "ok" : "warn") + '">' + (ended ? "Selesai" : "Berjalan") + '</span> ' + escapeHTML(lbl) +
+  (ended ? " — hasil final" : " — berakhir " + wlMonthEnd(month).toLocaleDateString("id-ID", {day:"numeric", month:"long"})) +
+  (A.skipped ? " • " + A.skipped + " laporan dari No Induk tidak terdaftar tidak dihitung" : "") +
+  (!A.useReg && A.recs.length ? " • belum ada data pendaftaran bulan ini, semua laporan dihitung" : "");
+ $("wlKpi").innerHTML = '<div><b>' + A.regs.length + '</b>Peserta terdaftar</div><div><b>' + people.length + '</b>Sudah melapor</div><div><b>' + people.reduce((a, p) => a + p.n, 0) + '</b>Laporan</div><div><b>' + (Math.round(people.reduce((a, p) => a + p.km, 0) * 100) / 100).toLocaleString("id-ID") + '</b>Total km</div>';
+ $("wlWinTitle").textContent = ended ? "🏆 Pemenang " + lbl + " per Kategori" : "🏁 Pemimpin Sementara " + lbl + " (pemenang diumumkan setelah akhir bulan)";
+ const medal = ["🥇", "🥈", "🥉"];
+ $("wlWinners").innerHTML = WELLNESS_CATEGORIES.map(c => {
+  const top = people.filter(p => p.cat && p.cat.id === c.id).slice(0, 3);
+  return '<div class="wl-cat"><h5>' + escapeHTML(c.label) + '</h5>' + (top.length ? top.map((p, i) =>
+   '<div class="wl-win' + (i === 0 ? " first" : "") + '"><span>' + medal[i] + " " + escapeHTML(p.name) + ' <span style="color:var(--muted);font-weight:400">(' + escapeHTML(p.nik) + ')</span></span><span>' + wlKm(p.km) + '</span></div>').join("") : '<div style="color:var(--muted);font-size:12.5px">Belum ada peserta</div>') + '</div>';
+ }).join("");
+ $("wlBoard").innerHTML = people.length ? people.map((p, i) =>
+  '<tr><td class="num">' + (i + 1) + '</td><td>' + escapeHTML(p.nik) + (p.conflict ? ' <span class="badge warn" title="Jenis kelamin / tanggal lahir berbeda antar laporan">⚠</span>' : "") + '</td><td>' + escapeHTML(p.name) + '</td><td>' + (p.gender === "L" ? "L" : "P") + '</td><td>' + (p.age == null ? "-" : p.age) + '</td><td>' + (p.cat ? escapeHTML(p.cat.label) : "-") + '</td><td><b>' + wlKm(p.km) + '</b></td><td>' + wlMin(p.min) + '</td><td>' + p.n + 'x</td></tr>').join("")
+  : '<tr><td colspan="9" style="text-align:center;color:var(--muted)">Belum ada laporan pada bulan ini.</td></tr>';
+ // riwayat bulan yang sudah selesai
+ const months = new Set(); allRegs.forEach(g => months.add(g.month)); allRecs.forEach(r => r.date && months.add(String(r.date).slice(0, 7)));
+ const done = [...months].filter(m => /^\d{4}-\d{2}$/.test(m) && wlMonthEnd(m).getTime() < Date.now()).sort().reverse().slice(0, 12);
+ $("wlHistory").innerHTML = done.length ? done.map(m => {
+  const P = wlAggregate(m, company, allRecs, allRegs).people;
+  return '<tr><td><b>' + escapeHTML(wlMonthLabel(m)) + '</b></td>' + WELLNESS_CATEGORIES.map(c => { const w = P.find(p => p.cat && p.cat.id === c.id); return '<td>' + (w ? '🥇 ' + escapeHTML(w.name) + '<br><span style="color:var(--muted)">' + wlKm(w.km) + '</span>' : "-") + '</td>'; }).join("") + '</tr>';
+ }).join("") : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Belum ada bulan yang selesai. Pemenang akan muncul di sini setelah akhir bulan.</td></tr>';
+ $("wlRegList").innerHTML = A.regs.length ? A.regs.slice().sort((a, b) => a.name.localeCompare(b.name)).map(g => {
+  const age = wlAge(g.dob, A.ref), cat = wlCategory(g.gender, age);
+  return '<tr><td>' + escapeHTML(g.nik) + '</td><td>' + escapeHTML(g.name) + '</td><td>' + (g.gender === "L" ? "L" : "P") + '</td><td>' + (age == null ? "-" : age) + '</td><td>' + (cat ? escapeHTML(cat.label) : "-") + '</td><td>' + escapeHTML(String(g.createdAt || "").slice(0, 10)) + '</td><td><button type="button" class="btn sm danger" onclick="wlDeleteReg(\'' + g.id + '\')">Hapus</button></td></tr>';
+ }).join("") : '<tr><td colspan="7" style="text-align:center;color:var(--muted)">Belum ada peserta terdaftar pada bulan ini.</td></tr>';
+ $("wlRecords").innerHTML = A.recs.slice().sort((a, b) => (b.date + b.createdAt) < (a.date + a.createdAt) ? -1 : 1).slice(0, 100).map(r =>
+  '<tr><td>' + escapeHTML(r.date) + '</td><td>' + escapeHTML(r.nik) + '</td><td>' + escapeHTML(r.name) + '</td><td>' + wlKm(Number(r.distanceKm) || 0) + '</td><td>' + wlMin(Number(r.durationMin) || 0) + '</td><td>' +
+  (r.strava ? '<img class="wl-thumb" src="' + r.strava + '" alt="Strava" onclick="wlView(\'' + r.id + '\',\'strava\')">' : "-") + '</td><td>' +
+  (r.selfie ? '<img class="wl-thumb" src="' + r.selfie + '" alt="Selfie" onclick="wlView(\'' + r.id + '\',\'selfie\')">' : "-") +
+  '</td><td><button type="button" class="btn sm danger" onclick="wlDelete(\'' + r.id + '\')">Hapus</button></td></tr>').join("") || '<tr><td colspan="8" style="text-align:center;color:var(--muted)">Belum ada record.</td></tr>';
+ wlRefreshReg();
+}
+function wlView(id, kind){
+ const r = getWellnessRecords().find(x => x.id === id); if(!r || !r[kind])return;
+ const ov = document.createElement("div"); ov.className = "wl-ov"; ov.onclick = () => ov.remove();
+ const im = document.createElement("img"); im.src = r[kind]; im.alt = kind; ov.appendChild(im); document.body.appendChild(ov);
+}
+function wlDelete(id){
+ if(!confirm("Hapus record wellness ini?"))return;
+ if(setWellnessRecords(getWellnessRecords().filter(r => r.id !== id)))renderWellnessDashboard();
+}
+function wlDeleteReg(id){
+ if(!confirm("Hapus pendaftaran peserta ini? Laporan miliknya pada bulan ini tidak akan dihitung lagi."))return;
+ if(setWellnessRegs(getWellnessRegs().filter(g => g.id !== id)))renderWellnessDashboard();
+}
+function wlExportCSV(){
+ const month = $("wlMonth").value || wlMonthKey(new Date()), A = wlAggregate(month, $("wlFilterCompany").value, getWellnessRecords(), getWellnessRegs());
+ if(!A.people.length){ alert("Belum ada data wellness untuk bulan ini."); return; }
+ const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+ const rows = [["Bulan", "Peringkat", "No Induk", "Nama", "Perusahaan", "JK", "Usia", "Kategori", "Total Jarak (km)", "Total Durasi (menit)", "Jumlah Aktivitas"]]
+  .concat(A.people.map((p, i) => [month, i + 1, p.nik, p.name, p.company, p.gender, p.age, p.cat ? p.cat.label : "-", p.km, Math.round(p.min), p.n]));
+ const blob = new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n")], {type:"text/csv;charset=utf-8"});
+ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wellness_klasemen_" + month + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+}
+function wlSeedDemo(){
+ const ph = label => { const c = document.createElement("canvas"); c.width = 160; c.height = 100; const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 160, 100); g.addColorStop(0, "#34d399"); g.addColorStop(1, "#0b6b4a"); x.fillStyle = g; x.fillRect(0, 0, 160, 100);
+  x.fillStyle = "#fff"; x.font = "bold 16px sans-serif"; x.textAlign = "center"; x.fillText(label, 80, 56); return c.toDataURL("image/jpeg", 0.5); };
+ const strava = ph("Strava (contoh)"), selfie = ph("Selfie (contoh)");
+ const people = [["T-1001","Andi Pratama","L",44],["T-1002","Budi Santoso","L",47],["T-1003","Cahyo Nugroho","L",35],["T-1004","Dedi Kurniawan","L",33],["T-1005","Eko Saputra","L",24],["T-1006","Fajar Ramadhan","L",27],
+  ["T-1007","Sari Wulandari","P",36],["T-1008","Rina Marlina","P",41],["T-1009","Dewi Lestari","P",25],["T-1010","Maya Anggraini","P",28]];
+ const now = new Date(), y = now.getFullYear(), mo = now.getMonth(), td = now.getDate();
+ const regs = getWellnessRegs(), arr = getWellnessRecords();
+ [-1, 0].forEach(off => {
+  const mk = wlMonthKey(new Date(y, mo + off, 1)), maxDay = off < 0 ? new Date(y, mo + off + 1, 0).getDate() : td;
+  people.forEach((p, i) => {
+   if(!regs.some(g => g.month === mk && g.nikKey === wlNorm(p[0])))
+    regs.unshift({id:"REG-D" + mk + i, createdAt:new Date(y, mo + off, 2).toISOString(), month:mk, company:"PT TBP", nik:p[0], nikKey:wlNorm(p[0]), name:p[1], phone:"0812000000" + i, gender:p[2], dob:wlFmt(new Date(y - p[3], 0, 5))});
+   for(let k = 0; k < 3 + (i % 3); k++){
+    const d = new Date(y, mo + off, Math.max(1, Math.min(maxDay, 2 + k * 4 + (i % 3)))), km = Math.round((2.5 + ((i * 7 + k * 5 + (off < 0 ? 3 : 0)) % 40) / 10) * 10) / 10;
+    arr.unshift({id:"WEL-D" + mk + "-" + i + "-" + k, createdAt:d.toISOString(), company:"PT TBP", nik:p[0], nikKey:wlNorm(p[0]), name:p[1], phone:"0812000000" + i, gender:p[2],
+     dob:wlFmt(new Date(y - p[3], 0, 5)), date:wlFmt(d), durationMin:Math.round(km * 11), distanceKm:km, strava, selfie});
+   }
+  });
+ });
+ setWellnessRegs(regs); setWellnessRecords(arr);
+}
+(function wlInit(){
+ const opts = Object.values(COMPANY_PROFILES).map(c => '<option value="' + escapeHTML(c.code) + '">' + escapeHTML(c.code) + '</option>').join("");
+ ["wlRegCompany", "wlCompany"].forEach(id => $(id).innerHTML = opts);
+ $("wlFilterCompany").innerHTML = '<option value="">Semua</option>' + opts;
+ $("wlDate").value = wlToday(); $("wlMonth").value = wlMonthKey(new Date());
+ wlRefreshReg(); setInterval(wlRefreshReg, 60000);
+ document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTimeout(wlRefreshReg, 50)));
+})();
+function applyBoxFromHash(){
+ const q = new URLSearchParams(location.hash.replace(/^#/, ""));
+ if(!q.get("box"))return;
+ const name = q.get("n") || "", loc = q.get("l") || "", comp = q.get("c") || "";
+ ["uLoc", "loc", "rLocation"].forEach(id => { if($(id)) $(id).value = loc; });
+ [["companySelect", "syncCompanyFormUI"], ["rCompany", "syncRefillCompanyUI"]].forEach(([id, fn]) => {
+  const el = $(id); if(el && [...el.options].some(o => o.value === comp)){ el.value = comp; if(typeof window[fn] === "function") window[fn](); }
+ });
+ let bn = $("boxBanner");
+ if(!bn){ bn = document.createElement("div"); bn.id = "boxBanner"; bn.className = "box-banner no-print"; document.querySelector(".tabs").insertAdjacentElement("afterend", bn); }
+ bn.innerHTML = '📦 <b>' + escapeHTML(name) + '</b> — ' + escapeHTML(loc) + ' <span style="flex:1"></span><button type="button" class="btn sm primary" onclick="switchTab(\'usage\')">Catat Penggunaan</button><button type="button" class="btn sm primary" onclick="switchTab(\'inspection\')">Inspeksi</button><button type="button" class="btn sm primary" onclick="switchTab(\'refill\')">Isi Ulang</button>';
+ switchTab("usage");
+ showToast("Kotak " + name + " terpilih.");
+}
+window.addEventListener("load", () => setTimeout(applyBoxFromHash, 50));
+window.addEventListener("hashchange", applyBoxFromHash);
+if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(() => {});
+document.querySelectorAll("[data-cfg]").forEach(el=>{el.textContent=APP_CONFIG[el.dataset.cfg]||""});
+if($("yr"))$("yr").textContent=new Date().getFullYear();
+initSignaturePad();
+initInspectorSignaturePad();
+initRefillSignaturePads();
+populateRefillDatalist();
+syncInspectionLabels();
+setDefaultDateTime();
+buildInspection();
+loadInspection();
+loadRefillDraft();
+syncCompanyFormUI();
+syncRefillCompanyUI();
+syncDashboardGateUI();
+if(isDashboardAuthorized())renderDashboard();
+</script>
+</body>
+</html>
