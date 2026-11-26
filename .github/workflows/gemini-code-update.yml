@@ -50,7 +50,13 @@ jobs:
 
       - name: Install Google GenAI SDK
         run: pip install --no-cache-dir google-genai
-
+      - name: Cek prasyarat
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          git branch --show-current
+          ls -la scripts || echo "FOLDER scripts TIDAK ADA"
+          if [ -n "$GEMINI_API_KEY" ]; then echo "Secret ada"; else echo "Secret KOSONG"; fi
       - name: Jalankan pembaruan kode dengan Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
