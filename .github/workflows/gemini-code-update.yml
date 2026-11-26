@@ -1,0 +1,73 @@
+name: Gemini Code Update (Direct Push)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_file:
+        description: "File yang ingin diperbarui"
+        required: true
+        default: "index.html"
+        type: string
+      target_branch:
+        description: "Branch tujuan untuk commit & push langsung"
+        required: true
+        default: "ai-work"
+        type: string
+      instruction:
+        description: "Instruksi perubahan kode"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Siapkan branch kerja
+        env:
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin "$TARGET_BRANCH" >/dev/null 2>&1; then
+            git checkout -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH"
+          else
+            git checkout -b "$TARGET_BRANCH"
+          fi
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Google GenAI SDK
+        run: pip install --no-cache-dir google-genai
+
+      - name: Jalankan pembaruan kode dengan Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_FILE: ${{ inputs.target_file }}
+          INSTRUCTION: ${{ inputs.instruction }}
+        run: python scripts/gemini_update.py
+
+      - name: Commit dan push perubahan
+        env:
+          TARGET_FILE: ${{ inputs.target_file }}
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Tidak ada perubahan pada berkas. Melewati commit & push."
+            exit 0
+          fi
+
+          git add "$TARGET_FILE"
+          git commit -m "chore(ai): update ${TARGET_FILE} on ${TARGET_BRANCH}"
+          git push -u origin "$TARGET_BRANCH"
