@@ -1,8 +1,48 @@
 import os
 import sys
+import time
 from pathlib import Path
 from google import genai
 from google.genai import types
+from google.genai.errors import ServerError
+
+
+def generate_with_fallback(client: genai.Client, prompt: str) -> str:
+    models = ["gemini-2.5-flash", "gemini-2.5-pro"]
+    max_retries_per_model = 3
+
+    for model_name in models:
+        for attempt in range(1, max_retries_per_model + 1):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        temperature=0.2,
+                    ),
+                )
+                text = (response.text or "").strip()
+                if text:
+                    print(f"Berhasil mendapatkan respons dari model {model_name}.")
+                    return text
+                raise RuntimeError("Respons Gemini kosong.")
+            except ServerError as exc:
+                wait_seconds = attempt * 5
+                print(
+                    f"Model {model_name} sibuk (percobaan {attempt}/{max_retries_per_model}): {exc}. "
+                    f"Menunggu {wait_seconds} detik...",
+                    file=sys.stderr,
+                )
+                time.sleep(wait_seconds)
+            except Exception as exc:
+                print(
+                    f"Kesalahan pada {model_name} (percobaan {attempt}/{max_retries_per_model}): {exc}",
+                    file=sys.stderr,
+                )
+                if attempt < max_retries_per_model:
+                    time.sleep(attempt * 3)
+
+    raise RuntimeError("Semua percobaan ke Gemini API gagal karena server sedang sibuk.")
 
 
 def main():
@@ -44,15 +84,11 @@ Isi berkas saat ini:
 {original_content}
 """.strip()
 
-    response = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0.2,
-        ),
-    )
-
-    updated_content = (response.text or "").strip()
+    try:
+        updated_content = generate_with_fallback(client, prompt)
+    except Exception as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(1)
 
     if updated_content.startswith("```"):
         lines = updated_content.splitlines()
@@ -63,7 +99,7 @@ Isi berkas saat ini:
         updated_content = "\n".join(lines).strip()
 
     if not updated_content:
-        print("Error: Respons Gemini kosong.", file=sys.stderr)
+        print("Error: Respons Gemini kosong setelah pembersihan.", file=sys.stderr)
         sys.exit(1)
 
     target_path.write_text(updated_content + "\n", encoding="utf-8")
