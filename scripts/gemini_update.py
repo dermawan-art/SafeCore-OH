@@ -8,7 +8,7 @@ from google.genai.errors import ServerError
 
 
 def generate_with_fallback(client: genai.Client, prompt: str) -> str:
-    models = ["gemini-2.5-flash", "gemini-2.5-pro"]
+    models = ["gemini-3.8-flash", "gemini-3.1-pro-preview"]
     max_retries_per_model = 3
 
     for model_name in models:
@@ -42,7 +42,7 @@ def generate_with_fallback(client: genai.Client, prompt: str) -> str:
                 if attempt < max_retries_per_model:
                     time.sleep(attempt * 3)
 
-    raise RuntimeError("Semua percobaan ke Gemini API gagal karena server sedang sibuk.")
+    raise RuntimeError("Semua percobaan ke Gemini API gagal setelah mencoba daftar model.")
 
 
 def main():
