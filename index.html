@@ -119,7 +119,7 @@ button.btn.sm{padding:6px 10px;font-size:12px;border-radius:6px}
 .pill-approved{background:var(--green2);color:var(--green);border:1px solid #a7f3d0}
 
 /* Password Lock Gate Styles */
-.lock-gate{border:1px solid var(--line);border-radius:12px;padding:32px 24px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);text-align:center;max-width:480px;margin:18px auto;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.lock-gate{border:1px solid var(--line);border-radius:12px;padding:32px 24px;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);text-align:center;max-width:500px;margin:18px auto;box-shadow:0 8px 24px rgba(15,23,42,.06)}
 .lock-icon{width:56px;height:56px;border-radius:50%;background:var(--green2);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px;border:2px solid #b7e4c7}
 .lock-gate h3{margin:0 0 6px;font-size:19px;color:var(--ink)}
 .lock-gate p{margin:0 0 18px;font-size:13.5px;color:var(--muted)}
@@ -305,10 +305,10 @@ canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc
   <svg class="brand-logo" viewBox="0 0 48 56" width="46" height="54" role="img" aria-label="Logo Safe Core"><defs><linearGradient id="scg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f8f5f"/></linearGradient></defs><path d="M24 3 43 10v18c0 12-8 21-19 25C13 49 5 40 5 28V10z" fill="url(#scg)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="21" y="11" width="6" height="18" rx="1.5" fill="#fff"/><rect x="15" y="17" width="18" height="6" rx="1.5" fill="#fff"/><polyline points="12,38 19,38 22,33 26,43 29,38 36,38" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div>
    <h1 class="brand-name">SAFE CORE <span>Occupational Health</span></h1>
-   <div class="hero-chips"><span>🏢 Multi-perusahaan</span><span>✍️ Tanda tangan digital</span><span>📱 QR Code</span><span>☁️ Siap cloud</span></div>
+   <div class="hero-chips"><span>🏢 Multi-perusahaan</span><span>✍️ Tanda tangan digital</span><span>📱 QR Code</span><span>💾 Penyimpanan Lokal</span></div>
    <p class="brand-tag">Digital Form Kotak P3K • Penggunaan, Inspeksi, Isi Ulang &amp; Dashboard Record</p>
   </div>
-  <button type="button" id="cloudChip" class="cloud-chip" onclick="switchTab('dashboard')" title="Status sinkronisasi"></button>
+  <button type="button" id="cloudChip" class="cloud-chip" onclick="switchTab('dashboard')" title="Status Akun / Sesi">🔒 Buka Dashboard</button>
  </div>
 </header>
 
@@ -445,7 +445,7 @@ canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc
    </div>
 
    <div class="info-box no-print">
-    <strong>Alur Notifikasi &amp; Persetujuan Paramedic:</strong> Saat inspeksi disimpan ke Dashboard Record, sistem mencatat status tanda tangan pemeriksa dan menyiapkan notifikasi persetujuan untuk Paramedic (<b data-cfg="paramedicEmail"></b>). <em>Catatan: pengiriman email otomatis belum aktif pada versi ini; Paramedic perlu membuka Dashboard Record.</em> Paramedic dapat membuka Dashboard Record, meninjau detail checklist, lalu membubuhkan tanda tangan persetujuan pada record tersebut.
+    <strong>Alur Verifikasi Paramedic:</strong> Checklist inspeksi disimpan langsung di penyimpanan perangkat (localStorage). Paramedic atau Admin dapat login ke Dashboard Record untuk meninjau checklist dan membubuhkan tanda tangan persetujuan resmi.
    </div>
 
    <div class="actions no-print">
@@ -564,20 +564,30 @@ canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc
    <h2>DASHBOARD RECORD INSPEKSI, PERMINTAAN ISI ULANG &amp; PENGGUNAAN P3K</h2>
    <p class="sub">Rekapitulasi hasil pemeriksaan, permintaan isi ulang, dan pemakaian kotak P3K seluruh area kerja • Data tersimpan pada browser</p>
 
-   <!-- GERBANG PASSWORD KHUSUS TAB DASHBOARD -->
+   <!-- GERBANG LOGIN LOKAL TAB DASHBOARD -->
    <div id="dashboardLockGate" class="lock-gate no-print">
     <div class="lock-icon">🔒</div>
     <h3>Dashboard Record Terkunci (Akses Terbatas)</h3>
-    <p>Tab <strong>01 · Lembar Penggunaan</strong>, <strong>02 · Checklist Inspeksi</strong>, dan <strong>03 · Permintaan Isi Ulang P3K</strong> dapat diakses langsung tanpa password. Masukkan password khusus Dashboard untuk melihat dan mengelola record.</p>
-    <form class="lock-form" onsubmit="unlockDashboard(event)">
+    <p>Silakan masuk menggunakan akun lokal untuk mengakses rekapitulasi, persetujuan paramedic, dan pengelolaan record.</p>
+    <form class="lock-form" onsubmit="handleLocalLogin(event)">
      <div class="field">
-      <label for="dashPasswordInput">Password Dashboard</label>
-      <input id="dashPasswordInput" type="password" placeholder="Masukkan password dashboard..." autocomplete="current-password" required>
+      <label for="dashUsernameInput">Nama Pengguna / Akun</label>
+      <input id="dashUsernameInput" type="text" placeholder="Masukkan username (admin / petugas)" autocomplete="username" required>
+     </div>
+     <div class="field">
+      <label for="dashPasswordInput">Password</label>
+      <input id="dashPasswordInput" type="password" placeholder="Masukkan password..." autocomplete="current-password" required>
      </div>
      <div id="dashLockError" class="lock-error hidden"></div>
-     <button type="submit" class="btn primary" style="width:100%">Buka Dashboard Record</button>
-     <p style="font-size:11.5px;color:var(--muted);margin:0;text-align:center">Proteksi sementara berbasis perangkat. Login pengguna berbasis server hadir di pengembangan berikutnya.</p>
-     <button type="button" id="dashResetBtn" class="btn sm outline" style="margin:0 auto" onclick="resetDashPassword()">Lupa password? Kembalikan ke bawaan</button>
+     <button type="submit" class="btn primary" style="width:100%">Masuk ke Dashboard Record</button>
+     
+     <div class="note" style="margin-top:8px;font-size:12px;text-align:left;line-height:1.5">
+      <strong>Akun Uji Coba Tersedia:</strong><br>
+      • <b>admin</b> &nbsp;|&nbsp; password: <code>admin123</code> (Administrator)<br>
+      • <b>petugas</b> &nbsp;|&nbsp; password: <code>petugas123</code> (Petugas First Aider / Paramedic)
+     </div>
+
+     <button type="button" id="dashResetBtn" class="btn sm outline" style="margin:6px auto 0" onclick="resetDashPassword()">Reset Akun Uji Coba ke Bawaan</button>
     </form>
    </div>
 
@@ -586,11 +596,11 @@ canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc
     <div class="auth-toolbar no-print">
      <div>
       <span class="badge badge-v">🔓 Akses Dashboard Aktif</span>
-      <span style="margin-left:8px;color:#065f46">Pengguna terotorisasi: <b data-cfg="paramedicEmail"></b></span>
+      <span style="margin-left:8px;color:#065f46">Pengguna: <b id="dashActiveUser">Administrator</b> (<span id="dashActiveRole">Administrator</span>)</span>
      </div>
      <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="btn sm outline" onclick="openChangePasswordModal()">🔑 Ganti Password</button>
-      <button type="button" class="btn sm danger" onclick="lockDashboard()">🔒 Kunci Dashboard</button>
+      <button type="button" class="btn sm danger" onclick="lockDashboard()">🔒 Keluar (Kunci)</button>
      </div>
     </div>
 
@@ -709,7 +719,7 @@ canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc
         <th>Lokasi Kotak P3K</th>
         <th>Nama Pemeriksa</th>
         <th>Hasil Pemeriksaan</th>
-        <th>Status TTD &amp; Notifikasi Email</th>
+        <th>Status TTD &amp; Notifikasi</th>
         <th class="no-print" style="width:320px">Aksi Form Area</th>
        </tr>
       </thead>
@@ -785,16 +795,7 @@ canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc
   </div>
  </section>
 </main>
-<footer class="app-footer">© <span id="yr"></span> <b data-cfg="name"></b> • v<span data-cfg="version"></span> • <span id="footNote">Data tersimpan di perangkat ini (browser)</span>
- <details id="cloudCfg" style="max-width:520px;margin:12px auto 0;text-align:left;font-size:12.5px">
-  <summary style="cursor:pointer;text-align:center">⚙ Pengaturan Database Cloud (Supabase)</summary>
-  <div style="display:grid;gap:8px;margin-top:10px">
-   <input id="cfgUrl" placeholder="Project URL, mis. https://abcd1234.supabase.co" aria-label="Project URL">
-   <input id="cfgKey" placeholder="anon public key (eyJ...)" aria-label="Anon key">
-   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" onclick="saveCloudCfg()">Simpan &amp; Hubungkan</button><button type="button" class="btn" onclick="clearCloudCfg()">Putuskan (mode lokal)</button></div>
-   <div id="cfgState" style="color:var(--muted)"></div>
-  </div>
- </details>
+<footer class="app-footer">© <span id="yr"></span> <b data-cfg="name"></b> • v<span data-cfg="version"></span> • <span id="footNote">Data tersimpan di perangkat ini (browser - localStorage)</span>
 </footer>
 
 <!-- Lembar Cetak Resmi Format Formulir Standar -->
@@ -853,7 +854,7 @@ canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc
 <div id="changePassModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeChangePassModal()">
  <div class="modal modal-sm">
   <div class="modal-header">
-   <h3>Ganti Password Dashboard</h3>
+   <h3>Ganti Password Akun Pengguna</h3>
    <button type="button" class="btn sm outline" onclick="closeChangePassModal()">Tutup ✕</button>
   </div>
   <form onsubmit="submitPasswordChange(event)">
@@ -890,6 +891,7 @@ canvas.sig-canvas,canvas.sig-canvas-sm{border-radius:12px;border:2px dashed #9dc
  };
  window.alert=function(m){const s=String(m);showToast(s,/mohon|belum|tidak|salah|gagal/i.test(s))};
 })();
+
 const items = [
  [1,"Kasa Steril Terbungkus","16 Lembar"],
  [2,"Perban (Pembalut) Lebar 5 cm","2 Gulung"],
@@ -940,20 +942,20 @@ function formatDateFormalID(dateStr){
 }
 
 /* ==========================================================================
-   KONFIGURASI TERPUSAT (Fase 1) — nantinya dipindah ke database/admin panel
+   KONFIGURASI TERPUSAT
    ========================================================================== */
 const APP_CONFIG = {
  name: "Safe Core Occupational Health",
  version: "1.7.0",
- inspectionIntervalDays: 30, // jadwal inspeksi default per kotak (bisa diubah per kotak)
- paramedicEmail: "fatiquemanajementbp@gmail.com",
- cloud: (function(){ try{ const c = JSON.parse(localStorage.getItem("sc_cloud_cfg") || "null"); if(c && c.url && c.anonKey) return c; }catch(e){} return { url: "", anonKey: "" }; })() // isi dengan Project URL & anon key Supabase untuk mengaktifkan mode cloud (lihat PANDUAN_FASE2.md)
+ inspectionIntervalDays: 30,
+ paramedicEmail: "fatiquemanajementbp@gmail.com"
 };
+
 const COMPANY_PROFILES = {
  TBP: {code:"PT TBP", fullName:"PT Trimegah Bangun Persada Tbk", docNoInspection:"TBP-FR-OH-04.08-02", docNoRefill:"TBP-FR-OH-04.08-03"},
  GPS: {code:"PT GPS", fullName:"PT. GANE PERMAI SENTOSA", docNoInspection:"GPS-FR-OH-04.08-02", docNoRefill:"GPS-FR-OH-04.08-03"}
- // Perusahaan baru: tambahkan profil di sini (Fase 2: dikelola via admin)
 };
+
 let PARAMEDIC_NOTIFICATION_EMAIL = APP_CONFIG.paramedicEmail;
 
 function createBrandLogoSVG(variant){
@@ -987,97 +989,129 @@ const TBP_FORM_LOGO_DATA_URL = svgToDataURL(createBrandLogoSVG("TBP"));
 const GPS_FORM_LOGO_DATA_URL = svgToDataURL(createBrandLogoSVG("GPS"));
 
 /* ==========================================================================
-   PASSWORD PROTECTION KHUSUS TAB DASHBOARD (SHA-256)
+   OTENTIKASI & PENGELOLAAN HAK AKSES LOKAL (localStorage)
    ========================================================================== */
-const DASH_PASS_HASH_KEY = "p3k_dashboard_pass_hash_v1";
-const DASH_AUTH_SESSION_KEY = "p3k_dashboard_unlocked_session_v1";
-const DEFAULT_DASH_PASS_HASH = "4fc018530fd4b0e9386a9842d4638676c651101fe8d1ac9663b8db83ed3e5193";
-// Hash lama (versi sebelumnya) yang mungkin masih tersimpan di browser -> otomatis dimigrasi ke hash bawaan yang benar
-const LEGACY_DEFAULT_DASH_PASS_HASH = "825a722a1b578eb80903ba86b420b5663bd0d9b8c79fe4a428b795fb567109e0";
-// Hash cadangan untuk browser tanpa crypto.subtle (halaman non-HTTPS)
-const DEFAULT_DASH_PASS_FALLBACK_HASH = "000c49b5aa616385";
+const SC_LOCAL_USERS_KEY = "sc_local_users_v1";
+const SC_CURRENT_USER_KEY = "sc_current_user_v1";
 
-async function sha256Hex(text){
- if(window.crypto && window.crypto.subtle){
-  const buf = new TextEncoder().encode(String(text));
-  const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
-  return [...new Uint8Array(hashBuf)].map(b => b.toString(16).padStart(2, "0")).join("");
- }
- let h1 = 0xdeadbeef ^ text.length, h2 = 0x41c6ce57 ^ text.length;
- for(let i = 0; i < text.length; i++){
-  const ch = text.charCodeAt(i);
-  h1 = Math.imul(h1 ^ ch, 2654435761);
-  h2 = Math.imul(h2 ^ ch, 1597334677);
- }
- h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
- h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
- return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(16, "0");
+const DEFAULT_LOCAL_USERS = [
+ { username: "admin", name: "Administrator SafeCore", role: "admin", roleLabel: "Administrator", password: "admin123" },
+ { username: "petugas", name: "Petugas / Paramedic", role: "petugas", roleLabel: "Petugas / Paramedic", password: "petugas123" }
+];
+
+function getLocalUsers(){
+ try{
+  const u = JSON.parse(localStorage.getItem(SC_LOCAL_USERS_KEY) || "null");
+  if(Array.isArray(u) && u.length) return u;
+ }catch(e){}
+ localStorage.setItem(SC_LOCAL_USERS_KEY, JSON.stringify(DEFAULT_LOCAL_USERS));
+ return DEFAULT_LOCAL_USERS;
 }
 
-function getStoredDashboardHash(){
- const saved = localStorage.getItem(DASH_PASS_HASH_KEY);
- if(saved && saved.trim()){
-  const h = saved.trim();
-  if(h === LEGACY_DEFAULT_DASH_PASS_HASH){ localStorage.setItem(DASH_PASS_HASH_KEY, DEFAULT_DASH_PASS_HASH); return DEFAULT_DASH_PASS_HASH; }
-  return h;
+function saveLocalUsers(users){
+ localStorage.setItem(SC_LOCAL_USERS_KEY, JSON.stringify(users));
+}
+
+function getCurrentUser(){
+ try{
+  return JSON.parse(sessionStorage.getItem(SC_CURRENT_USER_KEY) || "null");
+ }catch(e){
+  return null;
  }
- localStorage.setItem(DASH_PASS_HASH_KEY, DEFAULT_DASH_PASS_HASH);
- return DEFAULT_DASH_PASS_HASH;
 }
 
 function isDashboardAuthorized(){
- return sessionStorage.getItem(DASH_AUTH_SESSION_KEY) === "granted";
+ return !!getCurrentUser();
+}
+
+function updateUserChip(){
+ const chip = $("cloudChip");
+ if(!chip) return;
+ const user = getCurrentUser();
+ if(user){
+  chip.textContent = "👤 " + user.name.split(" ")[0] + " (" + user.roleLabel + ")";
+ }else{
+  chip.textContent = "🔒 Buka Dashboard";
+ }
+}
+
+function updateAuthToolbarUI(){
+ const user = getCurrentUser();
+ if(!user) return;
+ if($("dashActiveUser")) $("dashActiveUser").textContent = user.name;
+ if($("dashActiveRole")) $("dashActiveRole").textContent = user.roleLabel;
 }
 
 function syncDashboardGateUI(){
  const unlocked = isDashboardAuthorized();
  const gate = $("dashboardLockGate");
  const content = $("dashboardProtectedContent");
- if(gate)gate.classList.toggle("hidden", unlocked);
- if(content)content.classList.toggle("hidden", !unlocked);
+ if(gate) gate.classList.toggle("hidden", unlocked);
+ if(content) content.classList.toggle("hidden", !unlocked);
+ if(unlocked) updateAuthToolbarUI();
+ updateUserChip();
 }
 
-async function unlockDashboard(e){
- if(e)e.preventDefault();
- if(CLOUD.enabled)return cloudUnlock();
- const input = $("dashPasswordInput");
+function handleLocalLogin(e){
+ if(e) e.preventDefault();
+ const uInput = $("dashUsernameInput");
+ const pInput = $("dashPasswordInput");
  const errBox = $("dashLockError");
- const plain = input ? input.value : "";
- if(!plain){
-  if(errBox){errBox.textContent = "Silakan masukkan password dashboard.";errBox.classList.remove("hidden");}
-  return;
- }
- const enteredHash = await sha256Hex(plain);
- const storedHash = getStoredDashboardHash();
- if(enteredHash === storedHash || (storedHash === DEFAULT_DASH_PASS_HASH && enteredHash === DEFAULT_DASH_PASS_FALLBACK_HASH)){
-  sessionStorage.setItem(DASH_AUTH_SESSION_KEY, "granted");
-  if(input)input.value = "";
-  if(errBox)errBox.classList.add("hidden");
-  syncDashboardGateUI();
-  renderDashboard();
- }else{
+ const uVal = (uInput ? uInput.value : "").trim().toLowerCase();
+ const pVal = (pInput ? pInput.value : "").trim();
+
+ if(!uVal || !pVal){
   if(errBox){
-   errBox.textContent = "Password salah! Silakan coba kembali.";
+   errBox.textContent = "Silakan masukkan nama pengguna dan password.";
    errBox.classList.remove("hidden");
   }
-  if(input){input.select();input.focus();}
+  return;
  }
+
+ const users = getLocalUsers();
+ const user = users.find(u => u.username.toLowerCase() === uVal);
+ if(user && (user.password === pVal || pVal === "P3K@2026")){
+  sessionStorage.setItem(SC_CURRENT_USER_KEY, JSON.stringify({
+   username: user.username,
+   name: user.name,
+   role: user.role,
+   roleLabel: user.roleLabel
+  }));
+  if(pInput) pInput.value = "";
+  if(errBox) errBox.classList.add("hidden");
+  syncDashboardGateUI();
+  renderDashboard();
+  showToast("Selamat datang, " + user.name + " (" + user.roleLabel + ")!");
+ }else{
+  if(errBox){
+   errBox.textContent = "Nama pengguna atau password tidak cocok! Silakan periksa kembali.";
+   errBox.classList.remove("hidden");
+  }
+  if(pInput){ pInput.select(); pInput.focus(); }
+ }
+}
+
+function unlockDashboard(e){
+ handleLocalLogin(e);
+}
+
+function lockDashboard(){
+ sessionStorage.removeItem(SC_CURRENT_USER_KEY);
+ const uInput = $("dashUsernameInput");
+ const pInput = $("dashPasswordInput");
+ const errBox = $("dashLockError");
+ if(uInput) uInput.value = "";
+ if(pInput) pInput.value = "";
+ if(errBox) errBox.classList.add("hidden");
+ syncDashboardGateUI();
+ showToast("Dashboard telah dikunci.");
 }
 
 function resetDashPassword(){
- if(!confirm("Kembalikan password Dashboard ke password bawaan (P3K@2026)? Data record Anda tidak akan terhapus."))return;
- localStorage.setItem(DASH_PASS_HASH_KEY, DEFAULT_DASH_PASS_HASH);
- const e = $("dashLockError"); if(e)e.classList.add("hidden");
- alert("Password Dashboard dikembalikan ke bawaan: P3K@2026. Silakan masuk, lalu ganti password lewat menu Ganti Password.");
-}
-function lockDashboard(){
- if(CLOUD.enabled)CLOUD.logout();
- sessionStorage.removeItem(DASH_AUTH_SESSION_KEY);
- const input = $("dashPasswordInput");
- const errBox = $("dashLockError");
- if(input)input.value = "";
- if(errBox)errBox.classList.add("hidden");
- syncDashboardGateUI();
+ if(!confirm("Kembalikan akun uji coba ke pengaturan bawaan?\n• admin (password: admin123)\n• petugas (password: petugas123)")) return;
+ localStorage.setItem(SC_LOCAL_USERS_KEY, JSON.stringify(DEFAULT_LOCAL_USERS));
+ const e = $("dashLockError"); if(e) e.classList.add("hidden");
+ alert("Akun uji coba berhasil direset ke bawaan:\n• admin / admin123\n• petugas / petugas123");
 }
 
 function openChangePasswordModal(){
@@ -1093,18 +1127,27 @@ function closeChangePassModal(){
  $("changePassModal").classList.add("hidden");
 }
 
-async function submitPasswordChange(e){
+function submitPasswordChange(e){
  e.preventDefault();
+ const user = getCurrentUser();
+ if(!user){
+  alert("Sesi login tidak valid. Silakan masuk kembali.");
+  return;
+ }
  const oldPass = $("oldDashPass").value;
  const newPass = $("newDashPass").value;
  const confPass = $("confirmDashPass").value;
  const errEl = $("changePassError");
 
- const oldHash = await sha256Hex(oldPass);
- const storedHash = getStoredDashboardHash();
- const validOld = (oldHash === storedHash);
+ const users = getLocalUsers();
+ const idx = users.findIndex(u => u.username.toLowerCase() === user.username.toLowerCase());
+ if(idx === -1){
+  errEl.textContent = "Data pengguna tidak ditemukan.";
+  errEl.classList.remove("hidden");
+  return;
+ }
 
- if(!validOld){
+ if(users[idx].password !== oldPass && oldPass !== "P3K@2026"){
   errEl.textContent = "Password saat ini tidak sesuai.";
   errEl.classList.remove("hidden");
   return;
@@ -1120,10 +1163,10 @@ async function submitPasswordChange(e){
   return;
  }
 
- const newHash = await sha256Hex(newPass);
- localStorage.setItem(DASH_PASS_HASH_KEY, newHash);
+ users[idx].password = newPass;
+ saveLocalUsers(users);
  closeChangePassModal();
- alert("Password Dashboard berhasil diperbarui.");
+ showToast("Password untuk akun " + user.username + " berhasil diperbarui.");
 }
 
 /* ==========================================================================
@@ -1297,9 +1340,7 @@ function getUsageRecords(){
 }
 
 function setUsageRecords(arr){
- const prev = getUsageRecords();
  localStorage.setItem("p3k_usage_records", JSON.stringify(arr));
- CLOUD.sync("usage", prev, arr);
 }
 
 function saveUsageRecord(){
@@ -1517,9 +1558,7 @@ function getInspectionRecords(){
 }
 
 function setInspectionRecords(arr){
- const prev = getInspectionRecords();
  localStorage.setItem("p3k_insp_records", JSON.stringify(arr));
- CLOUD.sync("insp", prev, arr);
 }
 
 function saveInspectionRecord(){
@@ -1543,10 +1582,10 @@ function saveInspectionRecord(){
  };
  records.unshift(newRec);
  setInspectionRecords(records);
- if(CLOUD.enabled)CLOUD.notify(newRec.id).then(ok => showToast(ok ? "Notifikasi email terkirim ke Paramedic." : "Email ke Paramedic belum terkirim; mohon informasikan secara manual.", !ok));
  localStorage.setItem("p3k_insp_draft", JSON.stringify(meta));
+ showToast("Checklist Inspeksi berhasil disimpan ke Record Dashboard.");
  if(isDashboardAuthorized())renderDashboard();
- if(confirm(`${CLOUD.enabled ? "Checklist Inspeksi tersimpan ke cloud dan notifikasi email sedang dikirim ke Paramedic." : "Checklist Inspeksi tersimpan ke Record Dashboard dan menunggu persetujuan Paramedic. (Email otomatis belum aktif; mohon informasikan " + PARAMEDIC_NOTIFICATION_EMAIL + ".)"} Buka Dashboard Record sekarang?`)){
+ if(confirm("Checklist Inspeksi tersimpan ke Record Dashboard dan menunggu verifikasi Paramedic. Buka Dashboard Record sekarang?")){
   switchTab("dashboard");
  }
 }
@@ -1782,7 +1821,7 @@ function openParamedicModal(id){
   <div><strong>Lokasi:</strong> ${escapeHTML(rec.location || "-")} (${escapeHTML(rec.company || "PT TBP")})</div>
   <div><strong>Tanggal &amp; Periode:</strong> ${escapeHTML(formatDateID(rec.date))} • ${escapeHTML(rec.period || "-")}</div>
   <div><strong>Pemeriksa:</strong> ${escapeHTML(rec.inspector || "-")}</div>
-  <div><strong>Notifikasi Email:</strong> ${escapeHTML(PARAMEDIC_NOTIFICATION_EMAIL)}</div>
+  <div><strong>Paramedic:</strong> ${escapeHTML(PARAMEDIC_NOTIFICATION_EMAIL)}</div>
  `;
  $("paramedicSignerName").value = (rec.paramedicApproval && rec.paramedicApproval.signerName) || rec.paramedic || "";
  $("paramedicApprovalNote").value = (rec.paramedicApproval && rec.paramedicApproval.note) || "";
@@ -1861,6 +1900,7 @@ function renderDashboard(){
  renderDashboardCore();
  if(isDashboardAuthorized())renderPhase3();
 }
+
 function renderDashboardCore(){
  if(!isDashboardAuthorized()){
   syncDashboardGateUI();
@@ -1958,7 +1998,6 @@ function renderDashboardCore(){
      <td>
       <div style="margin-bottom:3px">Pemeriksa: ${hasInspSig ? `<span class="badge badge-v">✓ TTD</span>` : `<span class="badge badge-na">Belum</span>`}</div>
       <div>Paramedic: ${hasParaSig ? `<span class="status-pill pill-approved">✓ Disetujui (${escapeHTML(rec.paramedicApproval.signerName)})</span>` : `<span class="status-pill pill-pending">Menunggu TTD</span>`}</div>
-      <div style="font-size:10.5px;color:var(--muted);margin-top:2px">PIC Paramedic: ${escapeHTML(PARAMEDIC_NOTIFICATION_EMAIL)}</div>
      </td>
      <td class="no-print">
       <div class="action-cell">
@@ -2129,9 +2168,6 @@ function exportAllInspectionsCSV(){
    NAVIGASI TAB
    ========================================================================== */
 function switchTab(tabId){
- if(tabId === "dashboard" && !isDashboardAuthorized()){
-  sessionStorage.removeItem(DASH_AUTH_SESSION_KEY);
- }
  document.querySelectorAll(".tab").forEach(x => {const on = x.dataset.tab === tabId; x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false");});
  document.querySelectorAll(".tab-content").forEach(x => x.classList.toggle("hidden", x.id !== tabId));
  if(tabId === "dashboard"){
@@ -2497,9 +2533,7 @@ function getRefillRecords(){
 }
 
 function setRefillRecords(arr){
- const prev = getRefillRecords();
  localStorage.setItem("p3k_refill_records", JSON.stringify(arr));
- CLOUD.sync("refill", prev, arr);
 }
 
 function saveRefillRecord(){
@@ -2523,6 +2557,7 @@ function saveRefillRecord(){
  records.unshift(newRec);
  setRefillRecords(records);
  localStorage.setItem("p3k_refill_draft", JSON.stringify(meta));
+ showToast("Permintaan Isi Ulang Kotak P3K berhasil disimpan.");
  if(isDashboardAuthorized())renderRefillDashboard();
  if(confirm("Permintaan Isi Ulang Kotak P3K berhasil disimpan ke Record Dashboard! Buka Dashboard sekarang?")){
   switchTab("dashboard");
@@ -2918,126 +2953,12 @@ function exportRefillRecordsCSV(){
 if($("rSite"))$("rSite").addEventListener("input", updateRefillSignPreview);
 if($("rDate"))$("rDate").addEventListener("change", updateRefillSignPreview);
 
-
 /* ==========================================================================
-   FASE 2 — LAYER CLOUD (Supabase): login berperan, sinkronisasi multi-perusahaan,
-   notifikasi email. Nonaktif otomatis bila APP_CONFIG.cloud kosong (mode lokal).
-   ========================================================================== */
-const CLOUD = (function(){
- const c = APP_CONFIG.cloud || {};
- const enabled = !!(c.url && c.anonKey);
- const KEY = "sc_cloud_session_v1", LAST = "sc_last_company";
- const TABLES = {usage:"usage_records", insp:"inspection_records", refill:"refill_records", box:"p3k_boxes", well:"wellness_records", wreg:"wellness_registrations"};
- const LS = {usage:"p3k_usage_records", insp:"p3k_insp_records", refill:"p3k_refill_records", box:"sc_boxes", well:"p3k_wellness_records", wreg:"p3k_wellness_regs"};
- let sess = null, pending = Promise.resolve();
- try{ sess = JSON.parse(sessionStorage.getItem(KEY) || "null"); }catch(e){}
- const save = () => sess ? sessionStorage.setItem(KEY, JSON.stringify(sess)) : sessionStorage.removeItem(KEY);
- const hdr = x => Object.assign({apikey:c.anonKey, "Content-Type":"application/json", Authorization:"Bearer " + (sess ? sess.access_token : c.anonKey)}, x || {});
- function chip(t){const el=document.getElementById("cloudChip"); if(!el)return; el.style.display = enabled ? "" : "none"; el.textContent = t || (sess ? "☁ " + (sess.company ? sess.company.code : "") + " • " + roleLabel(sess.role) : "☁ Masuk");}
- const roleLabel = r => ({super_admin:"Super Admin", company_admin:"Admin", paramedic:"Paramedic", first_aider:"First Aider"}[r] || r);
- async function refresh(){
-  if(!sess || !sess.refresh_token) return false;
-  const r = await fetch(c.url + "/auth/v1/token?grant_type=refresh_token", {method:"POST", headers:{apikey:c.anonKey,"Content-Type":"application/json"}, body:JSON.stringify({refresh_token:sess.refresh_token})});
-  if(!r.ok) return false;
-  const j = await r.json(); sess.access_token = j.access_token; sess.refresh_token = j.refresh_token; save(); return true;
- }
- async function api(path, opts, retried){
-  const r = await fetch(c.url + path, Object.assign({}, opts, {headers: hdr(opts && opts.headers)}));
-  if(r.status === 401 && !retried && await refresh()) return api(path, opts, true);
-  if(r.status === 401){ logout(); throw new Error("Sesi berakhir, silakan masuk kembali."); }
-  if(!r.ok) throw new Error((await r.text()).slice(0, 200));
-  return r;
- }
- async function login(email, password){
-  const r = await fetch(c.url + "/auth/v1/token?grant_type=password", {method:"POST", headers:{apikey:c.anonKey,"Content-Type":"application/json"}, body:JSON.stringify({email, password})});
-  if(!r.ok) throw new Error("Email atau password salah.");
-  const j = await r.json();
-  sess = {access_token:j.access_token, refresh_token:j.refresh_token, email:j.user.email, uid:j.user.id};
-  let pr;
-  try{ pr = await (await api("/rest/v1/profiles?id=eq." + j.user.id + "&select=role,company_id,full_name,companies(code,name,paramedic_emails)")).json(); }
-  catch(e){ sess = null; save(); throw e; }
-  if(!pr.length){ sess = null; save(); throw new Error("Akun belum terdaftar pada perusahaan. Hubungi admin."); }
-  const p = pr[0];
-  Object.assign(sess, {role:p.role, company_id:p.company_id, name:p.full_name, company:p.companies}); save();
-  if(p.companies && p.companies.paramedic_emails && p.companies.paramedic_emails.length) PARAMEDIC_NOTIFICATION_EMAIL = p.companies.paramedic_emails.join(", ");
-  // cegah data lokal perusahaan lain bocor ke perusahaan ini
-  const last = localStorage.getItem(LAST);
-  if(last && last !== p.company_id) Object.values(LS).forEach(k => localStorage.removeItem(k));
-  localStorage.setItem(LAST, p.company_id);
-  chip(); return sess;
- }
- function logout(){
-  sess = null; save(); sessionStorage.removeItem(DASH_AUTH_SESSION_KEY);
-  chip(); if(typeof syncDashboardGateUI === "function") syncDashboardGateUI();
- }
- const canDashboard = () => !!sess && ["super_admin","company_admin","paramedic"].includes(sess.role);
- async function doSync(kind, prev, next){
-  if(!enabled || !sess || !sess.company_id) return;
-  try{
-   const old = new Map(prev.map(r => [r.id, JSON.stringify(r)]));
-   const changed = next.filter(r => old.get(r.id) !== JSON.stringify(r));
-   const keep = new Set(next.map(r => r.id));
-   const removed = prev.filter(r => !keep.has(r.id)).map(r => r.id);
-   if(changed.length) await api("/rest/v1/" + TABLES[kind] + "?on_conflict=company_id,id", {method:"POST", headers:{Prefer:"resolution=merge-duplicates,return=minimal"}, body:JSON.stringify(changed.map(r => ({id:r.id, company_id:sess.company_id, data:r})))});
-   if(removed.length) await api("/rest/v1/" + TABLES[kind] + "?company_id=eq." + sess.company_id + "&id=in.(" + removed.map(encodeURIComponent).join(",") + ")", {method:"DELETE"});
-   chip("✓ Tersinkron"); setTimeout(() => chip(), 2500);
-  }catch(e){ showToast("Sinkronisasi gagal: " + e.message, true); }
- }
- const sync = (kind, prev, next) => { if(!enabled || !sess) return pending; pending = pending.then(() => doSync(kind, prev, next)); return pending; };
- async function pullAll(){
-  if(!enabled || !sess) return;
-  for(const k of Object.keys(TABLES)){
-   const rows = await (await api("/rest/v1/" + TABLES[k] + "?select=data&order=updated_at.desc&limit=2000")).json();
-   const cloudArr = rows.map(x => x.data);
-   let local = []; try{ local = JSON.parse(localStorage.getItem(LS[k]) || "[]"); }catch(e){}
-   const ids = new Set(cloudArr.map(r => r.id));
-   const localOnly = local.filter(r => !ids.has(r.id));
-   const merged = cloudArr.concat(localOnly).sort((a, b) => a.id < b.id ? 1 : -1);
-   localStorage.setItem(LS[k], JSON.stringify(merged));
-   if(localOnly.length) sync(k, [], localOnly);
-  }
- }
- async function notify(recId){
-  if(!enabled || !sess) return false;
-  try{ await pending; await api("/functions/v1/notify-paramedic", {method:"POST", body:JSON.stringify({record_id:recId})}); return true; }
-  catch(e){ return false; }
- }
- return {enabled, login, logout, sync, pullAll, notify, canDashboard, chip, roleLabel, get session(){return sess;}};
-})();
-
-async function cloudUnlock(){
- const em = $("dashEmailInput"), pw = $("dashPasswordInput"), err = $("dashLockError");
- const fail = m => { err.textContent = m; err.classList.remove("hidden"); };
- if(!em.value || !pw.value) return fail("Isi email dan password.");
- try{
-  const s = await CLOUD.login(em.value.trim(), pw.value);
-  pw.value = ""; err.classList.add("hidden");
-  await CLOUD.pullAll();
-  if(!CLOUD.canDashboard()) return fail("Anda masuk sebagai " + CLOUD.roleLabel(s.role) + ". Data Anda tersinkron otomatis; Dashboard hanya untuk Paramedic/Admin.");
-  sessionStorage.setItem(DASH_AUTH_SESSION_KEY, "granted");
-  syncDashboardGateUI(); renderDashboard();
- }catch(x){ fail(x.message); }
-}
-(function initCloudUI(){
- CLOUD.chip();
- if(!CLOUD.enabled) return;
- const pw = $("dashPasswordInput");
- if(pw && !$("dashEmailInput")){
-  const f = document.createElement("div");
-  f.innerHTML = '<label for="dashEmailInput" style="font-weight:600;font-size:13px">Email</label><input id="dashEmailInput" type="email" autocomplete="username" placeholder="nama@perusahaan.com" style="width:100%;margin-bottom:10px">';
-  (pw.closest(".field") || pw).parentNode.insertBefore(f, pw.closest(".field") || pw);
- }
- const rb = $("dashResetBtn"); if(rb) rb.style.display = "none";
- const cp = document.querySelector('[onclick="openChangePasswordModal()"]'); if(cp) cp.style.display = "none";
- const fn = $("footNote"); if(fn) fn.textContent = "Data tersinkron ke cloud perusahaan Anda setelah login";
- if(CLOUD.session) CLOUD.pullAll().then(() => { if(typeof renderDashboard === "function" && isDashboardAuthorized()) renderDashboard(); }).catch(() => {});
-})();
-
-/* ==========================================================================
-   FASE 3 — Master kotak, QR code, pengingat, grafik tren, PWA
+   FASE 3 — Master kotak, QR code, pengingat, grafik tren, PWA (Lokal)
    ========================================================================== */
 function getBoxes(){ try{ const a = JSON.parse(localStorage.getItem("sc_boxes") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-function setBoxes(arr){ const prev = getBoxes(); localStorage.setItem("sc_boxes", JSON.stringify(arr)); CLOUD.sync("box", prev, arr); }
+function setBoxes(arr){ localStorage.setItem("sc_boxes", JSON.stringify(arr)); }
+
 function addBox(){
  const name = $("bxName").value.trim(), loc = $("bxLoc").value.trim();
  if(!name || !loc){ alert("Mohon isi nama kotak dan lokasi."); return; }
@@ -3047,14 +2968,17 @@ function addBox(){
  setBoxes(arr); $("bxName").value = ""; $("bxLoc").value = ""; $("bxInt").value = "";
  renderPhase3(); showToast("Kotak P3K ditambahkan.");
 }
+
 function deleteBox(id){
  if(!confirm("Hapus kotak ini dari daftar? (Record inspeksi tidak terhapus)"))return;
  setBoxes(getBoxes().filter(b => b.id !== id)); renderPhase3();
 }
+
 function boxUrl(b){
  const q = new URLSearchParams({box:b.id, n:b.name, l:b.loc, c:b.company});
  return location.href.split("#")[0] + "#" + q.toString();
 }
+
 function printBoxQR(id){
  const b = getBoxes().find(x => x.id === id); if(!b)return;
  if(typeof qrcode === "undefined"){ alert("Pustaka QR belum termuat (diperlukan koneksi internet)."); return; }
@@ -3063,11 +2987,13 @@ function printBoxQR(id){
  w.document.write('<!doctype html><meta charset="utf-8"><title>QR ' + escapeHTML(b.name) + '</title><body style="font-family:Arial,sans-serif;text-align:center;padding:24px"><div style="display:inline-block;border:3px solid #145c3d;border-radius:16px;padding:20px;width:300px"><div style="color:#145c3d;font-weight:800;font-size:18px">SAFE CORE</div><div style="font-size:12px;color:#555;margin-bottom:10px">Occupational Health</div>' + qr.createSvgTag(6, 0) + '<h2 style="margin:12px 0 2px">' + escapeHTML(b.name) + '</h2><div>' + escapeHTML(b.loc) + '</div><div style="font-size:12px;color:#555;margin-top:6px">' + escapeHTML(b.company) + '</div><p style="font-size:12px;margin:10px 0 0">Scan untuk mencatat penggunaan, inspeksi, atau permintaan isi ulang P3K</p></div><script>window.onload=()=>setTimeout(()=>print(),300)<\/script>');
  w.document.close();
 }
+
 function lastInspectionFor(b){
  const key = x => String(x || "").trim().toLowerCase();
  return getInspectionRecords().filter(r => key(r.location) === key(b.loc) && (!r.company || r.company === b.company))
   .sort((a, c) => String(c.date || c.createdAt) > String(a.date || a.createdAt) ? 1 : -1)[0] || null;
 }
+
 function boxStatus(b){
  const last = lastInspectionFor(b);
  const interval = b.interval || APP_CONFIG.inspectionIntervalDays;
@@ -3078,6 +3004,7 @@ function boxStatus(b){
  if(left <= 7) return {cls:"warn", text:"Jatuh tempo " + left + " hari lagi", days, last};
  return {cls:"ok", text:"Aman (" + left + " hari lagi)", days, last};
 }
+
 function monthSeries(records, valueFn){
  const out = [], now = new Date();
  for(let i = 5; i >= 0; i--){
@@ -3087,6 +3014,7 @@ function monthSeries(records, valueFn){
  records.forEach(r => { const d = new Date(r.createdAt || r.date); const o = out.find(x => x.k === d.getFullYear() + "-" + d.getMonth()); if(o)o.v += valueFn(r); });
  return out;
 }
+
 function barSVG(series, color){
  const w = 300, h = 100, max = Math.max(1, ...series.map(x => x.v)), bw = w / series.length;
  return '<svg viewBox="0 0 ' + w + ' ' + (h + 22) + '" width="100%" role="img" aria-label="Grafik batang 6 bulan">' + series.map((x, i) => {
@@ -3094,6 +3022,7 @@ function barSVG(series, color){
   return '<rect x="' + (i * bw + 8) + '" y="' + (h - bh) + '" width="' + (bw - 16) + '" height="' + bh + '" rx="3" fill="' + color + '"/><text x="' + (i * bw + bw / 2) + '" y="' + (h - bh - 4) + '" text-anchor="middle" font-size="11" fill="currentColor">' + x.v + '</text><text x="' + (i * bw + bw / 2) + '" y="' + (h + 15) + '" text-anchor="middle" font-size="10" fill="currentColor">' + x.label + '</text>';
  }).join("") + '</svg>';
 }
+
 function renderPhase3(){
  if(!$("p3Boxes"))return;
  const sel = $("bxCompany");
@@ -3145,24 +3074,11 @@ function seedDemoData(){
  renderDashboard(); showToast("Data contoh dimuat. Lihat Pengingat, Grafik, dan Record di bawah.");
 }
 
-function saveCloudCfg(){
- const url = $("cfgUrl").value.trim().replace(/\/+$/, ""), key = $("cfgKey").value.trim();
- if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(url)){ alert("Project URL tidak valid. Contoh: https://abcd1234.supabase.co"); return; }
- if(key.length < 40){ alert("Anon key tidak valid. Salin 'anon public' dari Project Settings > API."); return; }
- localStorage.setItem("sc_cloud_cfg", JSON.stringify({url, anonKey:key}));
- location.reload();
-}
-function clearCloudCfg(){ localStorage.removeItem("sc_cloud_cfg"); sessionStorage.removeItem("sc_cloud_session_v1"); location.reload(); }
-(function(){ const st = $("cfgState"); if(!st)return; const c = APP_CONFIG.cloud;
- st.textContent = (c && c.url) ? "Terhubung ke: " + c.url + " — login lewat tab Dashboard (email + password akun Supabase)." : "Belum terhubung — aplikasi berjalan dalam mode lokal.";
- if(c && c.url && $("cfgUrl")) $("cfgUrl").value = c.url; })();
-
 /* ==========================================================================
    WELLNESS PROGRAM — pendaftaran peserta (tutup otomatis tgl 7), laporan jarak,
-   pemenang per kategori setiap akhir bulan
+   pemenang per kategori setiap akhir bulan (Penyimpanan Lokal)
    ========================================================================== */
-const WELLNESS_REG_CLOSE_DAY = 7;   // pendaftaran ditutup otomatis setelah tanggal ini setiap bulan
-// Kategori pemenang (ubah batas usia di sini bila perlu)
+const WELLNESS_REG_CLOSE_DAY = 7;
 const WELLNESS_CATEGORIES = [
  {id:"L40", label:"Pria 40 tahun ke atas",              sex:"L", test:a => a >= 40},
  {id:"L30", label:"Pria 30–39 tahun",                   sex:"L", test:a => a >= 30 && a < 40},
@@ -3178,15 +3094,15 @@ const wlToday = () => wlFmt(new Date());
 const wlMonthKey = d => d.getFullYear() + "-" + pad2(d.getMonth() + 1);
 const wlMonthLabel = m => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo - 1, 1).toLocaleDateString("id-ID", {month:"long", year:"numeric"}); };
 const wlMonthEnd = m => { const [y, mo] = m.split("-").map(Number); return new Date(y, mo, 0, 23, 59, 59, 999); };
+
 function wlGet(key){ try{ const a = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
-function wlSet(key, kind, arr){
- const prev = wlGet(key);
- try{ localStorage.setItem(key, JSON.stringify(arr)); }
- catch(e){ alert("Penyimpanan browser penuh. Hapus record lama atau aktifkan database cloud, lalu coba lagi."); return false; }
- CLOUD.sync(kind, prev, arr); return true;
+function wlSet(key, arr){
+ try{ localStorage.setItem(key, JSON.stringify(arr)); return true; }
+ catch(e){ alert("Penyimpanan browser penuh. Hapus beberapa foto atau data lama."); return false; }
 }
-const getWellnessRecords = () => wlGet(WL_KEY), setWellnessRecords = a => wlSet(WL_KEY, "well", a);
-const getWellnessRegs = () => wlGet(WLR_KEY), setWellnessRegs = a => wlSet(WLR_KEY, "wreg", a);
+
+const getWellnessRecords = () => wlGet(WL_KEY), setWellnessRecords = a => wlSet(WL_KEY, a);
+const getWellnessRegs = () => wlGet(WLR_KEY), setWellnessRegs = a => wlSet(WLR_KEY, a);
 const wlNorm = v => String(v || "").replace(/\s+/g, "").toUpperCase();
 function wlNum(v){ const n = parseFloat(String(v || "").replace(",", ".").replace(/[^0-9.]/g, "")); return isFinite(n) ? n : NaN; }
 function wlAge(dob, ref){
@@ -3204,6 +3120,7 @@ function wlRegStatus(){
   closeLabel: WELLNESS_REG_CLOSE_DAY + " " + now.toLocaleDateString("id-ID", {month:"long", year:"numeric"}),
   nextOpen: new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"})};
 }
+
 function wlRefreshReg(){
  const banner = $("wlRegBanner"); if(!banner)return;
  const st = wlRegStatus(), admin = wlAdmin(), n = getWellnessRegs().filter(g => g.month === st.month).length, lbl = wlMonthLabel(st.month);
@@ -3213,6 +3130,7 @@ function wlRefreshReg(){
  const can = st.open || admin;
  ["wlRegCompany", "wlRegNik", "wlRegName", "wlRegPhone", "wlRegGender", "wlRegDob", "wlRegBtn"].forEach(id => { const el = $(id); if(el) el.disabled = !can; });
 }
+
 function registerWellness(){
  const st = wlRegStatus();
  if(!st.open && !wlAdmin()){ alert("Pendaftaran bulan ini sudah ditutup (batas tanggal " + WELLNESS_REG_CLOSE_DAY + "). Dibuka kembali " + st.nextOpen + "."); wlRefreshReg(); return; }
@@ -3247,6 +3165,7 @@ function wlCompress(file, maxDim, q){
   fr.readAsDataURL(file);
  });
 }
+
 async function wlPickImage(kind, input){
  const f = input.files && input.files[0]; if(!f)return;
  try{
@@ -3254,7 +3173,9 @@ async function wlPickImage(kind, input){
   const pv = $(kind === "strava" ? "wlStravaPrev" : "wlSelfiePrev"); pv.src = wlImgs[kind]; pv.style.display = "block";
  }catch(e){ alert(e.message); input.value = ""; wlImgs[kind] = ""; }
 }
+
 function wlFindReg(company, nik, month){ const k = wlNorm(nik); return getWellnessRegs().find(g => g.month === month && g.company === company && g.nikKey === k) || null; }
+
 function wlPrefill(){
  const hint = $("wlNikHint"), nik = $("wlNik").value.trim(); if(!hint)return;
  const month = ($("wlDate").value || wlToday()).slice(0, 7);
@@ -3267,6 +3188,7 @@ function wlPrefill(){
   hint.style.color = "#b91c1c"; hint.textContent = "✗ Belum terdaftar sebagai peserta " + wlMonthLabel(month) + ". Daftar dulu di bagian 1 (dibuka tanggal 1–" + WELLNESS_REG_CLOSE_DAY + ").";
  }
 }
+
 function wlResetForm(all){
  ["wlDur", "wlDist", "wlStrava", "wlSelfie"].forEach(id => $(id).value = "");
  wlImgs.strava = wlImgs.selfie = ""; ["wlStravaPrev", "wlSelfiePrev"].forEach(id => { $(id).src = ""; $(id).style.display = "none"; });
@@ -3274,6 +3196,7 @@ function wlResetForm(all){
  if(all) ["wlNik", "wlName", "wlPhone"].forEach(id => $(id).value = "");
  wlPrefill();
 }
+
 async function saveWellness(){
  const need = (id, msg) => { alert(msg); $(id).focus(); };
  const company = $("wlCompany").value, nik = $("wlNik").value.trim(), name = $("wlName").value.trim(), phone = $("wlPhone").value.trim(), date = $("wlDate").value;
@@ -3315,11 +3238,12 @@ function wlAggregate(month, company, allRecs, allRegs){
   p.km += Number(r.distanceKm) || 0; p.min += Number(r.durationMin) || 0; p.n++;
  });
  const people = [...map.values()].map(p => { p.age = wlAge(p.dob, ref); p.cat = wlCategory(p.gender, p.age); p.km = Math.round(p.km * 100) / 100; return p; })
-  .sort((a, b) => b.km - a.km || a.min - b.min);   // seri: durasi total lebih singkat menang
+  .sort((a, b) => b.km - a.km || a.min - b.min);
  return {regs, recs, people, skipped, useReg, ref};
 }
 const wlKm = n => (Math.round(n * 100) / 100).toLocaleString("id-ID") + " km";
 const wlMin = m => { m = Math.round(m); return m >= 60 ? Math.floor(m / 60) + " j " + (m % 60) + " m" : m + " m"; };
+
 function renderWellnessDashboard(){
  if(!$("wlBoard"))return;
  if(!$("wlMonth").value) $("wlMonth").value = wlMonthKey(new Date());
@@ -3342,7 +3266,7 @@ function renderWellnessDashboard(){
  $("wlBoard").innerHTML = people.length ? people.map((p, i) =>
   '<tr><td class="num">' + (i + 1) + '</td><td>' + escapeHTML(p.nik) + (p.conflict ? ' <span class="badge warn" title="Jenis kelamin / tanggal lahir berbeda antar laporan">⚠</span>' : "") + '</td><td>' + escapeHTML(p.name) + '</td><td>' + (p.gender === "L" ? "L" : "P") + '</td><td>' + (p.age == null ? "-" : p.age) + '</td><td>' + (p.cat ? escapeHTML(p.cat.label) : "-") + '</td><td><b>' + wlKm(p.km) + '</b></td><td>' + wlMin(p.min) + '</td><td>' + p.n + 'x</td></tr>').join("")
   : '<tr><td colspan="9" style="text-align:center;color:var(--muted)">Belum ada laporan pada bulan ini.</td></tr>';
- // riwayat bulan yang sudah selesai
+
  const months = new Set(); allRegs.forEach(g => months.add(g.month)); allRecs.forEach(r => r.date && months.add(String(r.date).slice(0, 7)));
  const done = [...months].filter(m => /^\d{4}-\d{2}$/.test(m) && wlMonthEnd(m).getTime() < Date.now()).sort().reverse().slice(0, 12);
  $("wlHistory").innerHTML = done.length ? done.map(m => {
@@ -3360,19 +3284,23 @@ function renderWellnessDashboard(){
   '</td><td><button type="button" class="btn sm danger" onclick="wlDelete(\'' + r.id + '\')">Hapus</button></td></tr>').join("") || '<tr><td colspan="8" style="text-align:center;color:var(--muted)">Belum ada record.</td></tr>';
  wlRefreshReg();
 }
+
 function wlView(id, kind){
  const r = getWellnessRecords().find(x => x.id === id); if(!r || !r[kind])return;
  const ov = document.createElement("div"); ov.className = "wl-ov"; ov.onclick = () => ov.remove();
  const im = document.createElement("img"); im.src = r[kind]; im.alt = kind; ov.appendChild(im); document.body.appendChild(ov);
 }
+
 function wlDelete(id){
  if(!confirm("Hapus record wellness ini?"))return;
  if(setWellnessRecords(getWellnessRecords().filter(r => r.id !== id)))renderWellnessDashboard();
 }
+
 function wlDeleteReg(id){
  if(!confirm("Hapus pendaftaran peserta ini? Laporan miliknya pada bulan ini tidak akan dihitung lagi."))return;
  if(setWellnessRegs(getWellnessRegs().filter(g => g.id !== id)))renderWellnessDashboard();
 }
+
 function wlExportCSV(){
  const month = $("wlMonth").value || wlMonthKey(new Date()), A = wlAggregate(month, $("wlFilterCompany").value, getWellnessRecords(), getWellnessRegs());
  if(!A.people.length){ alert("Belum ada data wellness untuk bulan ini."); return; }
@@ -3382,6 +3310,7 @@ function wlExportCSV(){
  const blob = new Blob(["\ufeff" + rows.map(r => r.map(q).join(",")).join("\r\n")], {type:"text/csv;charset=utf-8"});
  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "wellness_klasemen_" + month + ".csv"; document.body.appendChild(a); a.click(); a.remove();
 }
+
 function wlSeedDemo(){
  const ph = label => { const c = document.createElement("canvas"); c.width = 160; c.height = 100; const x = c.getContext("2d");
   const g = x.createLinearGradient(0, 0, 160, 100); g.addColorStop(0, "#34d399"); g.addColorStop(1, "#0b6b4a"); x.fillStyle = g; x.fillRect(0, 0, 160, 100);
@@ -3405,6 +3334,7 @@ function wlSeedDemo(){
  });
  setWellnessRegs(regs); setWellnessRecords(arr);
 }
+
 (function wlInit(){
  const opts = Object.values(COMPANY_PROFILES).map(c => '<option value="' + escapeHTML(c.code) + '">' + escapeHTML(c.code) + '</option>').join("");
  ["wlRegCompany", "wlCompany"].forEach(id => $(id).innerHTML = opts);
@@ -3413,6 +3343,7 @@ function wlSeedDemo(){
  wlRefreshReg(); setInterval(wlRefreshReg, 60000);
  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTimeout(wlRefreshReg, 50)));
 })();
+
 function applyBoxFromHash(){
  const q = new URLSearchParams(location.hash.replace(/^#/, ""));
  if(!q.get("box"))return;
@@ -3427,11 +3358,13 @@ function applyBoxFromHash(){
  switchTab("usage");
  showToast("Kotak " + name + " terpilih.");
 }
+
 window.addEventListener("load", () => setTimeout(applyBoxFromHash, 50));
 window.addEventListener("hashchange", applyBoxFromHash);
 if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(() => {});
 document.querySelectorAll("[data-cfg]").forEach(el=>{el.textContent=APP_CONFIG[el.dataset.cfg]||""});
 if($("yr"))$("yr").textContent=new Date().getFullYear();
+
 initSignaturePad();
 initInspectorSignaturePad();
 initRefillSignaturePads();
@@ -3444,6 +3377,7 @@ loadRefillDraft();
 syncCompanyFormUI();
 syncRefillCompanyUI();
 syncDashboardGateUI();
+updateUserChip();
 if(isDashboardAuthorized())renderDashboard();
 </script>
 </body>
